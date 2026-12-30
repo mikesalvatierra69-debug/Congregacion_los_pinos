@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Congregación Los Pinos</title>
-  <meta name="theme-color" content="#5b3c88" />
+  <meta name="theme-color" content="#efefef" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -28,70 +28,398 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    html, body { font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+    /* =====================================================================
+       ESTILO MINIMALISTA (Referencia Biblioteca / JW Library)
+       Fondo gris ultra limpio, tarjetas blancas planas, divisores finos,
+       acentos morados (#5b3c88), íconos lineales oscuros y cero degradados.
+       Solo CSS visual — HTML y JavaScript 100% intactos.
+       ===================================================================== */
+    :root {
+      --jw-bg: #eeeeee;
+      --jw-surface: #ffffff;
+      --jw-surface-alt: #f5f5f5;
+      --jw-border: #e0e0e0;
+      --jw-purple: #5b3c88;
+      --jw-purple-light: #7c58b3;
+      --jw-purple-soft: #f3eff8;
+      --jw-text: #1f1f1f;
+      --jw-text-muted: #666666;
+      --jw-dark-bar: #3d3d3d;
+    }
+
+    html, body {
+      font-family: 'Source Sans 3', 'Poppins', system-ui, -apple-system, sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--jw-bg) !important;
+      background-image: none !important;
+      color: var(--jw-text) !important;
+    }
+
+    .dark body, body.dark {
+      background: #141414 !important;
+      background-image: none !important;
+      color: #f0f0f0 !important;
+    }
+
     @media print { .no-print { display: none !important; } }
-    /* Smooth custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
-    .drawer-transition { transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-    h1,h2,h3 { font-family: 'Poppins', system-ui, sans-serif; letter-spacing: 0 !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); border-radius: 999px; }
+
+    .drawer-transition { transition: transform 0.22s ease; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Source Sans 3', 'Poppins', system-ui, sans-serif !important;
+      letter-spacing: 0 !important;
+    }
     main .text-xs, #modal-body .text-xs { font-size: .875rem; line-height: 1.35rem; }
     input, select, textarea { font-size: 16px !important; }
-    button:focus-visible, select:focus-visible { outline: 3px solid #dcab3d; outline-offset: 2px; }
-    .pinos { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20200%27%20preserveAspectRatio%3D%27xMaxYMax%20slice%27%3E%3Ccircle%20cx%3D%27340%27%20cy%3D%2755%27%20r%3D%2728%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20d%3D%27M0%20160Q100%20110%20220%20155T400%20135V200H0Z%27%20fill%3D%27%237cc36a%27/%3E%3Cpath%20d%3D%27M0%20185Q180%20145%20400%20175V200H0Z%27%20fill%3D%27%233f8f5a%27/%3E%3Cpath%20d%3D%27M225%20160v-35l40-22%2040%2022v35z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M258%20160v-20h14v20zM235%20132h14v11h-14zM281%20132h14v11h-14z%27%20fill%3D%27%234a6da7%27/%3E%3Cg%20fill%3D%27%232f7a45%27%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27132%27%20r%3D%2716%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%27144%27%20r%3D%2711%27/%3E%3C/g%3E%3Cpath%20d%3D%27M327%20140h6v24h-6zM203%20150h4v18h-4z%27%20fill%3D%27%238a5a33%27/%3E%3Cpath%20d%3D%27M338%20172q14-8%2026%200q12-8%2026%200v18q-14-6-26%200q-12-6-26%200z%27%20fill%3D%27%23fff%27%20stroke%3D%27%239f1239%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M364%20172v18%27%20stroke%3D%27%239f1239%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") right bottom / cover, linear-gradient(#2e4a7d, #8fc3ea); text-shadow: 0 1px 3px rgba(0,0,0,.4); }
-    main h2 { color: #5b3c88 !important; font-size: 1.6rem; }
-    .dark main h2 { color: #f1f4f8 !important; }
-    main .pinos h2 { color: #fff !important; font-size: 1.8rem; }
-    h2 + p { letter-spacing: .02em; }
-    .rounded-3xl, .rounded-2xl { border-radius: .5rem !important; }
-    .rounded-xl { border-radius: .375rem !important; }
-    main table thead { background: color-mix(in srgb, var(--c) 12%, transparent) !important; }
-    main section { border-top: 2px solid #a0b4d8; }
-    .tile { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #fff)); color: #fff; border-radius: 1.25rem; padding: 1rem; text-align: left; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.35); box-shadow: 0 8px 18px -8px var(--c); transition: transform .2s; }
-    .tile:hover { transform: translateY(-3px) rotate(-1deg); }
-    .tile span { display: inline-flex; padding: .6rem; margin-bottom: .6rem; border-radius: 999px; background: rgba(255,255,255,.22); }
-    main section { background: color-mix(in srgb, var(--c) 7%, transparent) !important; }
-    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
-    body { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27none%27%20stroke%3D%27%234a6da7%27%20stroke-width%3D%271.6%27%20opacity%3D%27.14%27%3E%3Cpath%20d%3D%27M20%2040q14-7%2028%200v26q-14-7-28%200zM48%2040q14-7%2028%200v26q-14-7-28%200z%27/%3E%3Cpath%20d%3D%27M140%2060q30-10%2050-40M152%2054q-4-14%208-16q4%2012-8%2016M170%2042q14%204%2018-8q-12-6-18%208%27/%3E%3Cpath%20d%3D%27M130%20170v-22l20-14%2020%2014v22zM145%20170v-12h10v12%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%27150%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M50%20128v-8M50%20172v8M28%20150h-8M72%20150h8%27/%3E%3C/svg%3E"), linear-gradient(170deg,rgba(143,195,234,.35),rgba(255,212,92,.18) 55%,rgba(124,195,106,.3)); background-attachment: fixed; }
+    button:focus-visible, select:focus-visible { outline: 2px solid var(--jw-purple); outline-offset: 2px; }
     summary::-webkit-details-marker { display: none; }
-    .tablero h2 { font-size: 1.2rem !important; }
-    .tablero .pinos { text-shadow: 0 1px 3px rgba(0,0,0,.5); }
-    .tablero .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .25rem; padding: .5rem .25rem; border-radius: .75rem; font-size: .75rem; line-height: 1.15; }
-    .tablero .tile span { margin: 0; padding: .35rem; }
-    .tablero section { padding: .75rem !important; border: 1px solid color-mix(in srgb, var(--c, #5b3c88) 35%, transparent); border-top: 4px solid var(--c, #5b3c88); border-radius: .75rem !important; font-size: .875rem; }
-    .tablero h3 { font-size: .95rem; margin-bottom: .25rem !important; }
-    .tablero h4 { margin-top: .25rem !important; }
+
+    /* Header limpio y plano (igual a la barra superior de referencia) */
+    header.sticky {
+      background: #efefef !important;
+      color: #1f1f1f !important;
+      border-bottom: 1px solid #d9d9d9 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    header.sticky h1, header.sticky h2 {
+      color: #1f1f1f !important;
+      font-weight: 700 !important;
+    }
+    header.sticky p {
+      color: #666666 !important;
+    }
+    header.sticky #open-drawer-btn {
+      background: transparent !important;
+      color: var(--jw-purple) !important;
+      border: 0 !important;
+    }
+    .dark header.sticky {
+      background: #1f1f1f !important;
+      color: #f0f0f0 !important;
+      border-bottom: 1px solid #333333 !important;
+    }
+    .dark header.sticky h1, .dark header.sticky h2 { color: #f0f0f0 !important; }
+    .dark header.sticky p { color: #aaaaaa !important; }
+    .dark header.sticky #open-drawer-btn { color: #c4b5fd !important; }
+
+    /* Botones Atrás / Inicio: lineales y minimalistas en morado */
+    .btn-3d-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px !important;
+      background: transparent !important;
+      color: var(--jw-purple) !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent !important;
+      box-shadow: none !important;
+      transition: background 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-3d-nav:hover {
+      background: rgba(91, 60, 136, 0.08) !important;
+      transform: none !important;
+    }
+    .dark .btn-3d-nav { color: #c4b5fd !important; }
+
+    /* Badge de mes en header */
+    #header-month-badge {
+      background: transparent !important;
+      border: 0 !important;
+      color: var(--jw-purple) !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Sidebar plano con divisor fino e indicador morado */
+    #sidebar {
+      background: #ffffff !important;
+      border-right: 1px solid #e0e0e0 !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+    .dark #sidebar {
+      background: #1c1c1c !important;
+      border-right: 1px solid #333333 !important;
+    }
+    #sidebar-nav button {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border-left: 3px solid transparent;
+    }
+    #sidebar-nav button.bg-indigo-900 {
+      background: var(--jw-purple-soft) !important;
+      color: var(--jw-purple) !important;
+      border-left: 3px solid var(--jw-purple) !important;
+      font-weight: 700 !important;
+    }
+    #sidebar-nav button span.p-1 {
+      background: transparent !important;
+      color: #444444 !important;
+      padding: 0 !important;
+    }
+    #sidebar-nav button.bg-indigo-900 span.p-1 {
+      color: var(--jw-purple) !important;
+    }
+    .dark #sidebar-nav button.bg-indigo-900 {
+      background: rgba(124, 88, 179, 0.18) !important;
+      color: #e9d5ff !important;
+      border-left-color: #a78bfa !important;
+    }
+    .dark #sidebar-nav button span.p-1 { color: #cccccc !important; }
+
+    /* Títulos de sección */
+    main h2 {
+      color: #1f1f1f !important;
+      font-size: 1.45rem !important;
+      font-weight: 700 !important;
+    }
+    .dark main h2 { color: #f5f5f5 !important; }
+
+    /* Quitar degradados y sombras pesadas de todas las tarjetas */
+    .rounded-3xl, .rounded-2xl, .rounded-xl {
+      border-radius: 4px !important;
+    }
+
+    main section, .tablero section {
+      background: var(--jw-surface) !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--jw-border) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .dark main section, .dark .tablero section {
+      background: #1f1f1f !important;
+      border-bottom: 1px solid #333333 !important;
+    }
+
+    /* Pantalla de Inicio / Tablero */
+    .tablero {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* Cabecera de fecha / saludo (estilo limpio blanco + línea inferior morada) */
+    .tablero .fecha {
+      background: #ffffff !important;
+      color: #1f1f1f !important;
+      border: 0 !important;
+      border-bottom: 3px solid var(--jw-purple) !important;
+      border-radius: 0 !important;
+      padding: 1.25rem 1rem !important;
+      margin: 0 0 0.75rem 0 !important;
+      box-shadow: none !important;
+      text-align: left !important;
+    }
+    .tablero .fecha::before { display: none !important; }
+    .tablero .fecha h2 {
+      color: var(--jw-purple) !important;
+      font-size: 1.4rem !important;
+      font-weight: 700 !important;
+      margin: 0 !important;
+    }
+    .tablero .fecha p {
+      color: #666666 !important;
+      font-size: 0.95rem !important;
+      margin-top: 0.15rem !important;
+    }
+    .dark .tablero .fecha {
+      background: #1f1f1f !important;
+      color: #f0f0f0 !important;
+    }
+    .dark .tablero .fecha h2 { color: #c4b5fd !important; }
+    .dark .tablero .fecha p { color: #aaaaaa !important; }
+
+    /* Subtítulos dentro del tablero */
+    .tablero > h3 {
+      font-size: 0.8rem !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.06em !important;
+      color: #666666 !important;
+      padding: 0.75rem 0.5rem 0.35rem 0.5rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* Lista de secciones (estilo filas blancas limpias con ícono lineal a la izquierda) */
+    .tablero nav[aria-label="Secciones"] {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 6px !important;
+      padding: 0 !important;
+    }
+    @media (min-width: 768px) {
+      .tablero nav[aria-label="Secciones"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+      }
+    }
+    .tablero .tile {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 1.1rem !important;
+      width: 100% !important;
+      padding: 1rem 1.25rem !important;
+      background: #ffffff !important;
+      color: #222222 !important;
+      border: 1px solid #e6e6e6 !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      text-align: left !important;
+      font-size: 1rem !important;
+      font-weight: 500 !important;
+      transition: background 0.15s ease, border-color 0.15s ease !important;
+    }
+    .tablero .tile:hover {
+      background: #f9f7fc !important;
+      border-color: #d3c6e8 !important;
+      transform: none !important;
+    }
+    .tablero .tile span {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 2.2rem !important;
+      height: 2.2rem !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #3f3f3f !important;
+    }
+    .tablero .tile span svg {
+      width: 1.65rem !important;
+      height: 1.65rem !important;
+      stroke-width: 1.6 !important;
+      filter: none !important;
+    }
+    .tablero .tile:hover span {
+      color: var(--jw-purple) !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    .dark .tablero .tile {
+      background: #1f1f1f !important;
+      border-color: #333333 !important;
+      color: #f0f0f0 !important;
+    }
+    .dark .tablero .tile span { color: #d4d4d4 !important; }
+    .dark .tablero .tile:hover { background: #26222c !important; }
+
+    /* Banner de informe de servicio (estilo barra oscura inferior con acción morada) */
+    .banner-informe-3d {
+      background: var(--jw-dark-bar) !important;
+      color: #ffffff !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    .banner-informe-3d p {
+      color: #e5e5e5 !important;
+    }
+    .banner-informe-3d button {
+      background: transparent !important;
+      color: #c4b5fd !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      box-shadow: none !important;
+      padding: 0.5rem 0.75rem !important;
+    }
+    .banner-informe-3d button:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Tarjeta de horas de precursor (plana, sin degradados) */
+    .tablero [role="progressbar"] {
+      background: rgba(255, 255, 255, 0.25) !important;
+      border-radius: 2px !important;
+    }
+    .tablero [data-add-horas] {
+      border-radius: 999px !important;
+      box-shadow: none !important;
+      background: #ffffff !important;
+      color: var(--jw-purple) !important;
+    }
+
+    /* Avisos */
+    .tablero [role="status"] {
+      background: #3d3d3d !important;
+      color: #ffffff !important;
+      border: 0 !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    .tablero [role="status"] button {
+      background: transparent !important;
+      color: #c4b5fd !important;
+      text-transform: uppercase !important;
+      font-weight: 700 !important;
+      padding: 0.35rem 0.6rem !important;
+    }
+
+    /* Botones principales (morado sobrio, planos) */
+    button.bg-indigo-900, button.bg-indigo-600, button.bg-teal-700 {
+      background: var(--jw-purple) !important;
+      color: #ffffff !important;
+      border-radius: 3px !important;
+      box-shadow: none !important;
+    }
+    button.bg-indigo-900:hover, button.bg-indigo-600:hover, button.bg-teal-700:hover {
+      background: #4b3172 !important;
+    }
+
+    /* Pantalla de Login limpia */
+    .pinos {
+      background: var(--jw-bg) !important;
+      text-shadow: none !important;
+    }
+    .dark .pinos { background: #141414 !important; }
+    #auth-screen .bg-gradient-to-r {
+      background: var(--jw-purple) !important;
+    }
+
+    /* Tablas limpias */
+    main table thead {
+      background: #f5f5f5 !important;
+      border-bottom: 2px solid #dcdcdc;
+    }
+    .dark main table thead {
+      background: #252525 !important;
+      border-bottom-color: #3a3a3a;
+    }
+
+    /* Detalles internos del tablero */
     .tablero dt { width: 6.5rem !important; }
     .tablero dl > div { padding: 0; }
-    .tablero article { padding: .4rem 0 !important; }
-    .tablero article p { font-size: .95rem !important; margin: 0 !important; }
-    .tablero .text-5xl { font-size: 1.8rem; line-height: 2.2rem; }
-    .tablero .rounded-3xl { padding: .75rem !important; border-radius: .75rem !important; }
-    .tablero [data-add-horas] { width: 2.75rem; height: 2.75rem; font-size: 1.6rem; }
-    .tablero [role="status"] { padding: .5rem .75rem; font-size: .875rem; }
-    .tablero dl.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+    .tablero article { padding: 0.5rem 0 !important; }
+    .tablero article p { font-size: 0.95rem !important; margin: 0 !important; }
+    .tablero .text-5xl { font-size: 1.9rem; line-height: 2.25rem; }
+    .tablero dl.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
     .tablero dl.mini dt { width: auto !important; }
-    .tablero dl.mini > div { padding: .25rem .5rem; }
-    body { background: #f1f1f1; -webkit-font-smoothing: antialiased; }
-    .dark body, body.dark { background: #16131c; }
-    header.sticky { background: #5b3c88 !important; color: #fff; border: 0 !important; }
-    header.sticky h1, header.sticky h2, header.sticky p { color: #fff !important; }
-    #sidebar { background: #dedede; } .dark #sidebar { background: #1d1826; }
-    .tablero { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-    .tablero .fecha { background: #fff; color: #5b3c88; text-align: center; padding: 1.25rem .75rem; border-bottom: 1px solid #ccc; }
-    .dark .tablero .fecha { background: #221c2e; color: #d6c8e7; border-color: #402a60; }
-    .tablero .fecha h2 { color: inherit !important; font-size: 1.6rem !important; }
-    .tablero .tile { background: none; box-shadow: none; color: #1d1b22; text-shadow: none; padding: 0; justify-content: flex-start; font-weight: 500; }
-    .dark .tablero .tile { color: #eee; }
-    .tablero .tile span { display: flex; width: 2.5rem; height: 2.5rem; border-radius: .6rem; color: #fff; align-items: center; justify-content: center; background: radial-gradient(circle at 75% 20%, rgba(255,255,255,.55), transparent 35%), linear-gradient(160deg, color-mix(in srgb, var(--c) 65%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000)); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-    .tablero .tile span svg { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
-    .tablero .tile { align-items: center; font-size: .72rem; overflow-wrap: anywhere; }
-    .tablero .tile:hover span { filter: brightness(1.12); }
-    .tablero section { background: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .dark .tablero section { background: #221c2e !important; }
-    .tablero [role="status"] { background: #626262 !important; color: #fff !important; border: 0 !important; border-radius: .25rem; }
-    .tablero [role="status"] .text-rose-700 { color: #ffd45c; }
+    .tablero dl.mini > div { padding: 0.25rem 0.5rem; background: #f5f5f5 !important; border-radius: 2px !important; }
+    .dark .tablero dl.mini > div { background: #2a2a2a !important; }
+
+    /* Campana flotante discreta */
+    #campana {
+      background: var(--jw-purple) !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    }
   </style>
   <!-- Firebase SDK (compat para funcionar directo en un solo archivo HTML) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -205,19 +533,7 @@
           </div>
         </div>
 
-        <!-- Desplegable dinámico de Privilegios de Anciano -->
-        <div id="reg-elder-subrole-wrap" class="hidden space-y-1 p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900">
-          <label for="reg-elder-subrole" class="block text-xs font-bold text-indigo-900 dark:text-indigo-200">Privilegio / Responsabilidad de Anciano</label>
-          <select id="reg-elder-subrole" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
-            <option value="anciano">Anciano</option>
-            <option value="coordinador">Coordinador del Cuerpo (CCA)</option>
-            <option value="secretario">Secretario</option>
-            <option value="aux_coordinador">Auxiliar de Coordinador</option>
-            <option value="aux_secretario">Auxiliar de Secretario</option>
-            <option value="servicio">Superintendente de Servicio</option>
-            <option value="aux_servicio">Auxiliar de Supt. de Servicio</option>
-          </select>
-        </div>
+
 
         <p id="reg-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
         <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold shadow-md transition active:scale-[0.99]">
@@ -301,7 +617,15 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span id="header-month-badge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-[11px] font-bold"></span>
+          <button type="button" id="btn-nav-back" class="btn-3d-nav" title="Ir atrás" aria-label="Ir atrás">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span class="hidden sm:inline">Atrás</span>
+          </button>
+          <button type="button" id="btn-nav-home" class="btn-3d-nav" title="Inicio" aria-label="Inicio">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+            <span class="hidden sm:inline">Inicio</span>
+          </button>
+          <span id="header-month-badge" class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border-2 border-indigo-950/20 text-teal-800 dark:text-teal-200 text-[11px] font-extrabold"></span>
         </div>
       </header>
 
@@ -338,16 +662,10 @@
       const ACTIVE_USER_KEY = 'los_pinos_active_user_limpio';
       const PIONEER_LOGS_KEY = 'los_pinos_pioneer_logs_v1_limpio';
 
-      const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5', 'grupos': 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'};
+      const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5', 'grupos': 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', 'organigrama': 'M3 5h6v5H3zM15 5h6v5h-6zM9 14h6v5H9zM6 10v2a2 2 0 002 2h8a2 2 0 002-2v-2', 'metas': 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 17a5 5 0 100-10 5 5 0 000 10zM12 13a1 1 0 100-2 1 1 0 000 2z', 'mi_cuenta': 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 3.6-7 8-7s8 3 8 7'};
       const icono = (id, t = 28) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="${ICONOS[id] || ICONOS.inicio}"/></svg>`;
-      const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca', grupos: '#0d9488' };
+      const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca', grupos: '#0d9488', organigrama: '#4f46e5', metas: '#0f766e', mi_cuenta: '#5b3c88' };
       const ROLE_LABELS = {
-        coordinador: 'Coordinador (CCA)',
-        aux_coordinador: 'Auxiliar de Coordinador',
-        secretario: 'Secretario',
-        aux_secretario: 'Auxiliar de Secretario',
-        servicio: 'Supt. de Servicio',
-        aux_servicio: 'Auxiliar de Supt. de Servicio',
         anciano: 'Anciano',
         siervo: 'Siervo Ministerial',
         publicador: 'Publicador',
@@ -355,8 +673,34 @@
         precursor_auxiliar: 'Precursor Auxiliar Indefinido'
       };
 
+      const ELDER_PRIVS_DEF = [
+        { key: 'coordinador', label: 'Coordinador (CCA)', allowed: 'elders', mode: 'pair' },
+        { key: 'secretario', label: 'Secretario', allowed: 'elders', mode: 'pair' },
+        { key: 'servicio', label: 'Superintendente de Servicio', allowed: 'elders', mode: 'pair' },
+        { key: 'atalaya', label: 'Atalaya', allowed: 'elders', mode: 'multi' },
+        { key: 'vida_y_ministerio', label: 'Vida y Ministerio', allowed: 'elders', mode: 'pair' },
+        { key: 'consejero_auxiliar', label: 'Consejero auxiliar', allowed: 'elders', mode: 'single' },
+        { key: 'coord_conferencias', label: 'Coordinador de conferencias', allowed: 'elders_siervos', mode: 'pair' },
+        { key: 'cuentas', label: 'Superintendente de cuentas', allowed: 'elders_siervos', mode: 'pair' },
+        { key: 'literatura', label: 'Literatura', allowed: 'all', mode: 'pair' },
+        { key: 'coord_idioma', label: 'Coordinador de idioma', allowed: 'elders_siervos', mode: 'single' },
+        { key: 'audio_video', label: 'Audio y video', allowed: 'all', mode: 'multi' },
+        { key: 'plataforma', label: 'Plataforma', allowed: 'all', mode: 'multi' },
+        { key: 'microfono', label: 'Micrófono', allowed: 'all', mode: 'single' },
+        { key: 'cartelera', label: 'Cartelera', allowed: 'all', mode: 'single' },
+        { key: 'acomodadores', label: 'Acomodadores', allowed: 'all', mode: 'multi' },
+        { key: 'acomodador_entrada', label: 'Acomodador de entrada', allowed: 'all', mode: 'single' },
+        { key: 'acomodador_auditorio', label: 'Acomodador de auditorio', allowed: 'all', mode: 'single' },
+        { key: 'mantenimiento', label: 'Mantenimiento', allowed: 'all', mode: 'pair' },
+        { key: 'territorio', label: 'Territorio', allowed: 'all', mode: 'multi' },
+        { key: 'limpieza_almacen', label: 'Limpieza y almacén', allowed: 'all', mode: 'single' },
+        { key: 'estacionamiento', label: 'Estacionamiento', allowed: 'all', mode: 'single' },
+        { key: 'jardineria', label: 'Jardinería', allowed: 'all', mode: 'multi' },
+        { key: 'banos', label: 'Baños', allowed: 'all', mode: 'single' }
+      ];
+
       const TEST_USERS_DEF = [
-        { username: 'mike', pin: '1234', name: 'Mike', role: 'coordinador', group: 1 }
+        { username: 'mike', pin: '1234', name: 'Mike', role: 'anciano', group: 1 }
       ];
 
       // =========================================================
@@ -455,6 +799,14 @@
       if (!pioneerLogs || typeof pioneerLogs !== 'object') pioneerLogs = {};
       let currentUser = null;
       let activeTab = 'informe_pub';
+      let navHistory = [];
+      function setActiveTab(nextTab, pushHist = true) {
+        if (pushHist && activeTab && activeTab !== nextTab) {
+          navHistory.push(activeTab);
+          if (navHistory.length > 30) navHistory.shift();
+        }
+        activeTab = nextTab;
+      }
       let reportGroupFilter = 'all';
 
       // Referencias a documentos en Cloud Firestore
@@ -531,6 +883,11 @@
         return Math.round(total * 100) / 100;
       }
 
+      function sumPioneerDayStudies(username, monthKey = currentMonthKey()) {
+        const entries = getPioneerDayEntries(username, monthKey);
+        return entries.reduce((acc, item) => acc + (item.study ? 1 : 0), 0);
+      }
+
       function getMotivationalPhrase(hours, isAux) {
         const target = isAux ? 30 : 50;
         if (hours >= target) return 'Meta alcanzada con gozo; tu constancia edifica a toda la congregación.';
@@ -567,7 +924,50 @@
       // =========================================================
       // ROLES Y PERMISOS
       // =========================================================
-      const isElder = (u = currentUser) => u && ['coordinador', 'aux_coordinador', 'secretario', 'aux_secretario', 'servicio', 'aux_servicio', 'capitan', 'anciano'].includes(u.role);
+      function ensurePrivilegiosAncianos() {
+        if (!data.privilegiosAncianos || typeof data.privilegiosAncianos !== 'object') {
+          data.privilegiosAncianos = {
+            coordinador: 'mike',
+            aux_coordinador: '',
+            secretario: '',
+            aux_secretario: '',
+            servicio: '',
+            aux_servicio: ''
+          };
+        }
+        return data.privilegiosAncianos;
+      }
+      function getElderPrivileges(username) {
+        if (!username) return [];
+        const p = ensurePrivilegiosAncianos();
+        return ELDER_PRIVS_DEF.filter(d => {
+          if (p[d.key] === username) return true;
+          const aux = p[d.key + '_aux'];
+          if (Array.isArray(aux) && aux.includes(username)) return true;
+          if (typeof aux === 'string' && aux === username) return true;
+          return false;
+        }).map(d => d.key);
+      }
+      function getElderPrivilegeLabels(username) {
+        if (!username) return [];
+        const p = ensurePrivilegiosAncianos();
+        const out = [];
+        ELDER_PRIVS_DEF.forEach(d => {
+          if (p[d.key] === username) out.push(d.label);
+          const aux = p[d.key + '_aux'];
+          if ((Array.isArray(aux) && aux.includes(username)) || (typeof aux === 'string' && aux === username)) {
+            out.push('Aux. ' + d.label);
+          }
+        });
+        return out;
+      }
+      function hasElderPriv(keys, u = currentUser) {
+        if (!u) return false;
+        const privs = getElderPrivileges(u.username);
+        if (keys.includes(u.role)) return true;
+        return keys.some(k => privs.includes(k));
+      }
+      const isElder = (u = currentUser) => u && (u.role === 'anciano' || ['coordinador', 'aux_coordinador', 'secretario', 'aux_secretario', 'servicio', 'aux_servicio', 'capitan'].includes(u.role));
       const isPublisherLike = (u = currentUser) => u && ['publicador', 'precursor_regular', 'precursor_auxiliar'].includes(u.role);
       const isPioneer = (u = currentUser) => u && ['precursor_regular', 'precursor_auxiliar'].includes(u.role);
 
@@ -584,16 +984,16 @@
         if (!currentUser) return false;
         if ((mod === 'predicacion' || mod === 'vida_ministerio') && isElder()) return true;
         const r = currentUser.role;
-        if (r === 'coordinador' || r === 'aux_coordinador') return true;
+        if (hasElderPriv(['coordinador', 'aux_coordinador'])) return true;
         if (r === 'siervo') {
           if (mod === 'discursos') return hasSiervoPerm('conferencia', action);
           if (mod === 'vida_ministerio') return hasSiervoPerm('vida', action);
           if (mod === 'asistencia') return hasSiervoPerm('asistencia', action);
           return false;
         }
-        if (mod === 'informes') return r === 'secretario' || r === 'aux_secretario';
-        if (mod === 'asistencia') return r === 'secretario' || r === 'aux_secretario';
-        if (mod === 'predicacion') return r === 'servicio' || r === 'aux_servicio';
+        if (mod === 'informes') return hasElderPriv(['secretario', 'aux_secretario']);
+        if (mod === 'asistencia') return hasElderPriv(['secretario', 'aux_secretario']);
+        if (mod === 'predicacion') return hasElderPriv(['servicio', 'aux_servicio']);
         if (mod === 'discursos') return isElder();
         if (mod === 'vida_ministerio') return isElder();
         if (mod === 'rotacion') return isElder();
@@ -602,7 +1002,7 @@
       }
 
       function getVisibleModules() {
-        return [{ id: 'inicio', label: 'Inicio' }, ...getRoleModules()];
+        return [{ id: 'inicio', label: 'Inicio' }, { id: 'metas', label: 'Mi servicio' }, ...getRoleModules(), { id: 'mi_cuenta', label: 'Mi cuenta' }];
       }
 
       function viewInicio() {
@@ -621,12 +1021,34 @@
         const caja = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5';
         return `<div class="tablero rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="fecha"><h2 class="font-bold first-letter:uppercase">📅 ${dia(hoy)}</h2><p>${saludo}, ${esc(yo)}</p></div>
-          <h3 class="px-2 pt-3 text-xl font-bold">Secciones</h3>
+          ${(currentUser.username === 'mike' || hasElderPriv(['coordinador', 'aux_coordinador'])) ? '' : `<h3 class="px-2 pt-3 text-xl font-bold">Secciones</h3>
           <nav aria-label="Secciones" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-9 gap-2 p-2">${getRoleModules().map(m => `
-            <button type="button" data-go="${m.id}" class="tile" style="--c:${COLORES[m.id]}"><span>${icono(m.id, 20)}</span>${esc(m.label)}</button>`).join('')}</nav>
+            <button type="button" data-go="${m.id}" class="tile" style="--c:${COLORES[m.id]}"><span>${icono(m.id, 20)}</span>${esc(m.label)}</button>`).join('')}</nav>`}
           <h3 class="px-2 pt-2 text-xl font-bold">Mi semana</h3>
           <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-2 p-2 items-start">
+            <div class="col-span-full grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch">
+              <div class="md:col-span-4">${tarjetaParticipacionMes()}</div>
+              <div class="md:col-span-8">${tarjetaRegistroHorasInicio()}</div>
+            </div>
+            <div class="col-span-full empty:hidden">${tarjetaMetasInicio()}</div>
             <div class="col-span-full space-y-2 empty:hidden">${tarjetaAvisos()}</div>
+            ${(() => {
+              const now = new Date();
+              const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+              const esFinDeMes = now.getDate() >= lastDay - 5;
+              const rec = data.informes && data.informes[currentUser.username];
+              const yaEnvio = Boolean(rec && (!rec.month || rec.month === currentMonthKey()));
+              if (!esFinDeMes || yaEnvio) return '';
+              return `<div class="col-span-full banner-informe-3d p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <p class="font-bold text-indigo-950 dark:text-white text-sm">Informe de servicio</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Recuerda enviar tu informe a final de mes.</p>
+              </div>
+              <button type="button" data-go="informe_pub" class="shrink-0 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow-sm transition active:scale-[0.98]">
+                Enviar mi informe
+              </button>
+            </div>`;
+            })()}
             ${tarjetaFinDeSemana()}
             ${isPioneer() ? tarjetaHoras() : ''}
             <section class="${caja}"><h3 class="font-bold mb-2">📌 Mis asignaciones</h3>
@@ -637,6 +1059,78 @@
             </section>
           </div>
         </div>`;
+      }
+
+      function tarjetaParticipacionMes() {
+        const mesActual = currentMonthKey();
+        const mesNombre = currentMonthLabel();
+        const rec = data.informes[currentUser.username];
+        const esDelMes = rec && (!rec.month || rec.month === mesActual);
+        const pioneer = isPioneer();
+        const diasMes = pioneer ? getPioneerDayEntries(currentUser.username, mesActual) : [];
+        const horasDiarias = pioneer ? sumPioneerDayEntries(currentUser.username, mesActual) : 0;
+        const horasInforme = esDelMes ? (Number(rec.horas) || 0) : 0;
+        const horas = Math.max(horasDiarias, horasInforme);
+        const estudios = esDelMes ? (Number(rec.estudios) || 0) : 0;
+        const participo = Boolean((esDelMes && rec.participo) || horas > 0);
+        const meta = currentUser.role === 'precursor_auxiliar' ? 30 : (pioneer ? 50 : 10);
+        const pct = pioneer
+          ? Math.min(100, Math.round((horas / meta) * 100))
+          : (horas > 0 ? Math.min(100, Math.round((horas / meta) * 100)) : (participo ? 100 : 0));
+        const r = 24;
+        const circ = 2 * Math.PI * r;
+        const offset = circ * (1 - pct / 100);
+        const color = pct >= 100 ? '#0f766e' : (pct > 0 ? '#5b3c88' : '#cbd5e1');
+
+        return `<section class="h-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 flex flex-col items-center justify-center text-center gap-1.5">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center" aria-label="Participación ${pct}%">
+            <svg width="56" height="56" viewBox="0 0 64 64" class="-rotate-90">
+              <circle cx="32" cy="32" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="7"></circle>
+              <circle cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+            </svg>
+            <span class="absolute text-[11px] font-extrabold" style="color:${pct > 0 ? color : '#64748b'}">${pct}%</span>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight">Participación</p>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-tight">
+            Estudios: <strong>${esc(estudios)}</strong>
+          </p>
+        </section>`;
+      }
+
+      function tarjetaRegistroHorasInicio() {
+        const mes = currentMonthKey();
+        const pioneer = isPioneer();
+        const total = sumPioneerDayEntries(currentUser.username, mes);
+        const estudios = sumPioneerDayStudies(currentUser.username, mes);
+        const metaObj = getUserMeta(currentUser.username, mes);
+        const meta = (metaObj && Number(metaObj.target) > 0)
+          ? Number(metaObj.target)
+          : (currentUser.role === 'precursor_auxiliar' ? 30 : (pioneer ? 50 : 10));
+        const falta = Math.max(0, Math.round((meta - total) * 100) / 100);
+        const pct = Math.min(100, Math.round((total / meta) * 100));
+
+        return `<section class="h-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-teal-700 dark:text-teal-300">Mis servicios · Registro de horas</p>
+              <p class="text-xl font-extrabold text-indigo-950 dark:text-white leading-tight mt-0.5">${total} h <span class="text-xs font-semibold text-slate-500">de ${meta} h (${pct}%)</span></p>
+            </div>
+            <button type="button" data-add-horas class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm transition active:scale-[0.98]">
+              <span class="text-base leading-none">+</span>
+              <span>Registrar</span>
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" role="progressbar" aria-label="Avance de horas" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.min(total, meta)}">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${pct >= 100 ? '#0f766e' : '#5b3c88'}"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <span>${falta > 0 ? `Te faltan <strong>${falta} h</strong> para la meta` : '<strong>¡Meta alcanzada!</strong>'}</span>
+              <span>Estudios: <strong>${estudios}</strong></span>
+            </div>
+          </div>
+        </section>`;
       }
 
       function tarjetaHoras() {
@@ -656,11 +1150,15 @@
 
       function abrirModalHoras() {
         const campo = 'w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-800';
-        openModal('Agregar horas de servicio', `<form id="home-hours-form" class="space-y-3">
-          <label class="block font-bold">Horas<input name="hours" type="number" min="0.1" max="24" step="0.1" required inputmode="decimal" class="${campo}"></label>
+        openModal('Registrar horas de servicio', `<form id="home-hours-form" class="space-y-3">
+          <label class="block font-bold">Horas<input name="hours" type="number" min="0.1" max="24" step="0.1" required inputmode="decimal" placeholder="Ej. 1.0" class="${campo}"></label>
           <label class="block font-bold">Fecha<input name="date" type="date" required value="${isoOffset(0)}" max="${isoOffset(0)}" class="${campo}"></label>
-          <label class="block font-bold">Nota (opcional)<input name="note" type="text" maxlength="120" class="${campo}"></label>
-          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar horas</button>
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 cursor-pointer">
+            <input type="checkbox" name="estudio" value="1" class="w-5 h-5 accent-teal-700 rounded" />
+            <span class="text-sm font-bold text-teal-900 dark:text-teal-200">Sí, di un estudio bíblico</span>
+          </label>
+          <label class="block font-bold">Nota (opcional)<input name="note" type="text" maxlength="120" placeholder="Ej. Predicación de casa en casa" class="${campo}"></label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold">Guardar horas</button>
         </form>`);
       }
 
@@ -669,14 +1167,25 @@
         e.preventDefault();
         const f = new FormData(e.target);
         const date = f.get('date'), hours = Math.round(Number(f.get('hours')) * 100) / 100;
+        const study = f.has('estudio');
+        const note = (f.get('note') || '').trim();
         if (!(hours > 0)) return showToast('Ingresa una cantidad de horas mayor a 0.', true);
         const mes = currentMonthKey(date);
+        const entryId = 'day_' + Date.now();
+        // 1. Guardar en el registro de horas del mes (para el informe)
         const mias = pioneerLogs[currentUser.username] ||= {};
-        (mias[mes] ||= []).push({ id: 'day_' + Date.now(), date, hours, note: f.get('note').trim() });
+        (mias[mes] ||= []).push({ id: entryId, date, hours, study, note });
         savePioneerLogs();
+        // 2. Sumar automáticamente a la meta personal del usuario
+        userMetasAll[currentUser.username] ||= {};
+        const prevMeta = userMetasAll[currentUser.username][mes] || { target: 0, logs: [] };
+        prevMeta.logs = Array.isArray(prevMeta.logs) ? prevMeta.logs : [];
+        prevMeta.logs.push({ id: entryId, date, hours, study, note: note || (study ? 'Estudio bíblico' : 'Avance hacia mi meta') });
+        userMetasAll[currentUser.username][mes] = prevMeta;
+        saveUserMetas();
         closeModal();
         renderApp();
-        showToast(mes === currentMonthKey() ? 'Horas guardadas.' : 'Horas guardadas en el mes de esa fecha.');
+        showToast(mes === currentMonthKey() ? (study ? 'Horas y estudio guardados.' : 'Horas guardadas y sumadas a tu meta.') : 'Horas guardadas en el mes de esa fecha.');
       });
 
       function abrirModalUsuario() {
@@ -793,7 +1302,8 @@
           return [
             { id: 'informe_pub', label: 'Informe mensual' },
             { id: 'vida_ministerio', label: 'Vida y Ministerio' },
-            { id: 'predicacion', label: 'Territorio y predicación' }
+            { id: 'predicacion', label: 'Territorio y predicación' },
+            { id: 'organigrama', label: 'Organigrama' }
           ];
         }
 
@@ -802,17 +1312,18 @@
           if (hasSiervoPerm('vida', 'any')) list.push({ id: 'vida_ministerio', label: 'Vida y Ministerio' });
           if (hasSiervoPerm('conferencia', 'any')) list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
           if (hasSiervoPerm('asistencia', 'any')) list.push({ id: 'asistencia', label: 'Asistencia' });
+          list.push({ id: 'organigrama', label: 'Organigrama' });
           return list;
         }
 
         const list = [];
-        if (['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'].includes(r)) list.push({ id: 'informes', label: 'Informes de los hermanos' });
+        if (hasElderPriv(['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'])) list.push({ id: 'informes', label: 'Informes de los hermanos' });
         else if (getGruposDeCapitan().length > 0) list.push({ id: 'informes', label: 'Informes de mi grupo' });
         list.push({ id: 'vida_ministerio', label: 'Vida y Ministerio' });
         list.push({ id: 'predicacion', label: 'Territorio y predicación' });
         list.push({ id: 'rotacion', label: 'Presidencia y Lectura' });
         list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
-        if (['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'].includes(r)) list.push({ id: 'asistencia', label: 'Asistencia' });
+        if (hasElderPriv(['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'])) list.push({ id: 'asistencia', label: 'Asistencia' });
         if (isElder()) list.push({ id: 'ancianos', label: 'Zona de Ancianos' });
         if (isElder()) list.push({ id: 'grupos', label: 'Grupos' });
         if (isElder()) list.push({ id: 'usuarios', label: 'Usuarios' });
@@ -933,7 +1444,7 @@
         actualizarCampana();
         main.style.setProperty('--c', COLORES[activeTab] || '#635bf0');
         const mods = getVisibleModules();
-        if (!mods.some(m => m.id === activeTab) && activeTab !== 'sin_permisos') {
+        if (!mods.some(m => m.id === activeTab) && activeTab !== 'sin_permisos' && activeTab !== 'informe_pub') {
           activeTab = mods.length ? mods[0].id : 'sin_permisos';
         }
 
@@ -968,8 +1479,14 @@
           main.innerHTML = viewAncianos();
         } else if (activeTab === 'grupos') {
           main.innerHTML = viewGrupos();
+        } else if (activeTab === 'organigrama') {
+          main.innerHTML = viewOrganigrama();
         } else if (activeTab === 'usuarios') {
           main.innerHTML = viewUsuarios();
+        } else if (activeTab === 'metas') {
+          main.innerHTML = viewMetas();
+        } else if (activeTab === 'mi_cuenta') {
+          main.innerHTML = viewMiCuenta();
         }
       }
 
@@ -982,11 +1499,11 @@
         const day = new Date().getDate();
         const inWindow = day >= 1 && day <= 10;
         const monthKey = currentMonthKey();
-        const dayEntries = pioneer ? getPioneerDayEntries(currentUser.username, monthKey) : [];
-        const accumulatedHours = pioneer ? sumPioneerDayEntries(currentUser.username, monthKey) : 0;
-        const hoursInputValue = pioneer
-          ? (dayEntries.length > 0 ? accumulatedHours : (rec ? rec.horas : 0))
-          : (rec ? rec.horas : '');
+        const dayEntries = getPioneerDayEntries(currentUser.username, monthKey);
+        const accumulatedHours = sumPioneerDayEntries(currentUser.username, monthKey);
+        const accumulatedStudies = sumPioneerDayStudies(currentUser.username, monthKey);
+        const hoursInputValue = dayEntries.length > 0 ? accumulatedHours : (rec ? rec.horas : (pioneer ? 0 : ''));
+        const studiesInputValue = accumulatedStudies > 0 ? accumulatedStudies : (rec ? rec.estudios : '0');
         const isAuxPioneer = currentUser.role === 'precursor_auxiliar';
         const targetHours = isAuxPioneer ? 30 : 50;
         const progressPct = pioneer ? Math.min(100, Math.round((accumulatedHours / targetHours) * 100)) : 0;
@@ -1095,7 +1612,7 @@
 
               <div class="space-y-1.5">
                 <label for="pub-estudios" class="block text-xs font-bold text-slate-600 dark:text-slate-300">¿Cuántos estudios bíblicos?</label>
-                <input type="number" id="pub-estudios" min="0" value="${rec ? esc(rec.estudios) : '0'}" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                <input type="number" id="pub-estudios" min="0" value="${esc(studiesInputValue)}" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
               </div>
 
               ${pioneer ? `
@@ -1732,6 +2249,45 @@
       // =========================================================
       // VISTA 8: ZONA DE ANCIANOS (con Permisos de Siervos Ministeriales)
       // =========================================================
+      function viewOrganigrama() {
+        const p = ensurePrivilegiosAncianos();
+        const getName = (uname) => {
+          if (!uname) return '';
+          const u = users.find(x => x.username === uname);
+          return u ? u.name : uname;
+        };
+
+        const rows = ELDER_PRIVS_DEF.map(d => {
+          const cur = p[d.key] || '';
+          const auxList = Array.isArray(p[d.key + '_aux']) ? p[d.key + '_aux'] : (p[d.key + '_aux'] ? [p[d.key + '_aux']] : []);
+          const encargadoTxt = getName(cur) || 'Sin asignar';
+          const auxTxt = auxList.length ? auxList.map(getName).join(', ') : '';
+
+          return `
+            <li class="py-3 px-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <div class="font-bold text-sm text-indigo-950 dark:text-white">${esc(d.label)}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 sm:text-right">
+                <div><span class="font-semibold text-slate-500 dark:text-slate-400">Encargado:</span> <strong class="text-slate-900 dark:text-white">${esc(encargadoTxt)}</strong></div>
+                ${d.mode !== 'single' && auxTxt ? `<div class="mt-0.5"><span class="font-semibold text-slate-500 dark:text-slate-400">${d.mode === 'multi' ? 'Auxiliares' : 'Auxiliar'}:</span> <span class="text-teal-700 dark:text-teal-300 font-semibold">${esc(auxTxt)}</span></div>` : ''}
+              </div>
+            </li>`;
+        }).join('');
+
+        return `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-900 to-teal-800 text-white p-5 shadow-md">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-teal-200">Vista de solo lectura</p>
+              <h2 class="text-xl font-extrabold mt-0.5" style="color:#fff!important">Organigrama de la Congregación</h2>
+              <p class="text-xs text-indigo-100 mt-1">Consulta cómo está organizada la congregación y quién es el encargado de cada área.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${rows}
+              </ul>
+            </div>
+          </div>`;
+      }
+
       function viewAncianos() {
         const notasHtml = data.notasAncianos.map(n => `
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs flex justify-between gap-3 border border-slate-100 dark:border-slate-700/60">
@@ -1781,6 +2337,79 @@
               <p class="text-[11px] uppercase font-bold text-teal-300">Acceso restringido</p>
               <h2 class="text-xl font-extrabold mt-0.5">Zona de Ancianos</h2>
               <p class="text-xs text-indigo-200 mt-1">Gestión interna y permisos de la Congregación Los Pinos.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-sm text-indigo-950 dark:text-white">Organigrama</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Asigna aquí quién tiene cada responsabilidad en la congregación; se guarda al instante.</p>
+                </div>
+                <button type="button" data-toggle-org-ancianos class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold shrink-0">
+                  ${window._orgAncianosOpen ? 'Ocultar organigrama' : 'Ver / editar organigrama'}
+                </button>
+              </div>
+              <div id="ancianos-org-panel" class="${window._orgAncianosOpen ? '' : 'hidden '}grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+                ${ELDER_PRIVS_DEF.map(d => {
+                  const p = ensurePrivilegiosAncianos();
+                  const cur = p[d.key] || '';
+                  const allowedUsers = users.filter(u => {
+                    if (d.allowed === 'all') return true;
+                    if (d.allowed === 'elders_siervos') return isElder(u) || u.role === 'siervo';
+                    return isElder(u);
+                  }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+                  const hint = d.allowed === 'all' ? 'Todos' : (d.allowed === 'elders_siervos' ? 'Ancianos y siervos' : 'Solo ancianos');
+                  const userOpts = (selVal) => allowedUsers.map(el => `<option value="${esc(el.username)}" ${el.username === selVal ? 'selected' : ''}>${esc(el.name)}</option>`).join('');
+
+                  let extraHtml = '';
+                  if (d.mode === 'pair') {
+                    const auxVal = typeof p[d.key + '_aux'] === 'string' ? p[d.key + '_aux'] : (Array.isArray(p[d.key + '_aux']) ? (p[d.key + '_aux'][0] || '') : '');
+                    extraHtml = `
+                      <label class="block space-y-1">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Auxiliar</span>
+                        <select data-elder-priv="${esc(d.key + '_aux')}" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                          <option value="">-- Sin asignar --</option>
+                          ${userOpts(auxVal)}
+                        </select>
+                      </label>`;
+                  } else if (d.mode === 'multi') {
+                    const auxList = Array.isArray(p[d.key + '_aux']) ? p[d.key + '_aux'] : (p[d.key + '_aux'] ? [p[d.key + '_aux']] : []);
+                    const chips = auxList.map(uname => {
+                      const uObj = users.find(x => x.username === uname);
+                      const uLabel = uObj ? uObj.name : uname;
+                      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-200 text-[11px] font-semibold">
+                        ${esc(uLabel)}
+                        <button type="button" data-action="remove-org-aux" data-key="${esc(d.key)}" data-user="${esc(uname)}" class="text-rose-600 dark:text-rose-400 font-bold hover:text-rose-800 ml-0.5" aria-label="Quitar">&times;</button>
+                      </span>`;
+                    }).join('');
+                    extraHtml = `
+                      <div class="space-y-1.5 pt-1">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Auxiliares (${auxList.length})</span>
+                        ${chips ? `<div class="flex flex-wrap gap-1.5">${chips}</div>` : '<p class="text-[11px] text-slate-400">Sin auxiliares asignados.</p>'}
+                        <select data-add-org-aux="${esc(d.key)}" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-dashed border-indigo-300 dark:border-indigo-700 text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+                          <option value="">+ Agregar auxiliar...</option>
+                          ${allowedUsers.filter(el => !auxList.includes(el.username) && el.username !== cur).map(el => `<option value="${esc(el.username)}">${esc(el.name)}</option>`).join('')}
+                        </select>
+                      </div>`;
+                  }
+
+                  return `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                      <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-700/80">
+                        <h4 class="text-base sm:text-lg font-extrabold text-indigo-950 dark:text-white leading-tight">${esc(d.label)}</h4>
+                        <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">${hint}</span>
+                      </div>
+                      <label class="block space-y-1">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Encargado</span>
+                        <select data-elder-priv="${esc(d.key)}" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                          <option value="">-- Sin asignar --</option>
+                          ${userOpts(cur)}
+                        </select>
+                      </label>
+                      ${extraHtml}
+                    </div>`;
+                }).join('')}
+              </div>
             </div>
 
             <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
@@ -1861,22 +2490,7 @@
                 ` : ''}
               </div>
 
-              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 p-2.5 space-y-2 text-xs">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-indigo-900 dark:text-indigo-200 shrink-0">Capitán:</span>
-                  ${puede
-                    ? `<select aria-label="Capitán de ${esc(g.nombre)}" data-grupo-leader="capitan" data-grupo-id="${esc(g.id)}" class="w-44 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1 bg-white dark:bg-slate-900 text-xs font-medium">${leaderOptions(g.capitan || '')}</select>`
-                    : `<span class="font-semibold text-slate-700 dark:text-slate-200">${esc(getUserNameByUsername(g.capitan))}</span>`}
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-teal-800 dark:text-teal-300 shrink-0">Auxiliar:</span>
-                  ${puede
-                    ? `<select aria-label="Auxiliar de ${esc(g.nombre)}" data-grupo-leader="auxiliar" data-grupo-id="${esc(g.id)}" class="w-44 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1 bg-white dark:bg-slate-900 text-xs font-medium">${leaderOptions(g.auxiliar || '')}</select>`
-                    : `<span class="font-semibold text-slate-700 dark:text-slate-200">${esc(getUserNameByUsername(g.auxiliar))}</span>`}
-                </div>
-              </div>
-
-              <div class="border-t border-slate-100 dark:border-slate-800 pt-2">
+              <div class="space-y-1.5">
                 ${miembros.length
                   ? `<ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
                       ${miembros.map(m => {
@@ -1887,6 +2501,21 @@
                       }).join('')}
                     </ul>`
                   : '<p class="text-xs text-slate-400">Sin integrantes asignados.</p>'}
+              </div>
+
+              <div class="border-t border-slate-100 dark:border-slate-800 pt-2.5 grid grid-cols-2 gap-2 text-[11px]">
+                <div class="min-w-0">
+                  <span class="block font-bold text-indigo-900 dark:text-indigo-200 text-[10px] mb-0.5">Capitán</span>
+                  ${puede
+                    ? `<select aria-label="Capitán de ${esc(g.nombre)}" data-grupo-leader="capitan" data-grupo-id="${esc(g.id)}" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-1.5 py-1 bg-slate-50 dark:bg-slate-800 text-[11px] font-medium truncate">${leaderOptions(g.capitan || '')}</select>`
+                    : `<span class="font-semibold text-slate-700 dark:text-slate-200 truncate block">${esc(getUserNameByUsername(g.capitan))}</span>`}
+                </div>
+                <div class="min-w-0">
+                  <span class="block font-bold text-teal-800 dark:text-teal-300 text-[10px] mb-0.5">Auxiliar</span>
+                  ${puede
+                    ? `<select aria-label="Auxiliar de ${esc(g.nombre)}" data-grupo-leader="auxiliar" data-grupo-id="${esc(g.id)}" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-1.5 py-1 bg-slate-50 dark:bg-slate-800 text-[11px] font-medium truncate">${leaderOptions(g.auxiliar || '')}</select>`
+                    : `<span class="font-semibold text-slate-700 dark:text-slate-200 truncate block">${esc(getUserNameByUsername(g.auxiliar))}</span>`}
+                </div>
               </div>
             </section>`;
         }).join('');
@@ -1970,6 +2599,215 @@
       // =========================================================
       // VISTA 9: USUARIOS
       // =========================================================
+      // =========================================================
+      // METAS PERSONALES (Internas de cada usuario)
+      // =========================================================
+      const METAS_STORAGE_KEY = 'los_pinos_metas_personales_v1';
+      let userMetasAll = loadJSON(METAS_STORAGE_KEY, {});
+      if (!userMetasAll || typeof userMetasAll !== 'object') userMetasAll = {};
+
+      function saveUserMetas() {
+        safeSet(METAS_STORAGE_KEY, JSON.stringify(userMetasAll));
+      }
+
+      function getUserMeta(username = currentUser?.username, monthKey = currentMonthKey()) {
+        if (!username) return null;
+        const bucket = userMetasAll[username];
+        if (!bucket || typeof bucket !== 'object') return null;
+        return bucket[monthKey] || null;
+      }
+
+      function getMetaHorasHechas(username = currentUser?.username, monthKey = currentMonthKey()) {
+        const meta = getUserMeta(username, monthKey);
+        if (!meta) return 0;
+        const sumMeta = (meta.logs || []).reduce((acc, x) => acc + (Number(x.hours) || 0), 0);
+        return Math.round(sumMeta * 100) / 100;
+      }
+
+      function getMetaAnimo(hechas, objetivo, hoyHoras) {
+        const falta = Math.round((objetivo - hechas) * 100) / 100;
+        if (objetivo > 0 && hechas >= objetivo) {
+          return '¡Felicidades! Alcanzaste tu meta del mes. ¡Qué gran esfuerzo!';
+        }
+        if (hoyHoras > 0) {
+          return `¡Qué bueno que hoy hiciste ${hoyHoras} h! Vamos, sí puedes llegar a tu meta.`;
+        }
+        const pct = objetivo > 0 ? (hechas / objetivo) * 100 : 0;
+        if (pct >= 75) return `¡Te falta muy poco! Solo ${falta} h para lograr tu meta.`;
+        if (pct >= 40) return `¡Vas muy bien! Sigue así, tú puedes completar las ${falta} h que te faltan.`;
+        if (hechas > 0) return `¡Buen comienzo! Cada hora cuenta, te faltan ${falta} h.`;
+        return '¡Vamos, tú puedes! Registra tu primer día y da el primer paso hacia tu meta.';
+      }
+
+      function tarjetaMetasInicio() {
+        const mes = currentMonthKey();
+        const meta = getUserMeta(currentUser.username, mes);
+        if (!meta || !(Number(meta.target) > 0)) return '';
+        const objetivo = Number(meta.target);
+        const hechas = getMetaHorasHechas(currentUser.username, mes);
+        const falta = Math.max(0, Math.round((objetivo - hechas) * 100) / 100);
+        const pct = Math.min(100, Math.round((hechas / objetivo) * 100));
+        const hoy = isoOffset(0);
+        const hoyHoras = Math.round((meta.logs || []).filter(l => l.date === hoy).reduce((a, x) => a + (Number(x.hours) || 0), 0) * 100) / 100;
+        const animo = getMetaAnimo(hechas, objetivo, hoyHoras);
+
+        return `<section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide text-teal-700 dark:text-teal-300">🎯 Mi meta · ${esc(currentMonthLabel())}</p>
+              <p class="font-extrabold text-lg text-indigo-950 dark:text-white leading-tight mt-0.5">${hechas} h <span class="text-xs font-semibold text-slate-500">de ${objetivo} h (${pct}%)</span></p>
+            </div>
+            <button type="button" data-go="metas" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold transition">
+              Ver mi servicio
+            </button>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="${objetivo}" aria-valuenow="${Math.min(hechas, objetivo)}">
+            <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${pct >= 100 ? '#0f766e' : '#5b3c88'}"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p class="font-semibold text-slate-700 dark:text-slate-200">${esc(animo)}</p>
+            <span class="text-slate-500 font-semibold">${falta > 0 ? `Faltan ${falta} h` : '¡Completada!'}</span>
+          </div>
+        </section>`;
+      }
+
+      function viewMetas() {
+        const mes = currentMonthKey();
+        const meta = getUserMeta(currentUser.username, mes) || { target: 0, logs: [] };
+        const objetivo = Number(meta.target) || 0;
+        const logs = Array.isArray(meta.logs) ? meta.logs : [];
+        const hechas = getMetaHorasHechas(currentUser.username, mes);
+        const estudios = sumPioneerDayStudies(currentUser.username, mes);
+        const falta = Math.max(0, Math.round((objetivo - hechas) * 100) / 100);
+        const pct = objetivo > 0 ? Math.min(100, Math.round((hechas / objetivo) * 100)) : 0;
+        const hoy = isoOffset(0);
+        const hoyHoras = Math.round(logs.filter(l => l.date === hoy).reduce((a, x) => a + (Number(x.hours) || 0), 0) * 100) / 100;
+        const animo = objetivo > 0
+          ? getMetaAnimo(hechas, objetivo, hoyHoras)
+          : (hechas > 0 ? '¡Excelente trabajo! Puedes registrar tu servicio libremente o ponerte una meta si lo deseas.' : 'Registra cuánto has hecho este mes. Ponerse una meta es totalmente opcional.');
+
+        return `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-900 to-teal-800 text-white p-5 shadow-md">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-teal-200">Solo visible para ti · Privado</p>
+              <h2 class="text-xl font-extrabold mt-0.5" style="color:#fff!important">Mi servicio · ${esc(currentMonthLabel())}</h2>
+              <p class="text-xs text-indigo-100 mt-1">Registra tus horas de servicio cuando quieras. Si deseas, también puedes ponerte una meta mensual opcional.</p>
+            </div>
+
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-500">Total registrado este mes</p>
+                  <p class="text-3xl font-extrabold text-indigo-950 dark:text-white">${hechas} h ${objetivo > 0 ? `<span class="text-sm font-semibold text-slate-500">de ${objetivo} h</span>` : ''}</p>
+                  <p class="text-xs font-semibold text-slate-500 mt-0.5">Estudios bíblicos: <strong>${estudios}</strong></p>
+                </div>
+                ${objetivo > 0 ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${pct >= 100 ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200' : 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200'}">${pct}%</span>` : '<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Sin meta (opcional)</span>'}
+              </div>
+              ${objetivo > 0 ? `
+                <div class="w-full h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${pct >= 100 ? '#0f766e' : '#5b3c88'}"></div>
+                </div>
+                <p class="text-xs text-slate-500">${falta > 0 ? `Te faltan <strong>${falta} h</strong> para alcanzar tu meta.` : '¡Meta alcanzada!'}</p>
+              ` : ''}
+              <p class="text-sm font-semibold text-indigo-900 dark:text-indigo-200">${esc(animo)}</p>
+            </section>
+
+            <form id="meta-log-form" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+              <h3 class="text-sm font-extrabold text-indigo-950 dark:text-white">Registrar mi servicio</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-4 space-y-1">
+                  <label for="meta-log-date" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Fecha</label>
+                  <input id="meta-log-date" type="date" required value="${isoOffset(0)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                </div>
+                <div class="sm:col-span-3 space-y-1">
+                  <label for="meta-log-hours" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Horas</label>
+                  <input id="meta-log-hours" type="number" min="0.1" max="24" step="0.1" required placeholder="1.0" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                </div>
+                <div class="sm:col-span-5 space-y-1">
+                  <label for="meta-log-note" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Nota (opcional)</label>
+                  <input id="meta-log-note" type="text" maxlength="100" placeholder="Ej. Predicación en la tarde" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow-sm transition">
+                  + Agregar servicio
+                </button>
+              </div>
+            </form>
+
+            <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm" ${objetivo > 0 ? 'open' : ''}>
+              <summary class="cursor-pointer font-extrabold text-sm text-indigo-950 dark:text-white flex items-center justify-between gap-2">
+                <span>🎯 Meta mensual (opcional)</span>
+                <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">${objetivo > 0 ? `${objetivo} h` : 'Agregar meta'}</span>
+              </summary>
+              <form id="meta-target-form" class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <p class="text-xs text-slate-500">No es obligatorio ponerse una meta, pero si quieres llevar una barra de progreso hacia un objetivo, indícalo aquí.</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input id="meta-target-input" type="number" min="1" max="200" step="0.5" required value="${objetivo > 0 ? esc(objetivo) : ''}" placeholder="Ej. 10 horas" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm transition">
+                    Guardar meta
+                  </button>
+                </div>
+              </form>
+            </details>
+
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2 shadow-sm">
+              <h3 class="text-sm font-extrabold text-indigo-950 dark:text-white">Historial del mes</h3>
+              <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${logs.length ? logs.slice().reverse().map(entry => `
+                  <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                    <div class="min-w-0">
+                      <p class="font-bold text-slate-900 dark:text-white">${esc(entry.date)} · <span class="text-teal-700 dark:text-teal-300">${esc(entry.hours)} h</span></p>
+                      <p class="text-slate-500 dark:text-slate-400 truncate">${esc(entry.note || 'Servicio registrado')}</p>
+                    </div>
+                    <button type="button" data-action="delete-meta-log" data-id="${esc(entry.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold text-[11px] shrink-0">
+                      Borrar
+                    </button>
+                  </div>
+                `).join('') : '<p class="py-4 text-center text-xs text-slate-400">Aún no has registrado servicio este mes.</p>'}
+              </div>
+            </section>
+          </div>`;
+      }
+
+      function viewMiCuenta() {
+        return `
+          <div class="max-w-lg mx-auto space-y-4">
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-900 to-teal-800 text-white p-5 shadow-md">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-teal-200">Configuración personal</p>
+              <h2 class="text-xl font-extrabold mt-0.5" style="color:#fff!important">Mi cuenta</h2>
+              <p class="text-xs text-indigo-100 mt-1">Aquí puedes cambiar tu nombre de usuario y tu clave (PIN).</p>
+            </div>
+
+            <form id="my-account-form" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-sm">
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-slate-500">Nombre</p>
+                <p class="text-sm font-extrabold text-indigo-950 dark:text-white">${esc(currentUser.name)}</p>
+              </div>
+              <label class="block space-y-1 text-xs font-bold text-slate-600 dark:text-slate-300">
+                Nuevo usuario
+                <input id="mc-username" name="username" type="text" required autocapitalize="none" autocomplete="username" value="${esc(currentUser.username)}" class="${CAMPO} mt-1" />
+              </label>
+              <label class="block space-y-1 text-xs font-bold text-slate-600 dark:text-slate-300">
+                Clave / PIN actual (requerida para guardar)
+                <input id="mc-current-pin" name="currentPin" type="password" required autocomplete="current-password" placeholder="••••" class="${CAMPO} mt-1" />
+              </label>
+              <label class="block space-y-1 text-xs font-bold text-slate-600 dark:text-slate-300">
+                Nueva clave / PIN (dejar vacío si no la quieres cambiar)
+                <input id="mc-new-pin" name="newPin" type="password" minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="${CAMPO} mt-1" />
+              </label>
+              <label class="block space-y-1 text-xs font-bold text-slate-600 dark:text-slate-300">
+                Confirmar nueva clave / PIN
+                <input id="mc-confirm-pin" name="confirmPin" type="password" minlength="4" autocomplete="new-password" placeholder="Repite la nueva clave" class="${CAMPO} mt-1" />
+              </label>
+              <p id="mc-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
+              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow-md transition active:scale-[0.99]">
+                Guardar cambios
+              </button>
+            </form>
+          </div>`;
+      }
+
       function viewUsuarios() {
         const rows = users.map(u => {
           const isTest = u.isTestUser || isTestUsername(u.username);
@@ -1977,12 +2815,19 @@
             <tr>
               <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">
                 ${esc(u.name)}
-                ${isTest ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[10px] font-bold">Prueba</span>' : ''}
+                ${u.username === 'mike' ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-indigo-900 text-white text-[10px] font-bold">Admin</span>' : (isTest ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[10px] font-bold">Prueba</span>' : '')}
               </td>
               <td class="py-3 px-3 text-slate-500">@${esc(u.username)}</td>
-              <td class="py-3 px-3">${isTest ? esc(ROLE_LABELS[u.role] || u.role) : `<select aria-label="Rol" data-role-user="${esc(u.username)}" class="rounded-lg border p-1 bg-white dark:bg-slate-800">${Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}" ${k === u.role ? 'selected' : ''}>${v}</option>`).join('')}</select>`}</td>
+              <td class="py-3 px-3">
+                ${isTest ? esc(ROLE_LABELS[u.role] || 'Anciano') : `<select aria-label="Rol" data-role-user="${esc(u.username)}" class="rounded-lg border p-1 bg-white dark:bg-slate-800">${Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}" ${k === u.role || (k === 'anciano' && isElder(u)) ? 'selected' : ''}>${v}</option>`).join('')}</select>`}
+                ${(() => {
+                  const lbls = getElderPrivilegeLabels(u.username);
+                  return lbls.length ? `<div class="flex flex-wrap gap-1 mt-1">${lbls.map(l => `<span class="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[10px] font-bold">${esc(l)}</span>`).join('')}</div>` : '';
+                })()}
+              </td>
               <td class="py-3 px-3 text-center">Grupo ${esc(u.group || 1)}</td>
-              <td class="py-3 px-4 text-right">
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                ${currentUser && currentUser.username === 'mike' ? `<button type="button" data-action="admin-change-pin" data-username="${esc(u.username)}" class="text-indigo-700 dark:text-teal-400 font-semibold hover:underline">Cambiar clave</button>` : ''}
                 ${isTest ? '<span class="text-[11px] text-slate-400 font-semibold">Protegido</span>' : `<button type="button" data-action="delete-user" data-username="${esc(u.username)}" class="text-rose-600 dark:text-rose-400 font-semibold">Eliminar</button>`}
               </td>
             </tr>`;
@@ -2317,6 +3162,63 @@
       document.getElementById('auth-theme-btn').addEventListener('click', toggleTheme);
       document.getElementById('sidebar-theme-btn').addEventListener('click', toggleTheme);
       document.getElementById('logout-btn').addEventListener('click', logout);
+      document.getElementById('btn-nav-back').addEventListener('click', () => {
+        if (navHistory.length > 0) {
+          activeTab = navHistory.pop();
+          renderApp();
+          window.scrollTo(0, 0);
+        } else if (activeTab !== 'inicio') {
+          activeTab = 'inicio';
+          renderApp();
+          window.scrollTo(0, 0);
+        }
+      });
+      document.getElementById('btn-nav-home').addEventListener('click', () => {
+        if (activeTab !== 'inicio') {
+          setActiveTab('inicio');
+          renderApp();
+          window.scrollTo(0, 0);
+        }
+      });
+      document.addEventListener('change', e => {
+        const sel = e.target.closest('[data-elder-priv]');
+        if (sel) {
+          const key = sel.getAttribute('data-elder-priv');
+          const p = ensurePrivilegiosAncianos();
+          p[key] = sel.value || '';
+          saveData();
+          renderApp();
+          showToast('Organigrama actualizado.');
+          return;
+        }
+        const addAux = e.target.closest('[data-add-org-aux]');
+        if (addAux && addAux.value) {
+          const key = addAux.getAttribute('data-add-org-aux');
+          const uname = addAux.value;
+          const p = ensurePrivilegiosAncianos();
+          const auxKey = key + '_aux';
+          if (!Array.isArray(p[auxKey])) p[auxKey] = p[auxKey] ? [p[auxKey]] : [];
+          if (!p[auxKey].includes(uname)) p[auxKey].push(uname);
+          saveData();
+          renderApp();
+          showToast('Auxiliar agregado.');
+        }
+      });
+      document.addEventListener('click', e => {
+        const rem = e.target.closest('[data-action="remove-org-aux"]');
+        if (!rem) return;
+        const key = rem.getAttribute('data-key');
+        const uname = rem.getAttribute('data-user');
+        const p = ensurePrivilegiosAncianos();
+        const auxKey = key + '_aux';
+        if (Array.isArray(p[auxKey])) {
+          p[auxKey] = p[auxKey].filter(x => x !== uname);
+          saveData();
+          renderApp();
+          showToast('Auxiliar quitado.');
+        }
+      });
+
       document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
       document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
       document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
@@ -2324,9 +3226,7 @@
       document.getElementById('tab-btn-login').addEventListener('click', () => switchAuthTab('login'));
       document.getElementById('tab-btn-register').addEventListener('click', () => switchAuthTab('register'));
 
-      document.getElementById('reg-base-role').addEventListener('change', e => {
-        document.getElementById('reg-elder-subrole-wrap').classList.toggle('hidden', e.target.value !== 'anciano_group');
-      });
+
 
       document.getElementById('quick-test-users-grid')?.addEventListener('click', e => {
         const btn = e.target.closest('[data-quick-login]');
@@ -2359,7 +3259,7 @@
         const pin = document.getElementById('reg-pin').value.trim();
         const group = Number(document.getElementById('reg-group').value) || 1;
         const baseRole = document.getElementById('reg-base-role').value;
-        const role = baseRole === 'anciano_group' ? document.getElementById('reg-elder-subrole').value : baseRole;
+        const role = baseRole === 'anciano_group' ? 'anciano' : baseRole;
         const err = document.getElementById('reg-error');
 
         if (!name || !username || pin.length < 4) {
@@ -2382,15 +3282,21 @@
       });
 
       document.getElementById('main-content').addEventListener('click', e => {
+        if (e.target.closest('[data-toggle-org-ancianos]')) {
+          window._orgAncianosOpen = !window._orgAncianosOpen;
+          renderApp();
+          return;
+        }
         if (e.target.closest('[data-add-horas]')) return abrirModalHoras();
         if (e.target.closest('[data-add-user]')) return abrirModalUsuario();
         const b = e.target.closest('[data-go]');
         if (!b) return;
-        activeTab = b.dataset.go;
+        setActiveTab(b.dataset.go);
         renderApp();
         window.scrollTo(0, 0);
       });
       document.getElementById('main-content').addEventListener('change', e => {
+        if (!e.target.dataset.roleUser) return;
         const u = users.find(x => x.username === e.target.dataset.roleUser);
         if (!u || !isElder() || u.username === currentUser.username) return renderApp();
         u.role = e.target.value;
@@ -2403,12 +3309,113 @@
       document.getElementById('sidebar-nav').addEventListener('click', e => {
         const btn = e.target.closest('[data-nav-tab]');
         if (!btn) return;
-        activeTab = btn.getAttribute('data-nav-tab');
+        setActiveTab(btn.getAttribute('data-nav-tab'));
         closeDrawer();
         renderApp();
       });
 
       document.getElementById('main-content').addEventListener('submit', e => {
+        if (e.target.id === 'meta-target-form') {
+          e.preventDefault();
+          const targetVal = Math.round((Number(document.getElementById('meta-target-input').value) || 0) * 100) / 100;
+          if (!(targetVal > 0)) return showToast('Ingresa una meta mayor a 0.', true);
+          const mes = currentMonthKey();
+          userMetasAll[currentUser.username] ||= {};
+          const prev = userMetasAll[currentUser.username][mes] || { logs: [] };
+          userMetasAll[currentUser.username][mes] = { ...prev, target: targetVal };
+          saveUserMetas();
+          renderApp();
+          showToast('Meta guardada. ¡Vamos, tú puedes!');
+          return;
+        }
+
+        if (e.target.id === 'meta-log-form') {
+          e.preventDefault();
+          const date = document.getElementById('meta-log-date').value || isoOffset(0);
+          const hours = Math.round((Number(document.getElementById('meta-log-hours').value) || 0) * 100) / 100;
+          const note = document.getElementById('meta-log-note').value.trim();
+          if (!(hours > 0)) return showToast('Ingresa una cantidad de horas mayor a 0.', true);
+          const mes = currentMonthKey(date);
+          userMetasAll[currentUser.username] ||= {};
+          const prev = userMetasAll[currentUser.username][mes] || { target: 0, logs: [] };
+          prev.logs = Array.isArray(prev.logs) ? prev.logs : [];
+          prev.logs.push({ id: 'ml_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), date, hours, note });
+          userMetasAll[currentUser.username][mes] = prev;
+          saveUserMetas();
+          renderApp();
+          showToast(`¡Qué bueno! Agregaste ${hours} h a tu meta.`);
+          return;
+        }
+
+        if (e.target.id === 'my-account-form') {
+          e.preventDefault();
+          const err = document.getElementById('mc-error');
+          const showErr = (msg) => { err.textContent = msg; err.classList.remove('hidden'); };
+
+          const newUsername = document.getElementById('mc-username').value.trim().toLowerCase().replace(/\s+/g, '');
+          const curPin = document.getElementById('mc-current-pin').value;
+          const newPin = document.getElementById('mc-new-pin').value.trim();
+          const confirmPin = document.getElementById('mc-confirm-pin').value.trim();
+
+          if (!newUsername) return showErr('El usuario no puede estar vacío.');
+          if (curPin !== currentUser.pin) return showErr('La clave / PIN actual no es correcta.');
+          if (newPin && newPin.length < 4) return showErr('La nueva clave debe tener al menos 4 caracteres.');
+          if (newPin !== confirmPin) return showErr('Las nuevas claves no coinciden.');
+
+          const oldUsername = currentUser.username;
+          const usernameChanged = newUsername !== oldUsername;
+          if (usernameChanged && users.some(u => u.username.toLowerCase() === newUsername)) {
+            return showErr('Ese nombre de usuario ya está en uso.');
+          }
+
+          err.classList.add('hidden');
+          const target = users.find(u => u.username === oldUsername);
+          if (!target) return showErr('No se encontró tu usuario.');
+
+          if (usernameChanged) {
+            target.username = newUsername;
+            // Migrar referencias del usuario anterior
+            if (data.informes && data.informes[oldUsername]) {
+              data.informes[newUsername] = data.informes[oldUsername];
+              delete data.informes[oldUsername];
+            }
+            if (data.vistos && data.vistos[oldUsername]) {
+              data.vistos[newUsername] = data.vistos[oldUsername];
+              delete data.vistos[oldUsername];
+            }
+            if (data.privilegiosAncianos) {
+              Object.keys(data.privilegiosAncianos).forEach(k => {
+                const v = data.privilegiosAncianos[k];
+                if (v === oldUsername) data.privilegiosAncianos[k] = newUsername;
+                else if (Array.isArray(v)) data.privilegiosAncianos[k] = v.map(x => x === oldUsername ? newUsername : x);
+              });
+            }
+            if (Array.isArray(data.grupos)) {
+              data.grupos.forEach(g => {
+                if (g.capitan === oldUsername) g.capitan = newUsername;
+                if (g.auxiliar === oldUsername) g.auxiliar = newUsername;
+              });
+            }
+            if (pioneerLogs && pioneerLogs[oldUsername]) {
+              pioneerLogs[newUsername] = pioneerLogs[oldUsername];
+              delete pioneerLogs[oldUsername];
+              savePioneerLogs();
+            }
+            saveData();
+            safeSet(ACTIVE_USER_KEY, newUsername);
+          }
+
+          if (newPin) {
+            target.pin = newPin;
+          }
+
+          currentUser = target;
+          saveUsers();
+          renderApp();
+          showToast('Tu usuario y/o clave fueron actualizados.');
+          return;
+        }
+
         if (e.target.id === 'pioneer-day-form') {
           e.preventDefault();
           const date = document.getElementById('pioneer-day-date').value || isoOffset(0);
@@ -2563,6 +3570,17 @@
             showToast(`Horas sincronizadas: ${sum} h.`);
           }
         }
+        else if (action === 'delete-meta-log') {
+          const id = btn.getAttribute('data-id');
+          const mes = currentMonthKey();
+          const cur = userMetasAll[currentUser.username]?.[mes];
+          if (cur && Array.isArray(cur.logs)) {
+            cur.logs = cur.logs.filter(item => item.id !== id);
+            saveUserMetas();
+            renderApp();
+            showToast('Registro de meta eliminado.');
+          }
+        }
         else if (action === 'delete-pioneer-day') {
           const id = btn.getAttribute('data-id');
           const monthKey = btn.getAttribute('data-month') || currentMonthKey();
@@ -2581,6 +3599,42 @@
             data[col] = data[col].filter(x => x.id !== id);
             saveData(); renderApp(); showToast('Registro eliminado.');
           }
+        }
+        else if (action === 'admin-change-pin') {
+          if (!currentUser || currentUser.username !== 'mike') {
+            showToast('Solo el administrador puede cambiar contraseñas de otros usuarios.', true);
+            return;
+          }
+          const uname = btn.getAttribute('data-username');
+          const target = users.find(u => u.username === uname);
+          if (!target) return;
+          openModal('Cambiar clave — ' + target.name, `
+            <form id="admin-change-pin-form" class="space-y-3">
+              <p class="text-xs text-slate-500">Usuario: <strong>@${esc(target.username)}</strong></p>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Nueva clave / PIN (mínimo 4 caracteres)
+                <input id="acp-new-pin" type="password" required minlength="4" autocomplete="new-password" placeholder="••••" class="${CAMPO} mt-1" />
+              </label>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Confirmar nueva clave / PIN
+                <input id="acp-confirm-pin" type="password" required minlength="4" autocomplete="new-password" placeholder="Repite la nueva clave" class="${CAMPO} mt-1" />
+              </label>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-bold">Guardar clave</button>
+              </div>
+            </form>`);
+          document.getElementById('admin-change-pin-form').addEventListener('submit', ev => {
+            ev.preventDefault();
+            if (!currentUser || currentUser.username !== 'mike') return;
+            const np = document.getElementById('acp-new-pin').value.trim();
+            const cp = document.getElementById('acp-confirm-pin').value.trim();
+            if (np.length < 4) return showToast('La clave debe tener al menos 4 caracteres.', true);
+            if (np !== cp) return showToast('Las claves no coinciden.', true);
+            target.pin = np;
+            saveUsers();
+            closeModal();
+            renderApp();
+            showToast('Clave actualizada para ' + target.name + '.');
+          });
         }
         else if (action === 'delete-user') {
           const uname = btn.getAttribute('data-username');
