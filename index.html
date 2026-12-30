@@ -336,9 +336,9 @@
       const ACTIVE_USER_KEY = 'los_pinos_active_user_limpio';
       const PIONEER_LOGS_KEY = 'los_pinos_pioneer_logs_v1_limpio';
 
-      const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5'};
+      const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5', 'grupos': 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'};
       const icono = (id, t = 28) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="${ICONOS[id] || ICONOS.inicio}"/></svg>`;
-      const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca' };
+      const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca', grupos: '#0d9488' };
       const ROLE_LABELS = {
         coordinador: 'Coordinador (CCA)',
         secretario: 'Secretario',
@@ -432,7 +432,7 @@
       }
 
       function defaultData() {
-        return { informes: {}, vidaMinisterio: [], predicacion: [], rotacion: [], asistencia: [], discursos: [], notasAncianos: [] };
+        return { informes: {}, vidaMinisterio: [], predicacion: [], rotacion: [], asistencia: [], discursos: [], notasAncianos: [], grupos: [] };
       }
 
       function loadJSON(key, fallback) {
@@ -789,6 +789,7 @@
         list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
         if (r === 'secretario' || r === 'coordinador') list.push({ id: 'asistencia', label: 'Asistencia' });
         if (isElder()) list.push({ id: 'ancianos', label: 'Zona de Ancianos' });
+        if (isElder()) list.push({ id: 'grupos', label: 'Grupos' });
         if (isElder()) list.push({ id: 'usuarios', label: 'Usuarios' });
         return list;
       }
@@ -940,6 +941,8 @@
           main.innerHTML = viewAsistencia();
         } else if (activeTab === 'ancianos') {
           main.innerHTML = viewAncianos();
+        } else if (activeTab === 'grupos') {
+          main.innerHTML = viewGrupos();
         } else if (activeTab === 'usuarios') {
           main.innerHTML = viewUsuarios();
         }
@@ -1683,6 +1686,135 @@
       }
 
       // =========================================================
+      // VISTA: GRUPOS (Solo Ancianos pueden crear/editar/borrar)
+      // =========================================================
+      function ensureGrupos() {
+        if (!Array.isArray(data.grupos) || data.grupos.length === 0) {
+          data.grupos = [1, 2, 3, 4, 5].map(n => ({ id: String(n), nombre: 'Grupo ' + n }));
+        }
+        // Asegurar que si algún usuario tiene un número de grupo que no está en la lista, exista
+        users.forEach(u => {
+          const gid = String(u.group || 1);
+          if (!data.grupos.some(g => String(g.id) === gid)) {
+            data.grupos.push({ id: gid, nombre: 'Grupo ' + gid });
+          }
+        });
+        return data.grupos;
+      }
+
+      function getGrupoNombre(groupId) {
+        const gs = ensureGrupos();
+        const found = gs.find(g => String(g.id) === String(groupId));
+        return found ? found.nombre : ('Grupo ' + groupId);
+      }
+
+      function viewGrupos() {
+        const gs = ensureGrupos();
+        const puede = isElder();
+
+        const cards = gs.map(g => {
+          const miembros = users.filter(u => String(u.group || 1) === String(g.id));
+          return `
+            <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-indigo-950 dark:text-white">${esc(g.nombre)}</h3>
+                  <p class="text-xs font-semibold text-teal-700 dark:text-teal-300 mt-0.5">${miembros.length} ${miembros.length === 1 ? 'integrante' : 'integrantes'}</p>
+                </div>
+                ${puede ? `
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-action="edit-grupo" data-id="${esc(g.id)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-200 text-[11px] font-bold hover:bg-indigo-100">Editar</button>
+                    <button type="button" data-action="delete-grupo" data-id="${esc(g.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-[11px] font-bold hover:bg-rose-100">Borrar</button>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="border-t border-slate-100 dark:border-slate-800 pt-2">
+                ${miembros.length
+                  ? `<ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                      ${miembros.map(m => `<li class="flex items-center justify-between gap-2"><span>${esc(m.name)}</span><span class="text-[10px] text-slate-400">${esc(ROLE_LABELS[m.role] || m.role)}</span></li>`).join('')}
+                    </ul>`
+                  : '<p class="text-xs text-slate-400">Sin integrantes asignados.</p>'}
+              </div>
+            </section>`;
+        }).join('');
+
+        const assignRows = users.slice().sort((a, b) => a.name.localeCompare(b.name, 'es')).map(u => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${esc(u.name)}</td>
+            <td class="py-3 px-3 text-slate-500">${esc(ROLE_LABELS[u.role] || u.role)}</td>
+            <td class="py-3 px-4 text-right">
+              ${puede
+                ? `<select aria-label="Asignar grupo" data-assign-group-user="${esc(u.username)}" class="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 bg-white dark:bg-slate-800 text-xs font-semibold">
+                    ${gs.map(g => `<option value="${esc(g.id)}" ${String(u.group || 1) === String(g.id) ? 'selected' : ''}>${esc(g.nombre)}</option>`).join('')}
+                  </select>`
+                : `<span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${esc(getGrupoNombre(u.group || 1))}</span>`}
+            </td>
+          </tr>`).join('');
+
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Grupos de la congregación</h2>
+                <p class="text-xs text-slate-500">Total de grupos: ${gs.length} · Total de integrantes: ${users.length}</p>
+              </div>
+              ${puede ? '<button type="button" data-action="add-grupo" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow-sm">+ Nuevo grupo</button>' : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${cards}
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
+              <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+                <h3 class="text-sm font-bold text-indigo-950 dark:text-white">Asignar grupo a cada usuario</h3>
+              </div>
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+                  <tr><th class="py-3 px-4">Nombre</th><th class="py-3 px-3">Rol</th><th class="py-3 px-4 text-right">Grupo asignado</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${assignRows || '<tr><td colspan="3" class="py-6 text-center text-slate-400">No hay usuarios registrados.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      function openGrupoModal(editItem) {
+        if (!isElder()) return;
+        const isEdit = Boolean(editItem);
+        openModal(isEdit ? 'Editar grupo' : 'Nuevo grupo', `
+          <form id="modal-form-grupo" class="space-y-3">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Nombre del grupo
+              <input type="text" id="f-grupo-nombre" required maxlength="40" value="${isEdit ? esc(editItem.nombre) : ''}" placeholder="Ej. Grupo 6" class="${CAMPO} mt-1" />
+            </label>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">${isEdit ? 'Actualizar' : 'Crear grupo'}</button>
+            </div>
+          </form>`);
+        document.getElementById('modal-form-grupo').addEventListener('submit', e => {
+          e.preventDefault();
+          if (!isElder()) return;
+          const nombre = document.getElementById('f-grupo-nombre').value.trim();
+          if (!nombre) return showToast('Escribe el nombre del grupo.', true);
+          ensureGrupos();
+          if (isEdit) {
+            editItem.nombre = nombre;
+            showToast('Grupo actualizado.');
+          } else {
+            const nextId = String(Math.max(0, ...data.grupos.map(g => Number(g.id) || 0)) + 1);
+            data.grupos.push({ id: nextId, nombre });
+            showToast('Grupo creado.');
+          }
+          saveData();
+          closeModal();
+          renderApp();
+        });
+      }
+
+      // =========================================================
       // VISTA 9: USUARIOS
       // =========================================================
       function viewUsuarios() {
@@ -2133,6 +2265,16 @@
         } else if (e.target.id === 'report-group-filter') {
           reportGroupFilter = e.target.value;
           renderApp();
+        } else if (e.target.hasAttribute('data-assign-group-user')) {
+          if (!isElder()) return renderApp();
+          const uname = e.target.getAttribute('data-assign-group-user');
+          const target = users.find(u => u.username === uname);
+          if (target) {
+            target.group = Number(e.target.value) || e.target.value;
+            saveUsers();
+            renderApp();
+            showToast(`Grupo actualizado para ${target.name}.`);
+          }
         } else if (e.target.id === 'pub-es-auxiliar') {
           document.getElementById('pub-aux-horas-wrap')?.classList.toggle('hidden', !e.target.checked);
         }
@@ -2161,6 +2303,31 @@
           if (item) openAttModal(item);
         }
         else if (action === 'open-nota-modal') openNotaModal();
+        else if (action === 'add-grupo') openGrupoModal(null);
+        else if (action === 'edit-grupo') {
+          if (!isElder()) return;
+          ensureGrupos();
+          const item = data.grupos.find(g => String(g.id) === String(btn.getAttribute('data-id')));
+          if (item) openGrupoModal(item);
+        }
+        else if (action === 'delete-grupo') {
+          if (!isElder()) return;
+          ensureGrupos();
+          const gid = String(btn.getAttribute('data-id'));
+          if (data.grupos.length <= 1) {
+            showToast('Debe quedar al menos un grupo.', true);
+            return;
+          }
+          const hasMembers = users.some(u => String(u.group || 1) === gid);
+          if (hasMembers) {
+            showToast('Reasigna primero a los integrantes de este grupo antes de borrarlo.', true);
+            return;
+          }
+          data.grupos = data.grupos.filter(g => String(g.id) !== gid);
+          saveData();
+          renderApp();
+          showToast('Grupo eliminado.');
+        }
         else if (action === 'export-csv') exportCSV();
         else if (action === 'sync-pioneer-hours') {
           const sum = sumPioneerDayEntries(currentUser.username, currentMonthKey());
