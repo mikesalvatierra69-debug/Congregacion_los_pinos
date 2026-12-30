@@ -93,6 +93,22 @@
     .tablero [role="status"] { background: #626262 !important; color: #fff !important; border: 0 !important; border-radius: .25rem; }
     .tablero [role="status"] .text-rose-700 { color: #ffd45c; }
   </style>
+  <!-- Firebase SDK (compat para funcionar directo en un solo archivo HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB47eDtNxhLlteEwF4w2JiSBhKyFSncI80",
+      authDomain: "congregacion-lospinos.firebaseapp.com",
+      projectId: "congregacion-lospinos",
+      storageBucket: "congregacion-lospinos.firebasestorage.app",
+      messagingSenderId: "794440910418",
+      appId: "1:794440910418:web:a69cd15132700c87ec418b",
+      measurementId: "G-NN7GVS01L5"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.fbDB = firebase.firestore();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
 
@@ -437,9 +453,57 @@
       let activeTab = 'informe_pub';
       let reportGroupFilter = 'all';
 
-      const saveUsers = () => safeSet(USERS_KEY, JSON.stringify(users));
-      const saveData = () => safeSet(DATA_KEY, JSON.stringify(data));
-      const savePioneerLogs = () => safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
+      // Referencias a documentos en Cloud Firestore
+      const colCong = window.fbDB.collection('congregacion');
+      const docUsers = colCong.doc('users');
+      const docData = colCong.doc('data');
+      const docPioneer = colCong.doc('pioneerLogs');
+
+      const saveUsers = () => {
+        safeSet(USERS_KEY, JSON.stringify(users));
+        docUsers.set({ list: users }).catch(err => console.error('Error guardando usuarios:', err));
+      };
+      const saveData = () => {
+        safeSet(DATA_KEY, JSON.stringify(data));
+        docData.set({ payload: data }).catch(err => console.error('Error guardando datos:', err));
+      };
+      const savePioneerLogs = () => {
+        safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
+        docPioneer.set({ payload: pioneerLogs }).catch(err => console.error('Error guardando horas:', err));
+      };
+
+      // Escuchar cambios EN TIEMPO REAL de todos los dispositivos
+      docUsers.onSnapshot(snap => {
+        if (snap.exists && Array.isArray(snap.data().list)) {
+          users = snap.data().list;
+          users.forEach(u => normalizeUserPermissions(u));
+          safeSet(USERS_KEY, JSON.stringify(users));
+          if (currentUser) renderApp();
+        } else {
+          // Primera vez: sube los usuarios locales actuales (ej. Mike)
+          saveUsers();
+        }
+      });
+
+      docData.onSnapshot(snap => {
+        if (snap.exists && snap.data().payload) {
+          data = Object.assign(defaultData(), snap.data().payload);
+          safeSet(DATA_KEY, JSON.stringify(data));
+          if (currentUser) renderApp();
+        } else {
+          saveData();
+        }
+      });
+
+      docPioneer.onSnapshot(snap => {
+        if (snap.exists && snap.data().payload) {
+          pioneerLogs = snap.data().payload;
+          safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
+          if (currentUser) renderApp();
+        } else {
+          savePioneerLogs();
+        }
+      });
 
       const currentMonthKey = (dateStr) => {
         const base = dateStr && /^\d{4}-\d{2}/.test(dateStr) ? dateStr.slice(0, 7) : isoOffset(0).slice(0, 7);
