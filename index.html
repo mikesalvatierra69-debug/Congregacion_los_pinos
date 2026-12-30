@@ -463,49 +463,53 @@
       const docData = colCong.doc('data');
       const docPioneer = colCong.doc('pioneerLogs');
 
-      const saveUsers = () => {
+      // Banderas de seguridad: NO escribir a Firestore hasta haber leído la nube primero
+      let cloudUsersReady = false;
+      let cloudDataReady = false;
+      let cloudPioneerReady = false;
+
+      const saveUsers = (force = false) => {
         safeSet(USERS_KEY, JSON.stringify(users));
+        if (!cloudUsersReady && !force) return;
         docUsers.set({ list: users }).catch(err => console.error('Error guardando usuarios:', err));
       };
-      const saveData = () => {
+      const saveData = (force = false) => {
         safeSet(DATA_KEY, JSON.stringify(data));
+        if (!cloudDataReady && !force) return;
         docData.set({ payload: data }).catch(err => console.error('Error guardando datos:', err));
       };
-      const savePioneerLogs = () => {
+      const savePioneerLogs = (force = false) => {
         safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
+        if (!cloudPioneerReady && !force) return;
         docPioneer.set({ payload: pioneerLogs }).catch(err => console.error('Error guardando horas:', err));
       };
 
       // Escuchar cambios EN TIEMPO REAL de todos los dispositivos
       docUsers.onSnapshot(snap => {
-        if (snap.exists && Array.isArray(snap.data().list)) {
+        cloudUsersReady = true;
+        if (snap.exists && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
           users = snap.data().list;
           users.forEach(u => normalizeUserPermissions(u));
           safeSet(USERS_KEY, JSON.stringify(users));
           if (currentUser) renderApp();
-        } else {
-          // Primera vez: sube los usuarios locales actuales (ej. Mike)
-          saveUsers();
         }
       });
 
       docData.onSnapshot(snap => {
+        cloudDataReady = true;
         if (snap.exists && snap.data().payload) {
           data = Object.assign(defaultData(), snap.data().payload);
           safeSet(DATA_KEY, JSON.stringify(data));
           if (currentUser) renderApp();
-        } else {
-          saveData();
         }
       });
 
       docPioneer.onSnapshot(snap => {
+        cloudPioneerReady = true;
         if (snap.exists && snap.data().payload) {
           pioneerLogs = snap.data().payload;
           safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
           if (currentUser) renderApp();
-        } else {
-          savePioneerLogs();
         }
       });
 
@@ -542,7 +546,7 @@
       function ensureTestUsers() {
         if (!users.some(u => u.username === 'mike')) users.push({ ...TEST_USERS_DEF[0] });
         users.forEach(u => normalizeUserPermissions(u));
-        saveUsers();
+        safeSet(USERS_KEY, JSON.stringify(users));
       }
 
       // =========================================================
@@ -1476,7 +1480,6 @@
           filas.push({ id: 'rot_' + f, fecha: f, presidente: pres, lectura: lect });
         }
         data.rotacion = filas.filter(x => !x.sin);
-        saveData();
         return filas;
       }
       function viewRotacion() {
