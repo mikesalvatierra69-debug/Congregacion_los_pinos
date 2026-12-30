@@ -212,8 +212,10 @@
             <option value="anciano">Anciano</option>
             <option value="coordinador">Coordinador del Cuerpo (CCA)</option>
             <option value="secretario">Secretario</option>
+            <option value="aux_coordinador">Auxiliar de Coordinador</option>
+            <option value="aux_secretario">Auxiliar de Secretario</option>
             <option value="servicio">Superintendente de Servicio</option>
-            <option value="capitan">Capitán de Grupo</option>
+            <option value="aux_servicio">Auxiliar de Supt. de Servicio</option>
           </select>
         </div>
 
@@ -341,9 +343,11 @@
       const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca', grupos: '#0d9488' };
       const ROLE_LABELS = {
         coordinador: 'Coordinador (CCA)',
+        aux_coordinador: 'Auxiliar de Coordinador',
         secretario: 'Secretario',
+        aux_secretario: 'Auxiliar de Secretario',
         servicio: 'Supt. de Servicio',
-        capitan: 'Capitán de Grupo',
+        aux_servicio: 'Auxiliar de Supt. de Servicio',
         anciano: 'Anciano',
         siervo: 'Siervo Ministerial',
         publicador: 'Publicador',
@@ -559,7 +563,7 @@
       // =========================================================
       // ROLES Y PERMISOS
       // =========================================================
-      const isElder = (u = currentUser) => u && ['coordinador', 'secretario', 'servicio', 'capitan', 'anciano'].includes(u.role);
+      const isElder = (u = currentUser) => u && ['coordinador', 'aux_coordinador', 'secretario', 'aux_secretario', 'servicio', 'aux_servicio', 'capitan', 'anciano'].includes(u.role);
       const isPublisherLike = (u = currentUser) => u && ['publicador', 'precursor_regular', 'precursor_auxiliar'].includes(u.role);
       const isPioneer = (u = currentUser) => u && ['precursor_regular', 'precursor_auxiliar'].includes(u.role);
 
@@ -576,16 +580,16 @@
         if (!currentUser) return false;
         if ((mod === 'predicacion' || mod === 'vida_ministerio') && isElder()) return true;
         const r = currentUser.role;
-        if (r === 'coordinador') return true;
+        if (r === 'coordinador' || r === 'aux_coordinador') return true;
         if (r === 'siervo') {
           if (mod === 'discursos') return hasSiervoPerm('conferencia', action);
           if (mod === 'vida_ministerio') return hasSiervoPerm('vida', action);
           if (mod === 'asistencia') return hasSiervoPerm('asistencia', action);
           return false;
         }
-        if (mod === 'informes') return r === 'secretario';
-        if (mod === 'asistencia') return r === 'secretario';
-        if (mod === 'predicacion') return r === 'servicio';
+        if (mod === 'informes') return r === 'secretario' || r === 'aux_secretario';
+        if (mod === 'asistencia') return r === 'secretario' || r === 'aux_secretario';
+        if (mod === 'predicacion') return r === 'servicio' || r === 'aux_servicio';
         if (mod === 'discursos') return isElder();
         if (mod === 'vida_ministerio') return isElder();
         if (mod === 'rotacion') return isElder();
@@ -781,13 +785,13 @@
         }
 
         const list = [];
-        if (r === 'secretario' || r === 'coordinador') list.push({ id: 'informes', label: 'Informes de los hermanos' });
-        if (r === 'capitan') list.push({ id: 'informes', label: 'Informes de mi grupo' });
+        if (['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'].includes(r)) list.push({ id: 'informes', label: 'Informes de los hermanos' });
+        else if (getGruposDeCapitan().length > 0) list.push({ id: 'informes', label: 'Informes de mi grupo' });
         list.push({ id: 'vida_ministerio', label: 'Vida y Ministerio' });
         list.push({ id: 'predicacion', label: 'Territorio y predicación' });
         list.push({ id: 'rotacion', label: 'Presidencia y Lectura' });
         list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
-        if (r === 'secretario' || r === 'coordinador') list.push({ id: 'asistencia', label: 'Asistencia' });
+        if (['secretario', 'aux_secretario', 'coordinador', 'aux_coordinador'].includes(r)) list.push({ id: 'asistencia', label: 'Asistencia' });
         if (isElder()) list.push({ id: 'ancianos', label: 'Zona de Ancianos' });
         if (isElder()) list.push({ id: 'grupos', label: 'Grupos' });
         if (isElder()) list.push({ id: 'usuarios', label: 'Usuarios' });
@@ -1702,6 +1706,12 @@
         return data.grupos;
       }
 
+      function getGruposDeCapitan(username = currentUser?.username) {
+        if (!username) return [];
+        ensureGrupos();
+        return data.grupos.filter(g => g.capitan === username || g.auxiliar === username);
+      }
+
       function getGrupoNombre(groupId) {
         const gs = ensureGrupos();
         const found = gs.find(g => String(g.id) === String(groupId));
@@ -1711,6 +1721,16 @@
       function viewGrupos() {
         const gs = ensureGrupos();
         const puede = isElder();
+
+        const sortedUsers = users.slice().sort((a, b) => a.name.localeCompare(b.name, 'es'));
+        const leaderOptions = (selectedUsername) =>
+          '<option value="">— Sin asignar —</option>' +
+          sortedUsers.map(u => `<option value="${esc(u.username)}" ${u.username === selectedUsername ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
+
+        const getUserNameByUsername = (uname) => {
+          const found = users.find(u => u.username === uname);
+          return found ? found.name : 'Sin asignar';
+        };
 
         const cards = gs.map(g => {
           const miembros = users.filter(u => String(u.group || 1) === String(g.id));
@@ -1728,10 +1748,31 @@
                   </div>
                 ` : ''}
               </div>
+
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 p-2.5 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-indigo-900 dark:text-indigo-200 shrink-0">Capitán:</span>
+                  ${puede
+                    ? `<select aria-label="Capitán de ${esc(g.nombre)}" data-grupo-leader="capitan" data-grupo-id="${esc(g.id)}" class="w-44 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1 bg-white dark:bg-slate-900 text-xs font-medium">${leaderOptions(g.capitan || '')}</select>`
+                    : `<span class="font-semibold text-slate-700 dark:text-slate-200">${esc(getUserNameByUsername(g.capitan))}</span>`}
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-teal-800 dark:text-teal-300 shrink-0">Auxiliar:</span>
+                  ${puede
+                    ? `<select aria-label="Auxiliar de ${esc(g.nombre)}" data-grupo-leader="auxiliar" data-grupo-id="${esc(g.id)}" class="w-44 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1 bg-white dark:bg-slate-900 text-xs font-medium">${leaderOptions(g.auxiliar || '')}</select>`
+                    : `<span class="font-semibold text-slate-700 dark:text-slate-200">${esc(getUserNameByUsername(g.auxiliar))}</span>`}
+                </div>
+              </div>
+
               <div class="border-t border-slate-100 dark:border-slate-800 pt-2">
                 ${miembros.length
                   ? `<ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
-                      ${miembros.map(m => `<li class="flex items-center justify-between gap-2"><span>${esc(m.name)}</span><span class="text-[10px] text-slate-400">${esc(ROLE_LABELS[m.role] || m.role)}</span></li>`).join('')}
+                      ${miembros.map(m => {
+                        const badges = [];
+                        if (g.capitan === m.username) badges.push('<span class="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[9px] font-bold">Capitán</span>');
+                        if (g.auxiliar === m.username) badges.push('<span class="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-200 text-[9px] font-bold">Auxiliar</span>');
+                        return `<li class="flex items-center justify-between gap-2"><span class="truncate">${esc(m.name)} ${badges.join(' ')}</span><span class="text-[10px] text-slate-400 shrink-0">${esc(ROLE_LABELS[m.role] || m.role)}</span></li>`;
+                      }).join('')}
                     </ul>`
                   : '<p class="text-xs text-slate-400">Sin integrantes asignados.</p>'}
               </div>
@@ -2265,6 +2306,18 @@
         } else if (e.target.id === 'report-group-filter') {
           reportGroupFilter = e.target.value;
           renderApp();
+        } else if (e.target.hasAttribute('data-grupo-leader')) {
+          if (!isElder()) return renderApp();
+          ensureGrupos();
+          const gid = String(e.target.getAttribute('data-grupo-id'));
+          const field = e.target.getAttribute('data-grupo-leader');
+          const grp = data.grupos.find(g => String(g.id) === gid);
+          if (grp) {
+            grp[field] = e.target.value || '';
+            saveData();
+            renderApp();
+            showToast((field === 'capitan' ? 'Capitán' : 'Auxiliar') + ' actualizado en ' + grp.nombre + '.');
+          }
         } else if (e.target.hasAttribute('data-assign-group-user')) {
           if (!isElder()) return renderApp();
           const uname = e.target.getAttribute('data-assign-group-user');
