@@ -139,7 +139,7 @@
       <form id="login-form" class="p-5 sm:p-6 space-y-4">
         <div class="space-y-1.5">
           <label for="login-username" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Usuario</label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="Ej. anciano_prueba" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Tu usuario" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
         </div>
         <div class="space-y-1.5">
           <label for="login-pin" class="block text-xs font-bold text-slate-600 dark:text-slate-300">PIN / Contraseña</label>
@@ -150,12 +150,7 @@
           Entrar a mi perfil
         </button>
 
-        <!-- Accesos rápidos de los 9 usuarios de prueba -->
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 text-center">Accesos rápidos de prueba (PIN: 1234)</p>
-          <div id="quick-test-users-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-        </div>
-      </form>
+        </form>
 
       <!-- Form: Crear Cuenta -->
       <form id="register-form" class="hidden p-5 sm:p-6 space-y-3.5">
@@ -320,10 +315,10 @@
       // CONSTANTES Y CLAVES DE STORAGE
       // =========================================================
       const THEME_KEY = 'los_pinos_theme_v2';
-      const USERS_KEY = 'los_pinos_users_v2';
-      const DATA_KEY = 'los_pinos_data_v2';
-      const ACTIVE_USER_KEY = 'los_pinos_active_user';
-      const PIONEER_LOGS_KEY = 'los_pinos_pioneer_logs_v1';
+      const USERS_KEY = 'los_pinos_users_v2_limpio';
+      const DATA_KEY = 'los_pinos_data_v2_limpio';
+      const ACTIVE_USER_KEY = 'los_pinos_active_user_limpio';
+      const PIONEER_LOGS_KEY = 'los_pinos_pioneer_logs_v1_limpio';
 
       const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5'};
       const icono = (id, t = 28) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="${ICONOS[id] || ICONOS.inicio}"/></svg>`;
@@ -341,15 +336,7 @@
       };
 
       const TEST_USERS_DEF = [
-        { username: 'anciano_prueba', pin: '1234', name: 'Anciano de Prueba', role: 'coordinador', group: 1, label: 'Coordinador', isTestUser: true },
-        { username: 'secretario_prueba', pin: '1234', name: 'Secretario de Prueba', role: 'secretario', group: 1, label: 'Secretario', isTestUser: true },
-        { username: 'servicio_prueba', pin: '1234', name: 'Supt. Servicio Prueba', role: 'servicio', group: 2, label: 'Supt. Servicio', isTestUser: true },
-        { username: 'capitan_prueba', pin: '1234', name: 'Capitán de Prueba', role: 'capitan', group: 1, label: 'Capitán', isTestUser: true },
-        { username: 'solo_anciano_prueba', pin: '1234', name: 'Anciano (Sin Cargo)', role: 'anciano', group: 3, label: 'Anciano', isTestUser: true },
-        { username: 'ministerial_prueba', pin: '1234', name: 'Ministerial de Prueba', role: 'siervo', group: 1, label: 'Ministerial', isTestUser: true },
-        { username: 'publicador_prueba', pin: '1234', name: 'Publicador de Prueba', role: 'publicador', group: 1, label: 'Publicador', isTestUser: true },
-        { username: 'precursor_prueba', pin: '1234', name: 'Precursor Regular Prueba', role: 'precursor_regular', group: 2, label: 'Prec. Regular', isTestUser: true },
-        { username: 'auxiliar_prueba', pin: '1234', name: 'Precursor Auxiliar Prueba', role: 'precursor_auxiliar', group: 3, label: 'Prec. Auxiliar', isTestUser: true }
+        { username: 'mike', pin: '1234', name: 'Mike', role: 'coordinador', group: 1 }
       ];
 
       // =========================================================
@@ -429,31 +416,7 @@
       }
 
       function defaultData() {
-        return {
-          informes: {},
-          vidaMinisterio: [
-            { id: 'vm_1', seccion: 'Tesoros de la Biblia', titulo: 'Mantengamos una fe fuerte', minutos: 10, asignado: 'Anciano de Prueba' },
-            { id: 'vm_2', seccion: 'Seamos Mejores Maestros', titulo: 'Empiece conversaciones', minutos: 4, asignado: 'Publicador de Prueba', fecha: isoOffset(4), companero: 'Precursor Regular', punto: 'Naturalidad al conversar' },
-            { id: 'vm_3', seccion: 'Nuestra Vida Cristiana', titulo: 'Necesidades de la congregación', minutos: 15, asignado: 'Secretario de Prueba' }
-          ],
-          predicacion: [
-            { id: 'pr_1', lugar: 'Salón del Reino Los Pinos', fecha: isoOffset(1), hora: '08:30', director: 'Supt. Servicio Prueba' },
-            { id: 'pr_2', lugar: 'Plaza Central', fecha: isoOffset(3), hora: '09:00', director: 'Capitán de Prueba' }
-          ],
-          rotacion: [
-            { id: 'rot_1', fecha: isoOffset(2), presidente: 'Anciano de Prueba', lectura: 'Ministerial de Prueba' }
-          ],
-          asistencia: [
-            { id: 'att_1', fecha: isoOffset(-3), tipo: 'Entre semana', cantidad: 78 },
-            { id: 'att_2', fecha: isoOffset(-1), tipo: 'Fin de semana', cantidad: 96 }
-          ],
-          discursos: [
-            { id: 'disc_1', titulo: 'Cómo hallar verdadera paz', fecha: isoOffset(6), orador: 'Carlos Torres', congregacion: 'Congregación Norte' }
-          ],
-          notasAncianos: [
-            { id: 'n_1', texto: 'Revisar entrega de informes de los 5 grupos antes del día 10.', fecha: isoOffset(0) }
-          ]
-        };
+        return { informes: {}, vidaMinisterio: [], predicacion: [], rotacion: [], asistencia: [], discursos: [], notasAncianos: [] };
       }
 
       function loadJSON(key, fallback) {
@@ -509,28 +472,7 @@
       }
 
       function ensureTestUsers() {
-        TEST_USERS_DEF.forEach(def => {
-          const idx = users.findIndex(u => u.username === def.username);
-          if (idx === -1) {
-            const obj = {
-              username: def.username,
-              pin: def.pin,
-              name: def.name,
-              role: def.role,
-              group: def.group,
-              isTestUser: true
-            };
-            if (def.role === 'siervo') obj.permissions = defaultMinisterialPermissions();
-            users.push(obj);
-          } else {
-            users[idx].pin = def.pin;
-            users[idx].name = def.name;
-            users[idx].role = def.role;
-            users[idx].group = def.group;
-            users[idx].isTestUser = true;
-            if (def.role === 'siervo') normalizeUserPermissions(users[idx]);
-          }
-        });
+        if (!users.some(u => u.username === 'mike')) users.push({ ...TEST_USERS_DEF[0] });
         users.forEach(u => normalizeUserPermissions(u));
         saveUsers();
       }
@@ -1978,7 +1920,7 @@
         document.getElementById('reg-elder-subrole-wrap').classList.toggle('hidden', e.target.value !== 'anciano_group');
       });
 
-      document.getElementById('quick-test-users-grid').addEventListener('click', e => {
+      document.getElementById('quick-test-users-grid')?.addEventListener('click', e => {
         const btn = e.target.closest('[data-quick-login]');
         if (!btn) return;
         const uname = btn.getAttribute('data-quick-login');
