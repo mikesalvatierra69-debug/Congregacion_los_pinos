@@ -718,15 +718,32 @@
         calcularRotacion();
         const hoy = isoOffset(0), limite = sumarDias(hoy, 28), yo = currentUser.name.toLowerCase();
         const vistos = data.vistos?.[currentUser.username] || [];
-        return data.rotacion.filter(x => x.fecha >= hoy && x.fecha <= limite)
-          .flatMap(x => [['presidente', 'presidir'], ['lectura', 'leer']].filter(([k]) => (x[k] || '').toLowerCase() === yo).map(([k, t]) => ({ id: x.fecha + k, fecha: x.fecha, texto: t })))
+        const rotAvisos = data.rotacion.filter(x => x.fecha >= hoy && x.fecha <= limite)
+          .flatMap(x => [['presidente', 'presidir'], ['lectura', 'leer']].filter(([k]) => (x[k] || '').toLowerCase() === yo).map(([k, t]) => ({
+            id: x.fecha + k,
+            fecha: x.fecha,
+            msg: `Te toca <strong>${t}</strong> el sábado ${new Date(x.fecha + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' })}.`
+          })));
+        const discAvisos = (data.discursos || [])
+          .filter(d => d.tipo === 'saliente' && d.fecha >= hoy && (d.orador || '').toLowerCase() === yo)
+          .map(d => {
+            const fechaTxt = new Date(d.fecha + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
+            const tema = [d.bosquejo ? 'Bosq. ' + d.bosquejo : '', d.titulo || ''].filter(Boolean).join(' · ');
+            return {
+              id: 'disc_' + d.id,
+              fecha: d.fecha,
+              msg: `Tienes una <strong>conferencia saliente</strong>${d.congregacion ? ' en <strong>' + esc(d.congregacion) + '</strong>' : ''} el ${fechaTxt}${tema ? ' (' + esc(tema) + ')' : ''}.`
+            };
+          });
+        return [...rotAvisos, ...discAvisos]
+          .sort((a, b) => a.fecha.localeCompare(b.fecha))
           .map(a => ({ ...a, nuevo: !vistos.includes(a.id) }));
       }
       function tarjetaAvisos() {
         return misAvisos().map(a => `<div role="status" class="flex items-center gap-3 rounded-2xl p-4 border-2" style="border-color:#d99a00;background:#fff4cc;color:#1d273d">
           <span class="text-3xl" aria-hidden="true">🔔</span>
-          <p class="flex-1">${a.nuevo ? '<strong class="text-rose-700">Nuevo · </strong>' : ''}Te toca <strong>${a.texto}</strong> el sábado ${new Date(a.fecha + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' })}.</p>
-          ${a.nuevo ? `<button type="button" data-visto="${a.id}" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">Entendido</button>` : ''}</div>`).join('');
+          <p class="flex-1">${a.nuevo ? '<strong class="text-rose-700">Nuevo · </strong>' : ''}${a.msg}</p>
+          ${a.nuevo ? `<button type="button" data-visto="${esc(a.id)}" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">Entendido</button>` : ''}</div>`).join('');
       }
       function actualizarCampana() {
         let b = document.getElementById('campana');
@@ -754,7 +771,7 @@
         const sab = proximoSabado(isoOffset(0));
         const sin = data.rot.sin[sab];
         const turno = data.rotacion.find(x => x.fecha === sab) || {};
-        const c = data.discursos.find(d => d.fecha && proximoSabado(d.fecha) === sab) || {};
+        const c = data.discursos.find(d => d.tipo !== 'saliente' && d.fecha && proximoSabado(d.fecha) === sab) || {};
         const fila = (k, v, ancho = '') => `<div class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 ${ancho}"><dt class="text-xs text-slate-500">${k}</dt><dd class="font-bold min-h-[1.25rem]">${esc(v || '')}</dd></div>`;
         const titulo = new Date(sab + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
         return `<section class="rounded-2xl bg-white dark:bg-slate-900 p-5" style="--c:#0f766e">
@@ -1480,7 +1497,53 @@
         const pasadas = filas.filter(x => x.fecha < hoy);
         const futuras = filas.filter(x => x.fecha >= hoy);
         const actuales = futuras.slice(0, futuras.findIndex(x => !('sin' in x)) + 1);
+        const statsPanel = (k, titulo, colorHex) => {
+          const nombresLista = r[k] || [];
+          if (!nombresLista.length) return '';
+          const stats = nombresLista.map(n => {
+            const hechas = Object.entries(r.hist).filter(([, h]) => h[k] === n).map(([f]) => f).sort();
+            return { nombre: n, total: hechas.length, ultima: hechas.length ? hechas.at(-1) : '' };
+          });
+          const maxTotal = Math.max(1, ...stats.map(s => s.total));
+          const minTotal = Math.min(...stats.map(s => s.total));
+          const ordenados = stats.slice().sort((a, b) => a.total - b.total || (a.ultima || '').localeCompare(b.ultima || ''));
+          const mas = stats.slice().sort((a, b) => b.total - a.total || (b.ultima || '').localeCompare(a.ultima || ''))[0];
+          const menos = ordenados[0];
+          return `<section class="${caja} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold">${titulo}</h3>
+              <span class="text-xs font-semibold text-slate-500">Meta: distribución equitativa</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-xl p-2.5 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800">
+                <p class="text-teal-800 dark:text-teal-300 font-semibold">Menos veces</p>
+                <p class="font-extrabold text-sm text-indigo-950 dark:text-white truncate">${esc(menos.nombre)} (${menos.total})</p>
+              </div>
+              <div class="rounded-xl p-2.5 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
+                <p class="text-indigo-800 dark:text-indigo-300 font-semibold">Más veces</p>
+                <p class="font-extrabold text-sm text-indigo-950 dark:text-white truncate">${esc(mas.nombre)} (${mas.total})</p>
+              </div>
+            </div>
+            <div class="space-y-2 pt-1">
+              ${ordenados.map(s => {
+                const pct = s.total === 0 ? 4 : Math.round((s.total / maxTotal) * 100);
+                const esMin = s.total === minTotal;
+                return `<div class="space-y-0.5 text-xs">
+                  <div class="flex justify-between gap-2">
+                    <span class="font-bold truncate">${esc(s.nombre)}${esMin ? ' <span class="text-teal-700 dark:text-teal-300 font-semibold">· Prioridad</span>' : ''}</span>
+                    <span class="text-slate-500 whitespace-nowrap">${s.total} ${s.total === 1 ? 'vez' : 'veces'} · Últ: ${s.ultima ? dia(s.ultima) : 'nunca'}</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${esMin ? '#0f766e' : colorHex}"></div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </section>`;
+        };
+
         return `<div class="space-y-4"><h2 class="text-xl font-extrabold">Presidencia y Lectura</h2>
+          <div class="grid md:grid-cols-2 gap-3">${statsPanel('lect', '📊 Estadística de Lectura', '#5b3c88')}${statsPanel('pres', '📊 Estadística de Presidencia', '#4338ca')}</div>
           <div class="grid md:grid-cols-2 gap-3">${lista('pres', 'Lista de presidentes')}${lista('lect', 'Lista de lectores')}</div>
           <section class="${caja}"><h3 class="font-bold mb-2">Esta semana toca</h3>${actuales.map(semana).join('')}</section>
           <details class="${caja}"><summary class="cursor-pointer font-bold">Otras semanas (cambios o suplentes)</summary>${pasadas.slice(-1).concat(futuras.slice(actuales.length, actuales.length + 4)).map(semana).join('')}</details></div>`;
@@ -1539,12 +1602,28 @@
         const canDeleteItem = canAction('discursos', 'delete');
         const showActions = canEditItem || canDeleteItem;
 
-        const rows = data.discursos.map(d => `
+        const visitantes = data.discursos.filter(d => d.tipo !== 'saliente');
+        const salientes = data.discursos.filter(d => d.tipo === 'saliente');
+
+        const renderWaBtn = (d) => {
+          const tel = (d.telefono || '').trim();
+          if (!tel) return '<span class="text-slate-400">—</span>';
+          const digits = tel.replace(/\D/g, '');
+          const waNum = digits.length === 11 && digits.startsWith('0') ? '58' + digits.slice(1) : digits;
+          const textoWa = encodeURIComponent(`Hola hermano ${d.orador || ''}, le escribimos de la Congregación Los Pinos respecto a su conferencia del ${d.fecha || ''}${d.titulo ? ' ("' + d.titulo + '")' : ''}.`);
+          return `<div class="flex items-center gap-2 whitespace-nowrap">
+            <span>${esc(tel)}</span>
+            <a href="https://wa.me/${waNum}?text=${textoWa}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">WhatsApp</a>
+          </div>`;
+        };
+
+        const renderRows = (list, isVisitante = false) => list.map(d => `
           <tr>
             <td class="py-3 px-4 font-bold text-indigo-950 dark:text-white">${d.bosquejo ? 'Bosq. ' + esc(d.bosquejo) + ' · ' : ''}${esc(d.titulo || '')}</td>
             <td class="py-3 px-3 whitespace-nowrap">${esc(d.fecha)}</td>
             <td class="py-3 px-3">${esc(d.orador)}</td>
             <td class="py-3 px-3">${esc(d.congregacion)}</td>
+            ${isVisitante ? `<td class="py-3 px-3">${renderWaBtn(d)}</td>` : ''}
             ${showActions ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
               ${canEditItem ? `<button type="button" data-action="edit-disc" data-id="${esc(d.id)}" class="text-indigo-700 dark:text-teal-400 font-semibold hover:underline">Editar</button>` : ''}
               ${canDeleteItem ? `<button type="button" data-action="delete-item" data-col="discursos" data-id="${esc(d.id)}" class="text-rose-600 dark:text-rose-400 font-semibold">Eliminar</button>` : ''}
@@ -1552,18 +1631,48 @@
           </tr>`).join('');
 
         return `
-          <div class="space-y-4">
+          <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Arreglos de Conferencia</h2>
-              ${canCreate ? '<button type="button" data-action="open-disc-modal" class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold">+ Agregar discurso</button>' : ''}
+              <div>
+                <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Arreglos de Conferencia</h2>
+                <p class="text-xs text-slate-500">Oradores que nos visitan y hermanos que salen a dar conferencia.</p>
+              </div>
+              ${canCreate ? `
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-action="open-disc-visitante" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold">+ Visitante (viene)</button>
+                  <button type="button" data-action="open-disc-saliente" class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold">+ Saliente (sale)</button>
+                </div>
+              ` : ''}
             </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
-                  <tr><th class="py-3 px-4">Título</th><th class="py-3 px-3">Fecha</th><th class="py-3 px-3">Orador</th><th class="py-3 px-3">Congregación</th>${showActions ? '<th class="py-3 px-4 text-right">Acción</th>' : ''}</tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${rows || '<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin discursos programados.</td></tr>'}</tbody>
-              </table>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">Hermanos que vienen a dar conferencia</h3>
+                <span class="text-[11px] font-bold text-slate-500">${visitantes.length}</span>
+              </div>
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-teal-50/70 dark:bg-teal-950/40 text-slate-600 dark:text-slate-300">
+                    <tr><th class="py-3 px-4">Título</th><th class="py-3 px-3">Fecha</th><th class="py-3 px-3">Discursante</th><th class="py-3 px-3">Nos visita de</th><th class="py-3 px-3">Teléfono / WhatsApp</th>${showActions ? '<th class="py-3 px-4 text-right">Acción</th>' : ''}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${renderRows(visitantes, true) || '<tr><td colspan="6" class="py-6 text-center text-slate-400">Sin conferencias visitantes programadas.</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-200">Hermanos que salen a dar conferencia <span class="font-medium text-slate-500">(Ancianos y Siervos Ministeriales)</span></h3>
+                <span class="text-[11px] font-bold text-slate-500">${salientes.length}</span>
+              </div>
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-indigo-50/70 dark:bg-indigo-950/40 text-slate-600 dark:text-slate-300">
+                    <tr><th class="py-3 px-4">Título</th><th class="py-3 px-3">Fecha</th><th class="py-3 px-3">Hermano (sale)</th><th class="py-3 px-3">Congregación destino</th>${showActions ? '<th class="py-3 px-4 text-right">Acción</th>' : ''}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${renderRows(salientes) || '<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin conferencias salientes programadas.</td></tr>'}</tbody>
+                </table>
+              </div>
             </div>
           </div>`;
       }
@@ -2047,19 +2156,78 @@
         });
       }
 
-      function openDiscModal(editItem) {
-        const d = editItem || { fecha: proximoSabado(isoOffset(0)) };
-        const campos = [['orador', 'Nombre del discursante'], ['bosquejo', 'Bosquejo'], ['titulo', 'Título del discurso'], ['congregacion', 'De dónde nos visita'], ['cancion', 'Canción']];
-        openModal(editItem ? 'Editar conferencia' : 'Agregar conferencia', `<form id="modal-form-disc" class="space-y-3">
-          <label class="block font-bold">Fecha<input type="date" name="fecha" required value="${esc(d.fecha)}" class="${CAMPO}"></label>
-          ${campos.map(([n, l]) => `<label class="block font-bold">${l}<input name="${n}" value="${esc(d[n] || '')}" class="${CAMPO}"></label>`).join('')}
-          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar</button></form>`);
+      function openDiscModal(editItem, defaultTipo = 'visitante') {
+        const tipoInicial = editItem ? (editItem.tipo === 'saliente' ? 'saliente' : 'visitante') : defaultTipo;
+        const d = editItem || { fecha: proximoSabado(isoOffset(0)), tipo: tipoInicial };
+
+        const oradoresElegibles = users
+          .filter(u => isElder(u) || u.role === 'siervo')
+          .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+        const speakerOptions = (selected) =>
+          '<option value="">— Selecciona anciano o ministerial —</option>' +
+          oradoresElegibles.map(u => `<option value="${esc(u.name)}" ${u.name === selected ? 'selected' : ''}>${esc(u.name)} (${esc(ROLE_LABELS[u.role] || u.role)})</option>`).join('');
+
+        openModal(
+          editItem ? 'Editar conferencia' : (tipoInicial === 'saliente' ? 'Nueva conferencia saliente' : 'Nueva conferencia visitante'),
+          `<form id="modal-form-disc" class="space-y-3">
+            <label class="block font-bold">Tipo de arreglo
+              <select name="tipo" id="f-disc-tipo" class="${CAMPO}">
+                <option value="visitante" ${tipoInicial === 'visitante' ? 'selected' : ''}>Visitante (viene a dar conferencia)</option>
+                <option value="saliente" ${tipoInicial === 'saliente' ? 'selected' : ''}>Saliente (sale a dar conferencia)</option>
+              </select>
+            </label>
+            <label class="block font-bold">Fecha<input type="date" name="fecha" required value="${esc(d.fecha)}" class="${CAMPO}"></label>
+            <div id="f-disc-orador-visitante" class="space-y-3 ${tipoInicial === 'saliente' ? 'hidden' : ''}">
+              <label class="block font-bold">Nombre del discursante<input name="orador_vis" value="${esc(tipoInicial === 'visitante' ? (d.orador || '') : '')}" class="${CAMPO}"></label>
+              <label class="block font-bold">Teléfono / WhatsApp (opcional)<input name="telefono" type="tel" placeholder="Ej. 04121234567 o +584121234567" value="${esc(d.telefono || '')}" class="${CAMPO}"></label>
+            </div>
+            <div id="f-disc-orador-saliente" class="${tipoInicial === 'saliente' ? '' : 'hidden'}">
+              <label class="block font-bold">Hermano que sale (Anciano o Siervo Ministerial)
+                <select name="orador_sal" class="${CAMPO}">${speakerOptions(tipoInicial === 'saliente' ? (d.orador || '') : '')}</select>
+              </label>
+            </div>
+            <label class="block font-bold">Bosquejo<input name="bosquejo" value="${esc(d.bosquejo || '')}" class="${CAMPO}"></label>
+            <label class="block font-bold">Título del discurso<input name="titulo" value="${esc(d.titulo || '')}" class="${CAMPO}"></label>
+            <label class="block font-bold"><span id="f-disc-cong-label">${tipoInicial === 'saliente' ? 'Congregación destino' : 'De dónde nos visita'}</span><input name="congregacion" value="${esc(d.congregacion || '')}" class="${CAMPO}"></label>
+            <label class="block font-bold">Canción<input name="cancion" value="${esc(d.cancion || '')}" class="${CAMPO}"></label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar</button>
+          </form>`
+        );
+
+        const selTipo = document.getElementById('f-disc-tipo');
+        const boxVis = document.getElementById('f-disc-orador-visitante');
+        const boxSal = document.getElementById('f-disc-orador-saliente');
+        const lblCong = document.getElementById('f-disc-cong-label');
+        selTipo.addEventListener('change', () => {
+          const isSal = selTipo.value === 'saliente';
+          boxVis.classList.toggle('hidden', isSal);
+          boxSal.classList.toggle('hidden', !isSal);
+          lblCong.textContent = isSal ? 'Congregación destino' : 'De dónde nos visita';
+        });
+
         document.getElementById('modal-form-disc').addEventListener('submit', e => {
           e.preventDefault();
           if (!canAction('discursos', editItem ? 'edit' : 'create')) return;
-          const v = Object.fromEntries([...new FormData(e.target)].map(([k, x]) => [k, x.trim()]));
-          if (editItem) Object.assign(editItem, v);
-          else data.discursos.push({ id: 'd_' + Date.now(), ...v });
+          const fd = new FormData(e.target);
+          const tipo = fd.get('tipo') === 'saliente' ? 'saliente' : 'visitante';
+          const orador = (tipo === 'saliente' ? fd.get('orador_sal') : fd.get('orador_vis') || '').trim();
+          if (!orador) {
+            showToast(tipo === 'saliente' ? 'Selecciona un anciano o siervo ministerial.' : 'Escribe el nombre del discursante.', true);
+            return;
+          }
+          const payload = {
+            tipo,
+            fecha: (fd.get('fecha') || '').trim(),
+            orador,
+            bosquejo: (fd.get('bosquejo') || '').trim(),
+            titulo: (fd.get('titulo') || '').trim(),
+            congregacion: (fd.get('congregacion') || '').trim(),
+            cancion: (fd.get('cancion') || '').trim(),
+            telefono: tipo === 'visitante' ? (fd.get('telefono') || '').trim() : ''
+          };
+          if (editItem) Object.assign(editItem, payload);
+          else data.discursos.push({ id: 'd_' + Date.now(), ...payload });
           saveData(); closeModal(); renderApp(); showToast('Conferencia guardada.');
         });
       }
@@ -2345,7 +2513,9 @@
         }
         else if (action === 'open-rot-modal') openRotModal();
         else if (action === 'open-pred-modal') openPredModal();
-        else if (action === 'open-disc-modal') openDiscModal(null);
+        else if (action === 'open-disc-modal') openDiscModal(null, 'visitante');
+        else if (action === 'open-disc-visitante') openDiscModal(null, 'visitante');
+        else if (action === 'open-disc-saliente') openDiscModal(null, 'saliente');
         else if (action === 'edit-disc') {
           const item = data.discursos.find(x => x.id === btn.getAttribute('data-id'));
           if (item) openDiscModal(item);
