@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congregación Los Pinos</title>
+  <meta name="theme-color" content="#5b3c88" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            indigo: {50:'#f5f2f9',100:'#ebe4f3',200:'#d6c8e7',300:'#b9a2d6',400:'#9676bd',500:'#74549f',600:'#5b3c88',700:'#4d3274',800:'#402a60',900:'#35244e',950:'#21152f'},
+            teal: {50:'#f0f7fc',100:'#deedf8',200:'#bfdcf1',300:'#90c2e6',400:'#5ba2d6',500:'#3a86c0',600:'#2b6ca3',700:'#255784',800:'#234a6e',900:'#223f5c',950:'#16283d'}
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Poppins', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body { font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+    @media print { .no-print { display: none !important; } }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    .drawer-transition { transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    h1,h2,h3 { font-family: 'Poppins', system-ui, sans-serif; letter-spacing: 0 !important; }
+    main .text-xs, #modal-body .text-xs { font-size: .875rem; line-height: 1.35rem; }
+    input, select, textarea { font-size: 16px !important; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #dcab3d; outline-offset: 2px; }
+    .pinos { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20200%27%20preserveAspectRatio%3D%27xMaxYMax%20slice%27%3E%3Ccircle%20cx%3D%27340%27%20cy%3D%2755%27%20r%3D%2728%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20d%3D%27M0%20160Q100%20110%20220%20155T400%20135V200H0Z%27%20fill%3D%27%237cc36a%27/%3E%3Cpath%20d%3D%27M0%20185Q180%20145%20400%20175V200H0Z%27%20fill%3D%27%233f8f5a%27/%3E%3Cpath%20d%3D%27M225%20160v-35l40-22%2040%2022v35z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M258%20160v-20h14v20zM235%20132h14v11h-14zM281%20132h14v11h-14z%27%20fill%3D%27%234a6da7%27/%3E%3Cg%20fill%3D%27%232f7a45%27%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27132%27%20r%3D%2716%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%27144%27%20r%3D%2711%27/%3E%3C/g%3E%3Cpath%20d%3D%27M327%20140h6v24h-6zM203%20150h4v18h-4z%27%20fill%3D%27%238a5a33%27/%3E%3Cpath%20d%3D%27M338%20172q14-8%2026%200q12-8%2026%200v18q-14-6-26%200q-12-6-26%200z%27%20fill%3D%27%23fff%27%20stroke%3D%27%239f1239%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M364%20172v18%27%20stroke%3D%27%239f1239%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") right bottom / cover, linear-gradient(#2e4a7d, #8fc3ea); text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    main h2 { color: #5b3c88 !important; font-size: 1.6rem; }
+    .dark main h2 { color: #f1f4f8 !important; }
+    main .pinos h2 { color: #fff !important; font-size: 1.8rem; }
+    h2 + p { letter-spacing: .02em; }
+    .rounded-3xl, .rounded-2xl { border-radius: .5rem !important; }
+    .rounded-xl { border-radius: .375rem !important; }
+    main table thead { background: color-mix(in srgb, var(--c) 12%, transparent) !important; }
+    main section { border-top: 2px solid #a0b4d8; }
+    .tile { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #fff)); color: #fff; border-radius: 1.25rem; padding: 1rem; text-align: left; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.35); box-shadow: 0 8px 18px -8px var(--c); transition: transform .2s; }
+    .tile:hover { transform: translateY(-3px) rotate(-1deg); }
+    .tile span { display: inline-flex; padding: .6rem; margin-bottom: .6rem; border-radius: 999px; background: rgba(255,255,255,.22); }
+    main section { background: color-mix(in srgb, var(--c) 7%, transparent) !important; }
+    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+    body { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27none%27%20stroke%3D%27%234a6da7%27%20stroke-width%3D%271.6%27%20opacity%3D%27.14%27%3E%3Cpath%20d%3D%27M20%2040q14-7%2028%200v26q-14-7-28%200zM48%2040q14-7%2028%200v26q-14-7-28%200z%27/%3E%3Cpath%20d%3D%27M140%2060q30-10%2050-40M152%2054q-4-14%208-16q4%2012-8%2016M170%2042q14%204%2018-8q-12-6-18%208%27/%3E%3Cpath%20d%3D%27M130%20170v-22l20-14%2020%2014v22zM145%20170v-12h10v12%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%27150%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M50%20128v-8M50%20172v8M28%20150h-8M72%20150h8%27/%3E%3C/svg%3E"), linear-gradient(170deg,rgba(143,195,234,.35),rgba(255,212,92,.18) 55%,rgba(124,195,106,.3)); background-attachment: fixed; }
+    summary::-webkit-details-marker { display: none; }
+    .tablero h2 { font-size: 1.2rem !important; }
+    .tablero .pinos { text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+    .tablero .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .25rem; padding: .5rem .25rem; border-radius: .75rem; font-size: .75rem; line-height: 1.15; }
+    .tablero .tile span { margin: 0; padding: .35rem; }
+    .tablero section { padding: .75rem !important; border: 1px solid color-mix(in srgb, var(--c, #5b3c88) 35%, transparent); border-top: 4px solid var(--c, #5b3c88); border-radius: .75rem !important; font-size: .875rem; }
+    .tablero h3 { font-size: .95rem; margin-bottom: .25rem !important; }
+    .tablero h4 { margin-top: .25rem !important; }
+    .tablero dt { width: 6.5rem !important; }
+    .tablero dl > div { padding: 0; }
+    .tablero article { padding: .4rem 0 !important; }
+    .tablero article p { font-size: .95rem !important; margin: 0 !important; }
+    .tablero .text-5xl { font-size: 1.8rem; line-height: 2.2rem; }
+    .tablero .rounded-3xl { padding: .75rem !important; border-radius: .75rem !important; }
+    .tablero [data-add-horas] { width: 2.75rem; height: 2.75rem; font-size: 1.6rem; }
+    .tablero [role="status"] { padding: .5rem .75rem; font-size: .875rem; }
+    .tablero dl.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+    .tablero dl.mini dt { width: auto !important; }
+    .tablero dl.mini > div { padding: .25rem .5rem; }
+    body { background: #f1f1f1; -webkit-font-smoothing: antialiased; }
+    .dark body, body.dark { background: #16131c; }
+    header.sticky { background: #5b3c88 !important; color: #fff; border: 0 !important; }
+    header.sticky h1, header.sticky h2, header.sticky p { color: #fff !important; }
+    #sidebar { background: #dedede; } .dark #sidebar { background: #1d1826; }
+    .tablero { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+    .tablero .fecha { background: #fff; color: #5b3c88; text-align: center; padding: 1.25rem .75rem; border-bottom: 1px solid #ccc; }
+    .dark .tablero .fecha { background: #221c2e; color: #d6c8e7; border-color: #402a60; }
+    .tablero .fecha h2 { color: inherit !important; font-size: 1.6rem !important; }
+    .tablero .tile { background: none; box-shadow: none; color: #1d1b22; text-shadow: none; padding: 0; justify-content: flex-start; font-weight: 500; }
+    .dark .tablero .tile { color: #eee; }
+    .tablero .tile span { display: flex; width: 2.5rem; height: 2.5rem; border-radius: .6rem; color: #fff; align-items: center; justify-content: center; background: radial-gradient(circle at 75% 20%, rgba(255,255,255,.55), transparent 35%), linear-gradient(160deg, color-mix(in srgb, var(--c) 65%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000)); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    .tablero .tile span svg { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+    .tablero .tile { align-items: center; font-size: .72rem; overflow-wrap: anywhere; }
+    .tablero .tile:hover span { filter: brightness(1.12); }
+    .tablero section { background: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .dark .tablero section { background: #221c2e !important; }
+    .tablero [role="status"] { background: #626262 !important; color: #fff !important; border: 0 !important; border-radius: .25rem; }
+    .tablero [role="status"] .text-rose-700 { color: #ffd45c; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ========================================================= -->
+  <!-- PANTALLA DE AUTENTICACIÓN (Iniciar sesión / Crear cuenta) -->
+  <!-- ========================================================= -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 pinos">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-indigo-200/20 dark:border-slate-800 overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-teal-800 px-6 py-6 text-white flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-teal-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight">Congregación Los Pinos</h1>
+            <p class="text-xs text-indigo-100/90">Gestión organizada en 5 grupos</p>
+          </div>
+        </div>
+        <button type="button" id="auth-theme-btn" aria-label="Cambiar tema" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9H21M3 12h1m15.07-6.07l-.71.71M5.64 18.36l-.71.71m12.73 0l-.71-.71M5.64 5.64l-.71-.71M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 m-5 mb-0 rounded-2xl">
+        <button type="button" id="tab-btn-login" class="py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-indigo-900 dark:text-white shadow-sm">
+          Iniciar sesión
+        </button>
+        <button type="button" id="tab-btn-register" class="py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-indigo-900 dark:hover:text-white">
+          Crear cuenta
+        </button>
+      </div>
+
+      <!-- Form: Iniciar Sesión -->
+      <form id="login-form" class="p-5 sm:p-6 space-y-4">
+        <div class="space-y-1.5">
+          <label for="login-username" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Usuario</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Ej. anciano_prueba" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="login-pin" class="block text-xs font-bold text-slate-600 dark:text-slate-300">PIN / Contraseña</label>
+          <input id="login-pin" type="password" required autocomplete="current-password" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow-md transition active:scale-[0.99]">
+          Entrar a mi perfil
+        </button>
+
+        <!-- Accesos rápidos de los 9 usuarios de prueba -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 text-center">Accesos rápidos de prueba (PIN: 1234)</p>
+          <div id="quick-test-users-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </form>
+
+      <!-- Form: Crear Cuenta -->
+      <form id="register-form" class="hidden p-5 sm:p-6 space-y-3.5">
+        <div class="space-y-1">
+          <label for="reg-name" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Nombre completo</label>
+          <input id="reg-name" type="text" required placeholder="Ej. Luis Ramírez" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="reg-username" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Usuario</label>
+            <input id="reg-username" type="text" required placeholder="Sin espacios" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div class="space-y-1">
+            <label for="reg-pin" class="block text-xs font-bold text-slate-600 dark:text-slate-300">PIN (mín. 4 caracteres)</label>
+            <input id="reg-pin" type="password" required minlength="4" placeholder="1234" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="reg-group" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Grupo</label>
+            <select id="reg-group" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="1">Grupo 1</option>
+              <option value="2">Grupo 2</option>
+              <option value="3">Grupo 3</option>
+              <option value="4">Grupo 4</option>
+              <option value="5">Grupo 5</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="reg-base-role" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Rol / Privilegio</label>
+            <select id="reg-base-role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="publicador">Publicador</option>
+              <option value="precursor_regular">Precursor Regular</option>
+              <option value="precursor_auxiliar">Precursor Auxiliar Indefinido</option>
+              </select>
+          </div>
+        </div>
+
+        <!-- Desplegable dinámico de Privilegios de Anciano -->
+        <div id="reg-elder-subrole-wrap" class="hidden space-y-1 p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900">
+          <label for="reg-elder-subrole" class="block text-xs font-bold text-indigo-900 dark:text-indigo-200">Privilegio / Responsabilidad de Anciano</label>
+          <select id="reg-elder-subrole" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            <option value="anciano">Anciano</option>
+            <option value="coordinador">Coordinador del Cuerpo (CCA)</option>
+            <option value="secretario">Secretario</option>
+            <option value="servicio">Superintendente de Servicio</option>
+            <option value="capitan">Capitán de Grupo</option>
+          </select>
+        </div>
+
+        <p id="reg-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold shadow-md transition active:scale-[0.99]">
+          Registrar y entrar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APLICACIÓN PRINCIPAL                                      -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- Backdrop móvil para drawer -->
+    <div id="mobile-drawer-backdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-40 lg:hidden no-print"></div>
+
+    <!-- Barra lateral fija (lg+) / Drawer deslizable desde la izquierda (móvil) -->
+    <aside id="sidebar" class="drawer-transition fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col -translate-x-full lg:translate-x-0 no-print">
+      <!-- Brand -->
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-900 to-teal-700 flex items-center justify-center text-white shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-sm text-indigo-950 dark:text-white truncate">Los Pinos</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Congregación</p>
+          </div>
+        </div>
+        <button type="button" id="close-drawer-btn" aria-label="Cerrar menú" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Perfil activo -->
+      <div class="mx-4 mt-4 p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
+        <p id="sidebar-user-name" class="text-sm font-bold text-indigo-950 dark:text-white truncate"></p>
+        <div class="mt-1 flex flex-wrap items-center gap-1.5">
+          <span id="sidebar-user-role" class="inline-flex px-2 py-0.5 rounded-full bg-indigo-900 text-white text-[10px] font-bold"></span>
+          <span id="sidebar-user-group" class="inline-flex px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-200 text-[10px] font-bold"></span>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
+
+      <!-- Acciones inferiores -->
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+        <button type="button" id="sidebar-theme-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+          <span>Modo claro / oscuro</span>
+          <svg class="w-4 h-4 text-violet-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+        <button type="button" id="logout-btn" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200/70 dark:border-rose-900 text-xs font-bold text-rose-700 dark:text-rose-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span>Cerrar perfil</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Columna Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Menú hamburguesa arriba a la izquierda en móvil) -->
+      <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="open-drawer-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 -ml-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-indigo-950 dark:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-base font-extrabold text-indigo-950 dark:text-white truncate">Congregación Los Pinos</h1>
+            <p id="header-subtitle" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="header-month-badge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-[11px] font-bold"></span>
+        </div>
+      </header>
+
+      <!-- Área de contenido dinámico -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- Modal Global -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 no-print">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <h3 id="modal-title" class="text-base font-bold text-indigo-950 dark:text-white"></h3>
+        <button type="button" data-action="close-modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================
+      // CONSTANTES Y CLAVES DE STORAGE
+      // =========================================================
+      const THEME_KEY = 'los_pinos_theme_v2';
+      const USERS_KEY = 'los_pinos_users_v2';
+      const DATA_KEY = 'los_pinos_data_v2';
+      const ACTIVE_USER_KEY = 'los_pinos_active_user';
+      const PIONEER_LOGS_KEY = 'los_pinos_pioneer_logs_v1';
+
+      const ICONOS = {'inicio': 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', 'informe_pub': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', 'informes': 'M4 20h16M7 20v-7M12 20V5M17 20v-11', 'vida_ministerio': 'M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14', 'predicacion': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'rotacion': 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3', 'discursos': 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 'asistencia': 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-7 12-7 12 0M16 11l2 2 4-4', 'ancianos': 'M12 21C3 14 3 6 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 16z', 'usuarios': 'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c0-7 12-7 12 0M16 15c4 0 6 2 6 5'};
+      const icono = (id, t = 28) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="${ICONOS[id] || ICONOS.inicio}"/></svg>`;
+      const COLORES = { inicio: '#5b3c88', informe_pub: '#c2410c', informes: '#0369a1', vida_ministerio: '#9f1239', predicacion: '#a16207', rotacion: '#6d28d9', discursos: '#0f766e', asistencia: '#3f7a1f', ancianos: '#be185d', usuarios: '#4338ca' };
+      const ROLE_LABELS = {
+        coordinador: 'Coordinador (CCA)',
+        secretario: 'Secretario',
+        servicio: 'Supt. de Servicio',
+        capitan: 'Capitán de Grupo',
+        anciano: 'Anciano',
+        siervo: 'Siervo Ministerial',
+        publicador: 'Publicador',
+        precursor_regular: 'Precursor Regular',
+        precursor_auxiliar: 'Precursor Auxiliar Indefinido'
+      };
+
+      const TEST_USERS_DEF = [
+        { username: 'anciano_prueba', pin: '1234', name: 'Anciano de Prueba', role: 'coordinador', group: 1, label: 'Coordinador', isTestUser: true },
+        { username: 'secretario_prueba', pin: '1234', name: 'Secretario de Prueba', role: 'secretario', group: 1, label: 'Secretario', isTestUser: true },
+        { username: 'servicio_prueba', pin: '1234', name: 'Supt. Servicio Prueba', role: 'servicio', group: 2, label: 'Supt. Servicio', isTestUser: true },
+        { username: 'capitan_prueba', pin: '1234', name: 'Capitán de Prueba', role: 'capitan', group: 1, label: 'Capitán', isTestUser: true },
+        { username: 'solo_anciano_prueba', pin: '1234', name: 'Anciano (Sin Cargo)', role: 'anciano', group: 3, label: 'Anciano', isTestUser: true },
+        { username: 'ministerial_prueba', pin: '1234', name: 'Ministerial de Prueba', role: 'siervo', group: 1, label: 'Ministerial', isTestUser: true },
+        { username: 'publicador_prueba', pin: '1234', name: 'Publicador de Prueba', role: 'publicador', group: 1, label: 'Publicador', isTestUser: true },
+        { username: 'precursor_prueba', pin: '1234', name: 'Precursor Regular Prueba', role: 'precursor_regular', group: 2, label: 'Prec. Regular', isTestUser: true },
+        { username: 'auxiliar_prueba', pin: '1234', name: 'Precursor Auxiliar Prueba', role: 'precursor_auxiliar', group: 3, label: 'Prec. Auxiliar', isTestUser: true }
+      ];
+
+      // =========================================================
+      // HELPERS SEGUROS
+      // =========================================================
+      const esc = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+      const safeRemove = (k) => { try { localStorage.removeItem(k); } catch {} };
+
+      const isoOffset = (days = 0) => {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      };
+
+      const currentMonthLabel = () => {
+        const d = new Date();
+        return d.toLocaleDateString('es-VE', { month: 'long', year: 'numeric' });
+      };
+
+      const showToast = (msg, isError = false) => {
+        const box = document.getElementById('toast-container');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold border transition-all duration-300 ${
+          isError
+            ? 'bg-rose-600 text-white border-rose-500'
+            : 'bg-indigo-950 text-white border-teal-500/50'
+        }`;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-1');
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      };
+
+      // =========================================================
+      // ESTADO DE DATOS
+      // =========================================================
+      function defaultMinisterialPermissions() {
+        return {
+          conferencia: { create: false, edit: false, delete: false },
+          vida: { create: false, edit: false, delete: false },
+          asistencia: { create: false, edit: false, delete: false }
+        };
+      }
+
+      function normalizeUserPermissions(u) {
+        if (!u || u.role !== 'siervo') return u;
+        const cur = u.permissions && typeof u.permissions === 'object' ? u.permissions : {};
+        u.permissions = {
+          conferencia: {
+            create: Boolean(cur.conferencia?.create),
+            edit: Boolean(cur.conferencia?.edit),
+            delete: Boolean(cur.conferencia?.delete)
+          },
+          vida: {
+            create: Boolean(cur.vida?.create),
+            edit: Boolean(cur.vida?.edit),
+            delete: Boolean(cur.vida?.delete)
+          },
+          asistencia: {
+            create: Boolean(cur.asistencia?.create),
+            edit: Boolean(cur.asistencia?.edit),
+            delete: Boolean(cur.asistencia?.delete)
+          }
+        };
+        return u;
+      }
+
+      function defaultData() {
+        return {
+          informes: {},
+          vidaMinisterio: [
+            { id: 'vm_1', seccion: 'Tesoros de la Biblia', titulo: 'Mantengamos una fe fuerte', minutos: 10, asignado: 'Anciano de Prueba' },
+            { id: 'vm_2', seccion: 'Seamos Mejores Maestros', titulo: 'Empiece conversaciones', minutos: 4, asignado: 'Publicador de Prueba', fecha: isoOffset(4), companero: 'Precursor Regular', punto: 'Naturalidad al conversar' },
+            { id: 'vm_3', seccion: 'Nuestra Vida Cristiana', titulo: 'Necesidades de la congregación', minutos: 15, asignado: 'Secretario de Prueba' }
+          ],
+          predicacion: [
+            { id: 'pr_1', lugar: 'Salón del Reino Los Pinos', fecha: isoOffset(1), hora: '08:30', director: 'Supt. Servicio Prueba' },
+            { id: 'pr_2', lugar: 'Plaza Central', fecha: isoOffset(3), hora: '09:00', director: 'Capitán de Prueba' }
+          ],
+          rotacion: [
+            { id: 'rot_1', fecha: isoOffset(2), presidente: 'Anciano de Prueba', lectura: 'Ministerial de Prueba' }
+          ],
+          asistencia: [
+            { id: 'att_1', fecha: isoOffset(-3), tipo: 'Entre semana', cantidad: 78 },
+            { id: 'att_2', fecha: isoOffset(-1), tipo: 'Fin de semana', cantidad: 96 }
+          ],
+          discursos: [
+            { id: 'disc_1', titulo: 'Cómo hallar verdadera paz', fecha: isoOffset(6), orador: 'Carlos Torres', congregacion: 'Congregación Norte' }
+          ],
+          notasAncianos: [
+            { id: 'n_1', texto: 'Revisar entrega de informes de los 5 grupos antes del día 10.', fecha: isoOffset(0) }
+          ]
+        };
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = safeGet(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      let users = loadJSON(USERS_KEY, []);
+      if (!Array.isArray(users)) users = [];
+      let data = Object.assign(defaultData(), loadJSON(DATA_KEY, {}));
+      let pioneerLogs = loadJSON(PIONEER_LOGS_KEY, {});
+      if (!pioneerLogs || typeof pioneerLogs !== 'object') pioneerLogs = {};
+      let currentUser = null;
+      let activeTab = 'informe_pub';
+      let reportGroupFilter = 'all';
+
+      const saveUsers = () => safeSet(USERS_KEY, JSON.stringify(users));
+      const saveData = () => safeSet(DATA_KEY, JSON.stringify(data));
+      const savePioneerLogs = () => safeSet(PIONEER_LOGS_KEY, JSON.stringify(pioneerLogs));
+
+      const currentMonthKey = (dateStr) => {
+        const base = dateStr && /^\d{4}-\d{2}/.test(dateStr) ? dateStr.slice(0, 7) : isoOffset(0).slice(0, 7);
+        return base;
+      };
+
+      function getPioneerDayEntries(username, monthKey = currentMonthKey()) {
+        const userBucket = pioneerLogs[username];
+        if (!userBucket || typeof userBucket !== 'object') return [];
+        const entries = userBucket[monthKey];
+        return Array.isArray(entries) ? entries : [];
+      }
+
+      function sumPioneerDayEntries(username, monthKey = currentMonthKey()) {
+        const entries = getPioneerDayEntries(username, monthKey);
+        const total = entries.reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
+        return Math.round(total * 100) / 100;
+      }
+
+      function getMotivationalPhrase(hours, isAux) {
+        const target = isAux ? 30 : 50;
+        if (hours >= target) return 'Meta alcanzada con gozo; tu constancia edifica a toda la congregación.';
+        if (hours >= target * 0.6) return 'Excelente ritmo este mes; cada visita y conversación da fruto.';
+        if (hours > 0) return 'Buen avance diario; un paso fiel a la vez suma grandes bendiciones.';
+        return 'Constancia paso a paso; registra tu primer día de servicio para comenzar.';
+      }
+
+      function isTestUsername(username) {
+        return TEST_USERS_DEF.some(t => t.username === username);
+      }
+
+      function ensureTestUsers() {
+        TEST_USERS_DEF.forEach(def => {
+          const idx = users.findIndex(u => u.username === def.username);
+          if (idx === -1) {
+            const obj = {
+              username: def.username,
+              pin: def.pin,
+              name: def.name,
+              role: def.role,
+              group: def.group,
+              isTestUser: true
+            };
+            if (def.role === 'siervo') obj.permissions = defaultMinisterialPermissions();
+            users.push(obj);
+          } else {
+            users[idx].pin = def.pin;
+            users[idx].name = def.name;
+            users[idx].role = def.role;
+            users[idx].group = def.group;
+            users[idx].isTestUser = true;
+            if (def.role === 'siervo') normalizeUserPermissions(users[idx]);
+          }
+        });
+        users.forEach(u => normalizeUserPermissions(u));
+        saveUsers();
+      }
+
+      // =========================================================
+      // TEMA CLARO / OSCURO
+      // =========================================================
+      function applyTheme() {
+        const saved = safeGet(THEME_KEY) || 'light';
+        document.documentElement.classList.toggle('dark', saved === 'dark');
+        document.documentElement.classList.toggle('light', saved !== 'dark');
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.contains('dark');
+        safeSet(THEME_KEY, isDark ? 'light' : 'dark');
+        applyTheme();
+      }
+
+      // =========================================================
+      // ROLES Y PERMISOS
+      // =========================================================
+      const isElder = (u = currentUser) => u && ['coordinador', 'secretario', 'servicio', 'capitan', 'anciano'].includes(u.role);
+      const isPublisherLike = (u = currentUser) => u && ['publicador', 'precursor_regular', 'precursor_auxiliar'].includes(u.role);
+      const isPioneer = (u = currentUser) => u && ['precursor_regular', 'precursor_auxiliar'].includes(u.role);
+
+      function hasSiervoPerm(modKey, action) {
+        if (!currentUser || currentUser.role !== 'siervo') return false;
+        normalizeUserPermissions(currentUser);
+        const mod = currentUser.permissions[modKey];
+        if (!mod) return false;
+        if (action === 'any') return Boolean(mod.create || mod.edit || mod.delete);
+        return Boolean(mod[action]);
+      }
+
+      function canAction(mod, action) {
+        if (!currentUser) return false;
+        if ((mod === 'predicacion' || mod === 'vida_ministerio') && isElder()) return true;
+        const r = currentUser.role;
+        if (r === 'coordinador') return true;
+        if (r === 'siervo') {
+          if (mod === 'discursos') return hasSiervoPerm('conferencia', action);
+          if (mod === 'vida_ministerio') return hasSiervoPerm('vida', action);
+          if (mod === 'asistencia') return hasSiervoPerm('asistencia', action);
+          return false;
+        }
+        if (mod === 'informes') return r === 'secretario';
+        if (mod === 'asistencia') return r === 'secretario';
+        if (mod === 'predicacion') return r === 'servicio';
+        if (mod === 'discursos') return isElder();
+        if (mod === 'vida_ministerio') return isElder();
+        if (mod === 'rotacion') return isElder();
+        if (mod === 'ancianos') return isElder();
+        return false;
+      }
+
+      function getVisibleModules() {
+        return [{ id: 'inicio', label: 'Inicio' }, ...getRoleModules()];
+      }
+
+      function viewInicio() {
+        calcularRotacion();
+        const h = new Date().getHours(), hoy = isoOffset(0), yo = currentUser.name;
+        const saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+        const dia = f => new Date(f + 'T12:00').toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+        const salida = [...(data.predicacion || [])].filter(p => p.fecha >= hoy).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))[0];
+        const eq = n => (n || '').toLowerCase() === yo.toLowerCase();
+        const mias = [
+          ...(data.vidaMinisterio || []).filter(x => (eq(x.asignado) || eq(x.companero)) && (!x.fecha || x.fecha >= hoy)).map(x => ({ t: `${x.num ? x.num + '. ' : ''}${x.tema || x.titulo}`, tipo: x.tipo, l: x.lectura, f: x.fecha, c: eq(x.asignado) ? x.companero : x.asignado, p: x.punto })),
+          ...[['presidente', 'Presidencia (fin de semana)'], ['lectura', 'Lectura (fin de semana)']].map(([k, t]) => { const x = (data.rotacion || []).find(r => r.fecha >= hoy && eq(r[k])); return x && { t, f: x.fecha }; }).filter(Boolean)
+        ].sort((a, b) => (a.f || '9').localeCompare(b.f || '9'));
+        const fila = (k, v) => `<div class="flex gap-2"><dt class="w-24 shrink-0 text-slate-500">${k}</dt><dd class="font-semibold">${esc(v)}</dd></div>`;
+        const iconos = { informe_pub: '📝', informes: '📊', vida_ministerio: '📖', predicacion: '🚪', rotacion: '🎙️', discursos: '🗓️', asistencia: '🙋', ancianos: '🤝', usuarios: '👥' };
+        const caja = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5';
+        return `<div class="tablero rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="fecha"><h2 class="font-bold first-letter:uppercase">📅 ${dia(hoy)}</h2><p>${saludo}, ${esc(yo)}</p></div>
+          <h3 class="px-2 pt-3 text-xl font-bold">Secciones</h3>
+          <nav aria-label="Secciones" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-9 gap-2 p-2">${getRoleModules().map(m => `
+            <button type="button" data-go="${m.id}" class="tile" style="--c:${COLORES[m.id]}"><span>${icono(m.id, 20)}</span>${esc(m.label)}</button>`).join('')}</nav>
+          <h3 class="px-2 pt-2 text-xl font-bold">Mi semana</h3>
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-2 p-2 items-start">
+            <div class="col-span-full space-y-2 empty:hidden">${tarjetaAvisos()}</div>
+            ${tarjetaFinDeSemana()}
+            ${isPioneer() ? tarjetaHoras() : ''}
+            <section class="${caja}"><h3 class="font-bold mb-2">📌 Mis asignaciones</h3>
+              ${mias.length ? mias.map(m => `<article class="py-3 border-t border-slate-200 dark:border-slate-700"><p class="font-bold text-lg mb-1">${esc(m.t)}</p><dl>${fila('Fecha', m.f ? dia(m.f) : 'Por confirmar')}${m.c ? fila('Compañero', m.c) : ''}${m.p ? fila('Punto', m.p) : ''}${m.tipo ? fila('Tipo', m.tipo) : ''}${m.l ? fila('Lectura', m.l) : ''}</dl></article>`).join('') : '<p class="text-slate-500">No tienes asignaciones por ahora.</p>'}
+            </section>
+            <section class="${caja}"><h3 class="font-bold mb-2">🚪 Próxima predicación</h3>
+              ${salida ? `<p class="first-letter:uppercase">${dia(salida.fecha)}, ${esc(salida.hora)}</p><p class="text-slate-500">${esc(salida.lugar)}. Dirige: ${esc(salida.director)}</p>` : '<p class="text-slate-500">Todavía no hay salidas programadas.</p>'}
+            </section>
+          </div>
+        </div>`;
+      }
+
+      function tarjetaHoras() {
+        const total = sumPioneerDayEntries(currentUser.username);
+        const meta = currentUser.role === 'precursor_auxiliar' ? 30 : 50;
+        const falta = Math.round((meta - total) * 100) / 100;
+        return `<div class="rounded-3xl p-5 flex items-center gap-4 text-white" style="background:#5b3c88">
+          <div class="flex-1 min-w-0">
+            <p class="font-bold">Mis horas de ${currentMonthLabel()}</p>
+            <p class="text-5xl font-extrabold my-1">${total}<span class="text-lg font-bold"> de ${meta} h</span></p>
+            <div class="h-3 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label="Avance hacia la meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.min(total, meta)}"><div class="h-full rounded-full" style="width:${Math.min(100, total / meta * 100)}%;background:#ffffff"></div></div>
+            <p class="mt-2">${falta > 0 ? `Te faltan ${falta} h para tu meta.` : '¡Meta del mes alcanzada!'}</p>
+          </div>
+          <button type="button" data-add-horas aria-label="Agregar horas de servicio" class="shrink-0 w-16 h-16 rounded-full text-4xl font-bold shadow-lg active:scale-95" style="background:#ffffff;color:#1d1748">+</button>
+        </div>`;
+      }
+
+      function abrirModalHoras() {
+        const campo = 'w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-800';
+        openModal('Agregar horas de servicio', `<form id="home-hours-form" class="space-y-3">
+          <label class="block font-bold">Horas<input name="hours" type="number" min="0.1" max="24" step="0.1" required inputmode="decimal" class="${campo}"></label>
+          <label class="block font-bold">Fecha<input name="date" type="date" required value="${isoOffset(0)}" max="${isoOffset(0)}" class="${campo}"></label>
+          <label class="block font-bold">Nota (opcional)<input name="note" type="text" maxlength="120" class="${campo}"></label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar horas</button>
+        </form>`);
+      }
+
+      document.getElementById('modal-body').addEventListener('submit', e => {
+        if (e.target.id !== 'home-hours-form') return;
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const date = f.get('date'), hours = Math.round(Number(f.get('hours')) * 100) / 100;
+        if (!(hours > 0)) return showToast('Ingresa una cantidad de horas mayor a 0.', true);
+        const mes = currentMonthKey(date);
+        const mias = pioneerLogs[currentUser.username] ||= {};
+        (mias[mes] ||= []).push({ id: 'day_' + Date.now(), date, hours, note: f.get('note').trim() });
+        savePioneerLogs();
+        closeModal();
+        renderApp();
+        showToast(mes === currentMonthKey() ? 'Horas guardadas.' : 'Horas guardadas en el mes de esa fecha.');
+      });
+
+      function abrirModalUsuario() {
+        const campo = 'w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-800';
+        const mods = [['conferencia', 'Arreglos de Conferencia'], ['vida', 'Vida y Ministerio'], ['asistencia', 'Asistencia']];
+        const acc = [['create', 'Agregar'], ['edit', 'Editar'], ['delete', 'Borrar']];
+        openModal('Agregar usuario', `<form id="new-user-form" class="space-y-3">
+          <label class="block font-bold">Nombre completo<input name="name" required maxlength="60" class="${campo}"></label>
+          <label class="block font-bold">Usuario<input name="username" required maxlength="30" autocapitalize="none" autocomplete="off" class="${campo}"></label>
+          <label class="block font-bold">PIN (mínimo 4)<input name="pin" type="password" required minlength="4" autocomplete="new-password" class="${campo}"></label>
+          <label class="block font-bold">Grupo<input name="group" type="number" min="1" value="1" required class="${campo}"></label>
+          <label class="block font-bold">Rol o privilegio<select name="role" class="${campo}">${Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}" ${k === 'publicador' ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+          <fieldset id="new-user-perms" class="hidden space-y-2"><legend class="font-bold">Permisos del siervo ministerial</legend>
+            ${mods.map(([m, l]) => `<div><p class="font-semibold">${l}</p>${acc.map(([a, t]) => `<label class="inline-flex items-center gap-1 mr-4 py-1"><input type="checkbox" name="${m}.${a}"> ${t}</label>`).join('')}</div>`).join('')}
+          </fieldset>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Crear usuario</button>
+        </form>`);
+        const f = document.getElementById('new-user-form');
+        f.elements.role.addEventListener('change', () => document.getElementById('new-user-perms').classList.toggle('hidden', f.elements.role.value !== 'siervo'));
+      }
+
+      document.getElementById('modal-body').addEventListener('submit', e => {
+        if (e.target.id !== 'new-user-form') return;
+        e.preventDefault();
+        if (!isElder()) return;
+        const f = new FormData(e.target);
+        const name = f.get('name').trim(), username = f.get('username').trim().toLowerCase(), pin = f.get('pin').trim(), role = f.get('role');
+        if (!name || !username || pin.length < 4) return showToast('Completa todos los campos (PIN mínimo 4).', true);
+        if (users.some(u => u.username.toLowerCase() === username)) return showToast('Ese nombre de usuario ya existe.', true);
+        const u = { username, pin, name, role, group: Number(f.get('group')) || 1 };
+        if (role === 'siervo') {
+          u.permissions = {};
+          ['conferencia', 'vida', 'asistencia'].forEach(m => u.permissions[m] = { create: f.has(m + '.create'), edit: f.has(m + '.edit'), delete: f.has(m + '.delete') });
+        }
+        users.push(u);
+        saveUsers();
+        closeModal();
+        renderApp();
+        showToast('Usuario creado.');
+      });
+
+      function misAvisos() {
+        calcularRotacion();
+        const hoy = isoOffset(0), limite = sumarDias(hoy, 28), yo = currentUser.name.toLowerCase();
+        const vistos = data.vistos?.[currentUser.username] || [];
+        return data.rotacion.filter(x => x.fecha >= hoy && x.fecha <= limite)
+          .flatMap(x => [['presidente', 'presidir'], ['lectura', 'leer']].filter(([k]) => (x[k] || '').toLowerCase() === yo).map(([k, t]) => ({ id: x.fecha + k, fecha: x.fecha, texto: t })))
+          .map(a => ({ ...a, nuevo: !vistos.includes(a.id) }));
+      }
+      function tarjetaAvisos() {
+        return misAvisos().map(a => `<div role="status" class="flex items-center gap-3 rounded-2xl p-4 border-2" style="border-color:#d99a00;background:#fff4cc;color:#1d273d">
+          <span class="text-3xl" aria-hidden="true">🔔</span>
+          <p class="flex-1">${a.nuevo ? '<strong class="text-rose-700">Nuevo · </strong>' : ''}Te toca <strong>${a.texto}</strong> el sábado ${new Date(a.fecha + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' })}.</p>
+          ${a.nuevo ? `<button type="button" data-visto="${a.id}" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">Entendido</button>` : ''}</div>`).join('');
+      }
+      function actualizarCampana() {
+        let b = document.getElementById('campana');
+        if (!b) {
+          document.getElementById('main-content').insertAdjacentHTML('afterend', '<button type="button" id="campana" class="fixed bottom-5 right-5 z-20 px-4 py-3 rounded-full shadow-xl font-bold text-white bg-rose-600"></button>');
+          b = document.getElementById('campana');
+          b.addEventListener('click', () => { activeTab = 'inicio'; renderApp(); window.scrollTo(0, 0); });
+        }
+        const n = currentUser ? misAvisos().filter(a => a.nuevo).length : 0;
+        b.textContent = '🔔 ' + n;
+        b.setAttribute('aria-label', n + ' avisos nuevos');
+        b.hidden = !n;
+      }
+      document.getElementById('main-content').addEventListener('click', e => {
+        const b = e.target.closest('[data-visto]');
+        if (!b) return;
+        data.vistos ||= {};
+        (data.vistos[currentUser.username] ||= []).push(b.dataset.visto);
+        saveData(); renderApp();
+      });
+
+      function tarjetaFinDeSemana() {
+        if (!isElder() && currentUser.role !== 'siervo') return '';
+        calcularRotacion();
+        const sab = proximoSabado(isoOffset(0));
+        const sin = data.rot.sin[sab];
+        const turno = data.rotacion.find(x => x.fecha === sab) || {};
+        const c = data.discursos.find(d => d.fecha && proximoSabado(d.fecha) === sab) || {};
+        const fila = (k, v, ancho = '') => `<div class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 ${ancho}"><dt class="text-xs text-slate-500">${k}</dt><dd class="font-bold min-h-[1.25rem]">${esc(v || '')}</dd></div>`;
+        const titulo = new Date(sab + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
+        return `<section class="rounded-2xl bg-white dark:bg-slate-900 p-5" style="--c:#0f766e">
+          <h3 class="font-bold mb-2">Reunión de fin de semana · sábado ${titulo}</h3>
+          ${sin ? `<p class="font-bold text-rose-600">Sin reunión: ${esc(sin)}</p>` : `<h4 class="font-bold mt-2">Conferencia</h4>
+          <dl class="mini">${fila('Discursante', c.orador)}${fila('Bosquejo', [c.bosquejo, c.titulo].filter(Boolean).join(' · '))}${fila('Nos visita de', c.congregacion)}${fila('Canción', c.cancion)}</dl>
+          <dl class="mini mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">${fila('Presidencia', turno.presidente)}${fila('Lectura', turno.lectura)}</dl>`}</section>`;
+      }
+
+      function getRoleModules() {
+        if (!currentUser) return [];
+        const r = currentUser.role;
+
+        if (isPublisherLike()) {
+          return [
+            { id: 'informe_pub', label: 'Informe mensual' },
+            { id: 'vida_ministerio', label: 'Vida y Ministerio' },
+            { id: 'predicacion', label: 'Territorio y predicación' }
+          ];
+        }
+
+        if (r === 'siervo') {
+          const list = [];
+          if (hasSiervoPerm('vida', 'any')) list.push({ id: 'vida_ministerio', label: 'Vida y Ministerio' });
+          if (hasSiervoPerm('conferencia', 'any')) list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
+          if (hasSiervoPerm('asistencia', 'any')) list.push({ id: 'asistencia', label: 'Asistencia' });
+          return list;
+        }
+
+        const list = [];
+        if (r === 'secretario' || r === 'coordinador') list.push({ id: 'informes', label: 'Informes de los hermanos' });
+        if (r === 'capitan') list.push({ id: 'informes', label: 'Informes de mi grupo' });
+        list.push({ id: 'vida_ministerio', label: 'Vida y Ministerio' });
+        list.push({ id: 'predicacion', label: 'Territorio y predicación' });
+        list.push({ id: 'rotacion', label: 'Presidencia y Lectura' });
+        list.push({ id: 'discursos', label: 'Arreglos de Conferencia' });
+        if (r === 'secretario' || r === 'coordinador') list.push({ id: 'asistencia', label: 'Asistencia' });
+        if (isElder()) list.push({ id: 'ancianos', label: 'Zona de Ancianos' });
+        if (isElder()) list.push({ id: 'usuarios', label: 'Usuarios' });
+        return list;
+      }
+
+      // =========================================================
+      // AUTH UI
+      // =========================================================
+      function renderQuickTestButtons() {
+        const grid = document.getElementById('quick-test-users-grid');
+        if (!grid) return;
+        grid.innerHTML = TEST_USERS_DEF.map(t => `
+          <button type="button" data-quick-login="${esc(t.username)}" class="py-2 px-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 font-semibold text-[11px] leading-tight transition active:scale-[0.98] truncate">
+            ${esc(t.label)}
+          </button>
+        `).join('');
+      }
+
+      function switchAuthTab(tab) {
+        const isLogin = tab === 'login';
+        document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+        document.getElementById('register-form').classList.toggle('hidden', isLogin);
+        document.getElementById('tab-btn-login').className = isLogin
+          ? 'py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-indigo-900 dark:text-white shadow-sm'
+          : 'py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300';
+        document.getElementById('tab-btn-register').className = !isLogin
+          ? 'py-2.5 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-sm'
+          : 'py-2.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300';
+      }
+
+      function enterApp(user, saveSession = true) {
+        currentUser = users.find(u => u.username === user.username) || user;
+        normalizeUserPermissions(currentUser);
+        if (saveSession) safeSet(ACTIVE_USER_KEY, currentUser.username);
+
+        const mods = getVisibleModules();
+        activeTab = mods.length ? mods[0].id : 'sin_permisos';
+
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('header-month-badge').textContent = currentMonthLabel();
+        renderApp();
+      }
+
+      function logout() {
+        currentUser = null;
+        safeRemove(ACTIVE_USER_KEY);
+        closeDrawer();
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('login-pin').value = '';
+        switchAuthTab('login');
+      }
+
+      // =========================================================
+      // DRAWER MÓVIL
+      // =========================================================
+      function openDrawer() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('mobile-drawer-backdrop').classList.remove('hidden');
+      }
+      function closeDrawer() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobile-drawer-backdrop').classList.add('hidden');
+      }
+
+      // =========================================================
+      // MODAL GLOBAL
+      // =========================================================
+      function openModal(title, html) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = html;
+        document.getElementById('modal-overlay').classList.remove('hidden');
+      }
+      function closeModal() {
+        document.getElementById('modal-overlay').classList.add('hidden');
+        document.getElementById('modal-body').innerHTML = '';
+      }
+
+      // =========================================================
+      // RENDER PRINCIPAL
+      // =========================================================
+      function renderSidebar() {
+        document.getElementById('sidebar-user-name').textContent = currentUser.name;
+        document.getElementById('sidebar-user-role').textContent = ROLE_LABELS[currentUser.role] || currentUser.role;
+        document.getElementById('sidebar-user-group').textContent = 'Grupo ' + (currentUser.group || 1);
+        document.getElementById('header-subtitle').textContent = `${ROLE_LABELS[currentUser.role] || currentUser.role} · Grupo ${currentUser.group || 1}`;
+
+        const nav = document.getElementById('sidebar-nav');
+        const mods = getVisibleModules();
+        if (!mods.length) {
+          nav.innerHTML = `<p class="px-3.5 py-2.5 text-[11px] font-medium text-slate-400">Sin módulos asignados aún.</p>`;
+          return;
+        }
+        nav.innerHTML = mods.map(m => {
+          const active = m.id === activeTab;
+          return `
+            <button type="button" data-nav-tab="${esc(m.id)}" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2.5 ${
+              active
+                ? 'bg-indigo-900 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+              <span class="p-1 rounded-lg text-white" style="background:${COLORES[m.id]}">${icono(m.id, 18)}</span>
+              <span>${esc(m.label)}</span>
+            </button>`;
+        }).join('');
+      }
+
+      function renderApp() {
+        if (!currentUser) return;
+        // Refresh currentUser reference from users array
+        const latest = users.find(u => u.username === currentUser.username);
+        if (latest) currentUser = normalizeUserPermissions(latest);
+
+        renderSidebar();
+        const main = document.getElementById('main-content');
+        actualizarCampana();
+        main.style.setProperty('--c', COLORES[activeTab] || '#635bf0');
+        const mods = getVisibleModules();
+        if (!mods.some(m => m.id === activeTab) && activeTab !== 'sin_permisos') {
+          activeTab = mods.length ? mods[0].id : 'sin_permisos';
+        }
+
+        if (activeTab === 'inicio') {
+          main.innerHTML = viewInicio();
+        } else if (activeTab === 'sin_permisos') {
+          main.innerHTML = `
+            <div class="max-w-lg mx-auto mt-10 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3 shadow-sm">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-indigo-950 dark:text-white">Aún no tienes permisos asignados por los ancianos.</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Cuando un anciano te otorgue permisos para Crear, Editar o Borrar en algún arreglo, aparecerá aquí automáticamente.</p>
+            </div>`;
+        } else if (activeTab === 'informe_pub') {
+          main.innerHTML = viewInformePublicador();
+        } else if (activeTab === 'informes') {
+          main.innerHTML = viewInformesAdmin();
+        } else if (activeTab === 'vida_ministerio') {
+          main.innerHTML = viewVidaMinisterio();
+        } else if (activeTab === 'predicacion') {
+          main.innerHTML = viewPredicacion();
+        } else if (activeTab === 'rotacion') {
+          main.innerHTML = viewRotacion();
+        } else if (activeTab === 'discursos') {
+          main.innerHTML = viewDiscursos();
+        } else if (activeTab === 'asistencia') {
+          main.innerHTML = viewAsistencia();
+        } else if (activeTab === 'ancianos') {
+          main.innerHTML = viewAncianos();
+        } else if (activeTab === 'usuarios') {
+          main.innerHTML = viewUsuarios();
+        }
+      }
+
+      // =========================================================
+      // VISTA 1: INFORME MENSUAL (Publicadores y Precursores)
+      // =========================================================
+      function viewInformePublicador() {
+        const rec = data.informes[currentUser.username] || null;
+        const pioneer = isPioneer(currentUser);
+        const day = new Date().getDate();
+        const inWindow = day >= 1 && day <= 10;
+        const monthKey = currentMonthKey();
+        const dayEntries = pioneer ? getPioneerDayEntries(currentUser.username, monthKey) : [];
+        const accumulatedHours = pioneer ? sumPioneerDayEntries(currentUser.username, monthKey) : 0;
+        const hoursInputValue = pioneer
+          ? (dayEntries.length > 0 ? accumulatedHours : (rec ? rec.horas : 0))
+          : (rec ? rec.horas : '');
+        const isAuxPioneer = currentUser.role === 'precursor_auxiliar';
+        const targetHours = isAuxPioneer ? 30 : 50;
+        const progressPct = pioneer ? Math.min(100, Math.round((accumulatedHours / targetHours) * 100)) : 0;
+
+        const homeSummaryCard = pioneer ? `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-bold text-teal-700 dark:text-teal-300">Conteo acumulado · ${esc(monthKey)}</p>
+                <h3 class="text-2xl font-extrabold text-indigo-950 dark:text-white mt-0.5"><span id="pioneer-home-hours">${esc(accumulatedHours)}</span> h en el servicio</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">“${esc(getMotivationalPhrase(accumulatedHours, isAuxPioneer))}”</p>
+              </div>
+              <a href="#pioneer-daily-log" class="px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-xs font-bold hover:bg-teal-100 dark:hover:bg-teal-900/60 transition">
+                Registrar día
+              </a>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <span>Progreso de referencia (${targetHours} h)</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-700 to-teal-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+        ` : '';
+
+        const dailyLogSection = pioneer ? `
+          <div id="pioneer-daily-log" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-indigo-950 dark:text-white">Registro diario de horas</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Suma tus días durante el mes y envíalos al cerrar el mes.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-200 text-xs font-extrabold">
+                Acumulado: <span id="pioneer-log-sum">${esc(accumulatedHours)}</span> h
+              </span>
+            </div>
+
+            <form id="pioneer-day-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-4 space-y-1">
+                <label for="pioneer-day-date" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Fecha</label>
+                <input type="date" id="pioneer-day-date" required value="${isoOffset(0)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+              </div>
+              <div class="sm:col-span-3 space-y-1">
+                <label for="pioneer-day-hours" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Horas</label>
+                <input type="number" id="pioneer-day-hours" required min="0.1" step="0.1" placeholder="1.5" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+              </div>
+              <div class="sm:col-span-5 space-y-1">
+                <label for="pioneer-day-note" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Nota opcional</label>
+                <input type="text" id="pioneer-day-note" placeholder="Predicación, revisitas, estudio" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+              </div>
+              <div class="sm:col-span-12 flex justify-end">
+                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow-sm transition">
+                  Agregar día
+                </button>
+              </div>
+            </form>
+
+            <div class="divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800 pt-2">
+              ${dayEntries.length ? dayEntries.slice().reverse().map(entry => `
+                <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <p class="font-bold text-slate-900 dark:text-white">${esc(entry.date)} · <span class="text-teal-700 dark:text-teal-300">${esc(entry.hours)} h</span></p>
+                    <p class="text-slate-500 dark:text-slate-400 truncate">${esc(entry.note || 'Servicio en el campo')}</p>
+                  </div>
+                  <button type="button" data-action="delete-pioneer-day" data-id="${esc(entry.id)}" data-month="${esc(monthKey)}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold text-[11px] shrink-0">
+                    Borrar
+                  </button>
+                </div>
+              `).join('') : '<p class="py-4 text-center text-xs text-slate-400">Aún no has agregado días en este mes.</p>'}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="max-w-2xl mx-auto space-y-4">
+            ${homeSummaryCard}
+
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-900 to-teal-800 text-white p-5 shadow-md">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-teal-200">Informe mensual · Grupo ${esc(currentUser.group || 1)}</p>
+              <h2 class="text-xl font-extrabold mt-0.5">${esc(currentMonthLabel())}</h2>
+              <p class="text-xs text-indigo-100 mt-1">
+                ${inWindow ? 'Ventana activa: entrega del 1 al 10 de cada mes.' : 'Plazo regular: del 1 al 10 de cada mes. Tu informe se envía a tu Capitán de Grupo.'}
+              </p>
+            </div>
+
+            ${rec ? `
+              <div class="rounded-2xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 p-4 text-xs text-teal-900 dark:text-teal-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold">Informe enviado</p>
+                  <p class="mt-0.5 text-teal-700 dark:text-teal-300">Participó: <strong>${rec.participo ? 'Sí' : 'No'}</strong> · Estudios: <strong>${esc(rec.estudios)}</strong>${rec.horas ? ` · Horas: <strong>${esc(rec.horas)}</strong>` : ''}${rec.esAuxiliar ? ' · <strong>Auxiliar</strong>' : ''}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-700 text-white text-[10px] font-bold shrink-0">Informe enviado</span>
+              </div>
+            ` : ''}
+
+            ${dailyLogSection}
+
+            <form id="pub-report-form" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-sm">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                <input type="checkbox" id="pub-participo" ${rec?.participo || accumulatedHours > 0 ? 'checked' : ''} class="w-5 h-5 accent-teal-700 rounded" />
+                <span class="text-sm font-bold text-slate-800 dark:text-slate-100">Participé en el servicio</span>
+              </label>
+
+              <div class="space-y-1.5">
+                <label for="pub-estudios" class="block text-xs font-bold text-slate-600 dark:text-slate-300">¿Cuántos estudios bíblicos?</label>
+                <input type="number" id="pub-estudios" min="0" value="${rec ? esc(rec.estudios) : '0'}" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+
+              ${pioneer ? `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="pub-horas" class="block text-xs font-bold text-indigo-900 dark:text-indigo-200">Horas de servicio</label>
+                    <button type="button" data-action="sync-pioneer-hours" class="text-[11px] font-bold text-teal-700 dark:text-teal-300 hover:underline">
+                      Sincronizar con registro diario (${esc(accumulatedHours)} h)
+                    </button>
+                  </div>
+                  <input type="number" id="pub-horas" min="0" step="0.1" required value="${esc(hoursInputValue)}" placeholder="Ej. 50" class="w-full px-4 py-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                </div>
+              ` : `
+                <div class="space-y-3 pt-1">
+                  <label class="flex items-center gap-3 p-3.5 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 cursor-pointer">
+                    <input type="checkbox" id="pub-es-auxiliar" ${rec?.esAuxiliar ? 'checked' : ''} class="w-5 h-5 accent-violet-700 rounded" />
+                    <span class="text-xs sm:text-sm font-bold text-violet-950 dark:text-violet-200">Hice el precursorado auxiliar este mes</span>
+                  </label>
+                  <div id="pub-aux-horas-wrap" class="${rec?.esAuxiliar ? '' : 'hidden'} space-y-1.5">
+                    <label for="pub-aux-horas" class="block text-xs font-bold text-violet-900 dark:text-violet-200">¿Cuántas horas?</label>
+                    <input type="number" id="pub-aux-horas" min="0" step="0.1" value="${rec?.horas ? esc(rec.horas) : ''}" placeholder="Ej. 15 o 30" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-violet-200 dark:border-violet-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-600" />
+                  </div>
+                </div>
+              `}
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow-md transition active:scale-[0.99]">
+                ${rec ? 'Actualizar informe mensual' : 'Enviar informe mensual'}
+              </button>
+            </form>
+          </div>`;
+      }
+
+      // =========================================================
+      // VISTA 2: INFORMES ADMIN (Capitán / Secretario / CCA)
+      // =========================================================
+      function viewInformesAdmin() {
+        const isCaptain = currentUser.role === 'capitan';
+        const effectiveFilter = isCaptain ? String(currentUser.group || 1) : reportGroupFilter;
+
+        const targetUsers = users.filter(u => {
+          if (!isPublisherLike(u)) return false;
+          if (effectiveFilter !== 'all' && String(u.group || 1) !== effectiveFilter) return false;
+          return true;
+        });
+
+        let deliveredCount = 0;
+        let totalStudies = 0;
+        let totalHours = 0;
+
+        const rows = targetUsers.map(u => {
+          const r = data.informes[u.username];
+          if (r) {
+            deliveredCount++;
+            totalStudies += Number(r.estudios) || 0;
+            totalHours += Number(r.horas) || 0;
+          }
+          return `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                ${esc(u.name)}
+                ${r?.esAuxiliar ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 text-[10px] font-bold">Auxiliar</span>' : ''}
+              </td>
+              <td class="py-3 px-3 text-slate-500">Grupo ${esc(u.group || 1)}</td>
+              <td class="py-3 px-3 text-center">
+                ${r ? '<span class="px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-200 text-[10px] font-bold">Entregado</span>' : '<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold">Pendiente</span>'}
+              </td>
+              <td class="py-3 px-3 text-center">${r ? (r.participo ? 'Sí' : 'No') : '—'}</td>
+              <td class="py-3 px-3 text-center font-semibold">${r ? esc(r.estudios) : '—'}</td>
+              <td class="py-3 px-3 text-center font-semibold">${r && r.horas ? esc(r.horas) : '—'}</td>
+            </tr>`;
+        }).join('');
+
+        const pendingCount = Math.max(0, targetUsers.length - deliveredCount);
+
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">${isCaptain ? 'Informes de mi grupo (Grupo ' + esc(currentUser.group || 1) + ')' : 'Informes de los hermanos'}</h2>
+                <p class="text-xs text-slate-500">Ventana de recepción: del 1 al 10 de cada mes · ${esc(currentMonthLabel())}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${!isCaptain ? `
+                  <select id="report-group-filter" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <option value="all" ${reportGroupFilter === 'all' ? 'selected' : ''}>Todos los grupos</option>
+                    <option value="1" ${reportGroupFilter === '1' ? 'selected' : ''}>Grupo 1</option>
+                    <option value="2" ${reportGroupFilter === '2' ? 'selected' : ''}>Grupo 2</option>
+                    <option value="3" ${reportGroupFilter === '3' ? 'selected' : ''}>Grupo 3</option>
+                    <option value="4" ${reportGroupFilter === '4' ? 'selected' : ''}>Grupo 4</option>
+                    <option value="5" ${reportGroupFilter === '5' ? 'selected' : ''}>Grupo 5</option>
+                  </select>
+                  <button type="button" data-action="export-csv" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold">Exportar CSV</button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] font-semibold text-slate-500">Entregados</p>
+                <p class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 mt-1">${deliveredCount}</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] font-semibold text-slate-500">Pendientes</p>
+                <p class="text-2xl font-extrabold text-indigo-900 dark:text-indigo-300 mt-1">${pendingCount}</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] font-semibold text-slate-500">Estudios totales</p>
+                <p class="text-2xl font-extrabold text-violet-700 dark:text-violet-400 mt-1">${totalStudies}</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] font-semibold text-slate-500">Horas totales</p>
+                <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">${totalHours}</p>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+                  <tr>
+                    <th class="py-3 px-4">Hermano</th>
+                    <th class="py-3 px-3">Grupo</th>
+                    <th class="py-3 px-3 text-center">Estado</th>
+                    <th class="py-3 px-3 text-center">Participó</th>
+                    <th class="py-3 px-3 text-center">Estudios</th>
+                    <th class="py-3 px-3 text-center">Horas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${rows || '<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay publicadores ni precursores en este filtro.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // =========================================================
+      // VISTA 3: VIDA Y MINISTERIO
+      // =========================================================
+      function renderVMSection(title, colorClass, borderClass, baseBg, sectionName, canEditItem, canDeleteItem) {
+        const items = data.vidaMinisterio.filter(p => p.seccion === sectionName);
+        const rows = items.map(p => {
+          const isMine = currentUser && p.asignado.toLowerCase() === currentUser.name.toLowerCase();
+          const bg = isMine ? 'ring-2 ring-teal-500 bg-teal-100/80 dark:bg-teal-900/50' : baseBg;
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl ${bg} text-xs">
+              <div>
+                <span class="font-bold text-slate-900 dark:text-white">${esc(p.titulo)}</span>
+                <span class="text-slate-500"> (${esc(p.minutos)} min)</span>
+                ${isMine ? '<span class="ml-2 px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold">Tu parte</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <strong>${esc(p.asignado)}</strong>
+                ${canEditItem ? `<button type="button" data-action="edit-vm" data-id="${esc(p.id)}" class="text-indigo-700 dark:text-teal-400 font-semibold hover:underline">Editar</button>` : ''}
+                ${canDeleteItem ? `<button type="button" data-action="delete-item" data-col="vidaMinisterio" data-id="${esc(p.id)}" class="text-rose-600 dark:text-rose-400 font-bold">✕</button>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+        return `
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider ${colorClass} border-b-2 ${borderClass} pb-1">${esc(title)}</h3>
+            ${rows || '<p class="text-xs text-slate-400">Sin partes asignadas.</p>'}
+          </div>`;
+      }
+
+      function rangoSemana(f) {
+        const l = new Date(f + 'T12:00'); l.setDate(l.getDate() - (l.getDay() + 6) % 7);
+        const d = new Date(l); d.setDate(l.getDate() + 6);
+        const mes = x => x.toLocaleDateString('es', { month: 'long' });
+        return `Semana ${l.getDate()}${l.getMonth() !== d.getMonth() ? ' de ' + mes(l) : ''} al ${d.getDate()} de ${mes(d)}`;
+      }
+      function viewVidaMinisterio() {
+        const puede = canAction('vida_ministerio', 'edit');
+        const semanas = {};
+        data.vidaMinisterio.forEach(x => (semanas[x.fecha || ''] ||= []).push(x));
+        const claves = Object.keys(semanas).sort();
+        const actual = claves.find(k => k >= isoOffset(0)) ?? claves.at(-1);
+        const tarjeta = f => {
+          const ps = semanas[f], de = c => ps.filter(x => (x.clase || 'variable') === c);
+          const pres = de('presidente')[0] || {};
+          const linea = (izq, nombre) => `<div class="flex flex-wrap justify-between items-center gap-x-3 px-3 py-2 border-t border-slate-200 dark:border-slate-700"><div class="min-w-0">${izq}</div><div class="text-right font-bold uppercase ml-auto">${nombre}</div></div>`;
+          const parte = x => linea(`<strong>${x.num ? x.num + '. ' : ''}${esc(x.tema || x.titulo)}</strong> <span class="text-slate-500">${x.min ? '(' + esc(x.min) + ' min)' : ''} ${esc(x.lectura || '')} ${x.punto ? '(' + esc(x.punto) + ')' : ''}</span>`,
+            `${esc(x.asignado || 'Sin asignar')}${x.companero ? `<br><span class="font-normal normal-case text-slate-500">Ayudante:</span> ${esc(x.companero)}` : ''}`);
+          const banda = (t, c) => `<h4 class="text-center text-white font-bold py-1.5 uppercase" style="background:${c}">${t}</h4>`;
+          const cancion = n => n ? `🎵 Canción ${esc(n)}` : '🎵 Canción';
+          const estudio = de('estudio')[0], lector = de('lector')[0];
+          return `<div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+            <div class="p-3 bg-slate-200 dark:bg-slate-800"><h3 class="font-bold uppercase">${f ? rangoSemana(f) : 'Sin fecha'}</h3>${pres.semanal ? `<p>Lectura semanal: <strong>${esc(pres.semanal)}</strong></p>` : ''}</div>
+            ${linea(cancion(pres.c1) + ' y oración', esc(de('orainicio')[0]?.asignado || pres.asignado || 'Sin asignar'))}
+            ${linea('Presidente · Palabras de introducción (1 min)', esc(pres.asignado || 'Sin asignar'))}
+            ${banda('Tesoros de la Biblia', '#00787a')}${['tesoros', 'perlas', 'lectura'].flatMap(de).map(parte).join('')}
+            ${banda('Seamos Mejores Maestros', '#9a6f0c')}${de('variable').map(parte).join('')}
+            ${banda('Nuestra Vida Cristiana', '#8e0e1c')}<p class="px-3 py-2">${cancion(pres.c2)}</p>${de('vida').map(parte).join('')}
+            ${estudio ? parte(estudio) + linea('Lector', esc(lector?.asignado || 'Sin asignar')) : ''}
+            ${linea('Palabras de conclusión (3 min)', esc(pres.asignado || 'Sin asignar'))}
+            ${linea(cancion(pres.c3) + ' y oración', esc(de('orafinal')[0]?.asignado || 'Sin asignar'))}
+            ${puede ? `<div class="flex gap-2 p-3">${f ? `<button type="button" data-semana="${esc(f)}" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Editar</button>` : ''}<button type="button" data-borrar-semana="${esc(f)}" class="px-4 py-2 rounded-xl text-sm font-bold text-rose-600">Borrar</button></div>` : ''}
+          </div>`;
+        };
+        const otras = claves.filter(k => k !== actual);
+        const html = claves.length ? tarjeta(actual) + (otras.length ? `<details><summary class="cursor-pointer font-bold py-2">Ver otras semanas</summary><div class="space-y-3">${otras.map(tarjeta).join('')}</div></details>` : '') : '';
+        return `<div class="space-y-4"><div class="rounded-2xl p-4 text-white" style="background:#1f3864"><h2 class="text-xl font-extrabold" style="color:#fff!important">Vida y Ministerio Cristianos</h2><p>Cong. “Los Pinos”</p></div>
+          ${puede ? '<button type="button" data-semana="" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">+ Nueva semana</button>' : ''}
+          ${html || '<p>Todavía no hay programa.</p>'}</div>`;
+      }
+
+      const CAMPO = 'w-full px-3 py-2 rounded-xl border bg-white dark:bg-slate-800';
+      const nombres = () => `<datalist id="hermanos">${users.map(u => `<option value="${esc(u.name)}">`).join('')}</datalist>`;
+      const entrada = (n, l, v = '') => `<label class="block">${l}<input name="${n}" value="${esc(v)}" ${n === 'asignado' || n === 'companero' ? 'list="hermanos"' : ''} class="${CAMPO}"></label>`;
+      const sinAcentos = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      function opciones(texto, actual) {
+        const lista = [...new Set([...users.map(u => u.name), actual].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+        return '<option value="">— Sin asignar —</option>' + lista.filter(n => n === actual || sinAcentos(n).includes(sinAcentos(texto))).map(n => `<option value="${esc(n)}" ${n === actual ? 'selected' : ''}>${esc(n)}</option>`).join('');
+      }
+      const selector = (n, l, v = '') => `<div data-selector><p class="font-bold">${l}</p>
+        <details><summary class="${CAMPO} flex justify-between gap-2 cursor-pointer list-none"><span data-elegido>${esc(v || 'Sin asignar')}</span><strong aria-hidden="true">⋯</strong></summary>
+          <div class="space-y-1 mt-1"><input type="search" data-buscar placeholder="🔍 Buscar hermano" aria-label="Buscar ${l}" autocomplete="off" class="${CAMPO}">
+          <select name="${n}" size="5" aria-label="${l}" class="${CAMPO}">${opciones('', v)}</select></div></details></div>`;
+      document.getElementById('modal-body').addEventListener('change', e => {
+        const caja = e.target.closest('[data-selector]');
+        if (!caja || e.target.tagName !== 'SELECT') return;
+        caja.querySelector('[data-elegido]').textContent = e.target.value || 'Sin asignar';
+        caja.querySelector('details').open = false;
+      });
+      const FIJOS = { presidente: 'Presidente de la reunión', orainicio: 'Oración inicial (vacío: el presidente)', tesoros: 'Tesoros de la Biblia', perlas: 'Busquemos perlas escondidas', lectura: 'Lectura de la Biblia', estudio: 'Estudio bíblico de la congregación', lector: 'Lector', orafinal: 'Oración final' };
+      const MINUTOS = { tesoros: 10, perlas: 10, lectura: 4, estudio: 30 };
+      const TIPOS = ['Empecemos conversaciones', 'Hagamos revisitas', 'Hagamos discípulos', 'Expliquemos nuestras creencias', '¿Qué dirías?', 'Discurso'];
+      const ICONO_TIPO = ['💬', '🔁', '🌱', '📖', '❓', '🎤'];
+      const selectorTipo = (v = '') => `<div><p class="font-bold">Tipo de asignación</p>
+        <details data-tipo><summary class="${CAMPO} flex justify-between gap-2 cursor-pointer list-none"><span data-tipo-texto>${esc(v || 'Elegir tipo')}</span><strong aria-hidden="true">⋯</strong></summary>
+          <div class="mt-1 p-2 space-y-1 rounded-xl border bg-white dark:bg-slate-800">
+            ${TIPOS.map((t, i) => `<button type="button" data-elige-tipo="${t}" class="w-full flex items-center gap-3 text-left px-3 py-3 rounded-xl font-semibold hover:bg-indigo-100 dark:hover:bg-slate-700" style="border-left:5px solid #9a6f0c"><span aria-hidden="true">${ICONO_TIPO[i]}</span>${t}</button>`).join('')}
+            <label class="block pt-2">Otro (escríbelo)<input name="titulo" value="${esc(v)}" data-tipo-libre class="${CAMPO}"></label>
+          </div></details></div>`;
+      document.getElementById('modal-body').addEventListener('click', e => {
+        const b = e.target.closest('[data-elige-tipo]');
+        if (!b) return;
+        const caja = b.closest('[data-tipo]');
+        caja.querySelector('[data-tipo-libre]').value = caja.querySelector('[data-tipo-texto]').textContent = b.dataset.eligeTipo;
+        caja.open = false;
+      });
+      document.getElementById('modal-body').addEventListener('input', e => {
+        if (e.target.matches('[data-tipo-libre]')) e.target.closest('[data-tipo]').querySelector('[data-tipo-texto]').textContent = e.target.value || 'Elegir tipo';
+      });
+      function filaParte(x, clase) {
+        const libre = clase === 'variable' || clase === 'vida';
+        const sencillo = ['presidente', 'orainicio', 'orafinal', 'lector'].includes(clase);
+        let campos = clase === 'variable' ? selectorTipo(x.titulo) : libre
+          ? `<label class="block">Tema<input name="titulo" value="${esc(x.titulo || '')}" class="${CAMPO}"></label>`
+          : `<input type="hidden" name="titulo" value="${FIJOS[clase]}"><p class="font-bold text-lg">${FIJOS[clase]}</p>`;
+        if (clase === 'tesoros') campos += entrada('tema', 'Tema del discurso', x.tema);
+        campos += selector('asignado', 'Hermano', x.asignado);
+        if (clase === 'variable') campos += selector('companero', 'Ayudante (si se requiere)', x.companero);
+        if (clase === 'lectura') campos += entrada('lectura', 'Pasaje que leerá', x.lectura);
+        if (!sencillo) campos += entrada('min', 'Minutos', x.min || MINUTOS[clase] || '') + (clase === 'estudio' || clase === 'vida' ? '' : entrada('punto', 'Punto (ej. th 2, lmd 1/5)', x.punto));
+        return `<fieldset data-parte="${clase}" class="border rounded-xl p-3 space-y-2">${sencillo ? '' : '<legend class="font-bold px-1" data-num></legend>'}${campos}
+          ${libre ? '<button type="button" data-quitar class="text-rose-600 font-bold">Quitar esta parte</button>' : ''}</fieldset>`;
+      }
+      document.getElementById('modal-body').addEventListener('change', e => {
+        if (e.target.name === 'sinEstudio') document.getElementById('bloque-estudio').hidden = e.target.checked;
+      });
+      document.getElementById('modal-body').addEventListener('input', e => {
+        if (!e.target.matches('[data-buscar]')) return;
+        const lista = e.target.closest('[data-selector]').querySelector('select');
+        lista.innerHTML = opciones(e.target.value, lista.value);
+      });
+      function numerar() {
+        let n = 0;
+        document.querySelectorAll('#semana-form [data-num]').forEach(t => t.textContent = ++n + '.');
+      }
+      function abrirSemana(fecha) {
+        const prev = fecha ? data.vidaMinisterio.filter(x => x.fecha === fecha) : [];
+        const de = c => prev.filter(x => (x.clase || 'variable') === c);
+        const uno = c => filaParte(de(c)[0] || {}, c);
+        const varios = (c, base) => (prev.length ? de(c) : base).map(x => filaParte(x, c)).join('');
+        const pres = de('presidente')[0] || {};
+        const banda = (t, c) => `<h4 class="text-center text-white font-bold py-1.5 rounded-lg uppercase" style="background:${c}">${t}</h4>`;
+        const sin = prev.length && !de('estudio').length;
+        openModal(fecha ? 'Editar semana' : 'Nueva semana', `<form id="semana-form" data-original="${esc(fecha)}" class="space-y-3">
+          
+          <label class="block font-bold">Fecha de la reunión<input type="date" name="fecha" required value="${esc(fecha)}" class="${CAMPO}"></label>
+          ${entrada('semanal', 'Lectura semanal de la Biblia', pres.semanal)}
+          ${entrada('c1', 'Canción inicial', pres.c1)}${uno('presidente')}${uno('orainicio')}
+          ${banda('Tesoros de la Biblia', '#00787a')}${uno('tesoros')}${uno('perlas')}${uno('lectura')}
+          ${banda('Seamos Mejores Maestros', '#9a6f0c')}<div id="variables" class="space-y-3">${varios('variable', [{}, {}, {}])}</div><button type="button" data-otra="variable" class="px-4 py-2 rounded-xl text-sm font-bold border">+ Añadir demostración o discurso</button>
+          ${banda('Nuestra Vida Cristiana', '#8e0e1c')}${entrada('c2', 'Canción intermedia', pres.c2)}<div id="vidas" class="space-y-3">${varios('vida', [{}])}</div><button type="button" data-otra="vida" class="px-4 py-2 rounded-xl text-sm font-bold border">+ Añadir parte</button>
+          <label class="flex gap-2 items-center"><input type="checkbox" name="sinEstudio" ${sin ? 'checked' : ''}> Esta semana no hay estudio bíblico</label>
+          <div id="bloque-estudio" class="space-y-3" ${sin ? 'hidden' : ''}>${uno('estudio')}${uno('lector')}</div>
+          ${entrada('c3', 'Canción final', pres.c3)}${uno('orafinal')}
+          <button type="submit" class="w-full px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Guardar semana</button></form>`);
+        numerar();
+      }
+
+      function viewPredicacion() {
+        const puede = canAction('predicacion', 'edit');
+        const lista = [...data.predicacion].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+        return `<div class="space-y-4"><h2 class="text-xl font-extrabold">Territorio y predicación</h2>
+          ${puede ? '<button type="button" data-salida="" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">+ Nueva salida</button>' : ''}
+          <div class="grid md:grid-cols-2 gap-3">${lista.map(x => `<section class="rounded-2xl bg-white dark:bg-slate-900 p-4"><p class="font-bold text-lg">📍 ${esc(x.lugar)}</p><p>${esc(x.fecha)} · ${esc(x.hora)}</p><p>Conduce: <strong>${esc(x.director)}</strong></p>
+            ${puede ? `<div class="flex gap-2 mt-2"><button type="button" data-salida="${esc(x.id)}" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Editar</button><button type="button" data-borrar-salida="${esc(x.id)}" class="px-4 py-2 rounded-xl text-sm font-bold text-rose-600">Borrar</button></div>` : ''}</section>`).join('') || '<p>Sin salidas programadas.</p>'}</div></div>`;
+      }
+
+      function abrirSalida(id) {
+        const x = data.predicacion.find(y => y.id === id) || {};
+        openModal(id ? 'Editar salida' : 'Nueva salida', `<form id="salida-form" data-id="${esc(id)}" class="space-y-3">${nombres()}
+          ${[['lugar', 'Lugar', 'text'], ['fecha', 'Fecha', 'date'], ['hora', 'Hora', 'time'], ['director', 'Quién conduce', 'text']].map(([n, l, t]) => n === 'director' ? selector(n, l, x[n], true) : `<label class="block font-bold">${l}<input name="${n}" type="${t}" required value="${esc(x[n] || '')}" ${n === 'director' ? 'list="hermanos"' : ''} class="${CAMPO}"></label>`).join('')}
+          <button type="submit" class="w-full px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Guardar</button></form>`);
+      }
+
+      document.getElementById('main-content').addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const d = b.dataset;
+        const mod = 'semana' in d || 'borrarSemana' in d ? 'vida_ministerio' : 'predicacion';
+        if (!canAction(mod, 'edit')) return;
+        if ('semana' in d) abrirSemana(d.semana);
+        else if ('salida' in d) abrirSalida(d.salida);
+        else if (('borrarSemana' in d || 'borrarSalida' in d) && b.dataset.seguro !== '1') { b.dataset.seguro = '1'; b.textContent = 'Toca otra vez para borrar'; }
+        else if ('borrarSemana' in d) { data.vidaMinisterio = data.vidaMinisterio.filter(x => (x.fecha || '') !== d.borrarSemana); saveData(); renderApp(); }
+        else if ('borrarSalida' in d) { data.predicacion = data.predicacion.filter(x => x.id !== d.borrarSalida); saveData(); renderApp(); }
+      });
+      document.getElementById('modal-body').addEventListener('click', e => {
+        const otra = e.target.closest('[data-otra]')?.dataset.otra;
+        if (otra) { document.getElementById(otra === 'vida' ? 'vidas' : 'variables').insertAdjacentHTML('beforeend', filaParte({}, otra)); numerar(); }
+        const q = e.target.closest('[data-quitar]');
+        if (q) { q.closest('fieldset').remove(); numerar(); }
+      });
+      document.getElementById('modal-body').addEventListener('submit', e => {
+        const f = e.target;
+        if (f.id !== 'semana-form' && f.id !== 'salida-form') return;
+        e.preventDefault();
+        if (!canAction(f.id === 'semana-form' ? 'vida_ministerio' : 'predicacion', 'edit')) return;
+        const val = (c, n) => c.querySelector(`[name="${n}"]`)?.value.trim() || '';
+        if (f.id === 'salida-form') {
+          const nueva = { id: f.dataset.id || 'pr_' + Date.now() };
+          ['lugar', 'fecha', 'hora', 'director'].forEach(n => nueva[n] = val(f, n));
+          if (!nueva.director) return showToast('Elige quién conduce.', true);
+          data.predicacion = [...data.predicacion.filter(x => x.id !== nueva.id), nueva];
+        } else {
+          const fecha = val(f, 'fecha'), original = f.dataset.original;
+          if (fecha !== original && data.vidaMinisterio.some(x => x.fecha === fecha)) return showToast('Ya hay un programa en esa fecha. Edítalo.', true);
+          if ([...f.querySelectorAll('[data-parte="variable"], [data-parte="vida"]')].some(c => !val(c, 'titulo'))) return showToast('Falta el tipo o tema en alguna parte.', true);
+          let n = 0;
+          const sin = f.querySelector('[name="sinEstudio"]').checked;
+          const partes = [...f.querySelectorAll('[data-parte]')].filter(c => !(sin && ['estudio', 'lector'].includes(c.dataset.parte))).map((c, i) => {
+            const clase = c.dataset.parte;
+            const x = { id: 'vm_' + Date.now() + '_' + i, fecha, clase, seccion: '', num: c.querySelector('[data-num]') ? ++n : 0 };
+            ['titulo', 'tema', 'asignado', 'companero', 'punto', 'lectura', 'min'].forEach(k => x[k] = val(c, k));
+            if (clase === 'presidente') ['semanal', 'c1', 'c2', 'c3'].forEach(k => x[k] = val(f, k));
+            return x;
+          });
+          data.vidaMinisterio = [...data.vidaMinisterio.filter(x => !original || x.fecha !== original), ...partes];
+        }
+        saveData(); closeModal(); renderApp(); showToast('Guardado.');
+      });
+
+      // =========================================================
+      // VISTA 5: PRESIDENCIA Y LECTURA (Selectores solo nombre)
+      // =========================================================
+      function sumarDias(f, n) { const d = new Date(f + 'T12:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+      const proximoSabado = f => sumarDias(f, (6 - new Date(f + 'T12:00').getDay() + 7) % 7);
+      function estadoRotacion() {
+        if (data.rot) return data.rot;
+        const hoy = isoOffset(0), viejas = data.rotacion || [];
+        const unicos = k => [...new Set(viejas.map(r => r[k]).filter(Boolean))];
+        const r = { inicio: proximoSabado(hoy), pres: unicos('presidente'), lect: unicos('lectura'), base: { pres: {}, lect: {} }, hist: {}, cambios: {}, sin: {} };
+        return (data.rot = r);
+      }
+      function calcularRotacion() {
+        const r = estadoRotacion(), hoy = isoOffset(0), fin = sumarDias(hoy, 84);
+        const veces = { pres: { ...r.base.pres }, lect: { ...r.base.lect } }, ultima = { pres: {}, lect: {} };
+        const elegir = (k, ocupado) => r[k].filter(n => n !== ocupado).sort((a, b) =>
+          (veces[k][a] || 0) - (veces[k][b] || 0) || (ultima[k][a] || '').localeCompare(ultima[k][b] || '') || r[k].indexOf(a) - r[k].indexOf(b))[0] || '';
+        const filas = [];
+        for (let f = r.inicio; f <= fin; f = sumarDias(f, 7)) {
+          if (f in r.sin) { filas.push({ fecha: f, sin: r.sin[f] }); continue; }
+          const fijo = r.hist[f] || r.cambios[f] || {};
+          const pres = fijo.pres ?? elegir('pres', fijo.lect);
+          let lect = fijo.lect ?? elegir('lect', pres);
+          if (lect && lect === pres) lect = elegir('lect', pres);
+          for (const [k, n] of [['pres', pres], ['lect', lect]]) if (n) { veces[k][n] = (veces[k][n] || 0) + 1; ultima[k][n] = f; }
+          if (f < hoy && (pres || lect)) r.hist[f] = { pres, lect };
+          filas.push({ id: 'rot_' + f, fecha: f, presidente: pres, lectura: lect });
+        }
+        data.rotacion = filas.filter(x => !x.sin);
+        saveData();
+        return filas;
+      }
+      function viewRotacion() {
+        const filas = calcularRotacion(), r = data.rot, hoy = isoOffset(0), puede = isElder();
+        const dia = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
+        const caja = 'rounded-2xl bg-white dark:bg-slate-900 p-4';
+        const semana = x => `<div class="flex justify-between items-center gap-3 py-2 border-t border-slate-200 dark:border-slate-700">
+          <div><p class="font-bold">Sábado ${dia(x.fecha)}</p>${'sin' in x ? `<p class="text-rose-600">Sin reunión: ${esc(x.sin)}</p>` : `<p>🎙️ Preside: <strong>${esc(x.presidente || '—')}</strong><br>📖 Lee: <strong>${esc(x.lectura || '—')}</strong></p>`}</div>
+          ${puede ? `<button type="button" data-rot="semana" data-f="${x.fecha}" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">Editar</button>` : ''}</div>`;
+        const lista = (k, titulo) => `<section class="${caja}"><h3 class="font-bold">${titulo}</h3>
+          ${r[k].map((n, i) => {
+            const hechas = Object.entries(r.hist).filter(([, h]) => h[k] === n).map(([f]) => f).sort();
+            const prox = filas.find(x => x.fecha >= hoy && x[k === 'pres' ? 'presidente' : 'lectura'] === n);
+            return `<div class="flex justify-between gap-2 py-2 border-t border-slate-200 dark:border-slate-700"><div><p class="font-bold">${i + 1}. ${esc(n)}</p><p class="text-slate-500">Veces: ${hechas.length} · Última: ${hechas.length ? dia(hechas.at(-1)) : 'nunca'} · Próxima: ${prox ? dia(prox.fecha) : '—'}</p></div>
+              ${puede ? `<div class="flex gap-1"><button type="button" data-rot="subir" data-k="${k}" data-i="${i}" aria-label="Subir" class="px-3 font-bold">↑</button><button type="button" data-rot="quitar" data-k="${k}" data-i="${i}" aria-label="Quitar" class="px-3 font-bold text-rose-600">✕</button></div>` : ''}</div>`;
+          }).join('') || '<p class="text-slate-500">Lista vacía.</p>'}
+          ${puede ? `<button type="button" data-rot="agregar" data-k="${k}" class="mt-2 px-4 py-2 rounded-xl border font-bold">+ Agregar hermano</button>` : ''}</section>`;
+        const pasadas = filas.filter(x => x.fecha < hoy);
+        const futuras = filas.filter(x => x.fecha >= hoy);
+        const actuales = futuras.slice(0, futuras.findIndex(x => !('sin' in x)) + 1);
+        return `<div class="space-y-4"><h2 class="text-xl font-extrabold">Presidencia y Lectura</h2>
+          <div class="grid md:grid-cols-2 gap-3">${lista('pres', 'Lista de presidentes')}${lista('lect', 'Lista de lectores')}</div>
+          <section class="${caja}"><h3 class="font-bold mb-2">Esta semana toca</h3>${actuales.map(semana).join('')}</section>
+          <details class="${caja}"><summary class="cursor-pointer font-bold">Otras semanas (cambios o suplentes)</summary>${pasadas.slice(-1).concat(futuras.slice(actuales.length, actuales.length + 4)).map(semana).join('')}</details></div>`;
+      }
+      document.getElementById('main-content').addEventListener('click', e => {
+        const b = e.target.closest('[data-rot]');
+        if (!b || !isElder()) return;
+        const { rot, k, f } = b.dataset, i = Number(b.dataset.i), r = data.rot;
+        if (rot === 'subir' && i > 0) [r[k][i - 1], r[k][i]] = [r[k][i], r[k][i - 1]];
+        if (rot === 'quitar') r[k].splice(i, 1);
+        if (rot === 'agregar') return openModal('Agregar hermano', `<form id="rot-add" data-k="${k}" class="space-y-3">${selector('nombre', 'Hermano', '')}<button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Agregar</button></form>`);
+        if (rot === 'semana') {
+          const x = calcularRotacion().find(y => y.fecha === f);
+          return openModal('Editar sábado ' + f, `<form id="rot-week" data-f="${f}" data-p="${esc(x.presidente || '')}" data-l="${esc(x.lectura || '')}" class="space-y-3">
+            ${selector('pres', 'Preside', x.presidente || '')}${selector('lect', 'Lee', x.lectura || '')}
+            <label class="block font-bold">¿Hay reunión?<select name="sin" class="${CAMPO}">${['', 'Asamblea', 'Conmemoración', 'Otro motivo'].map(m => `<option value="${m}" ${(x.sin || '') === m ? 'selected' : ''}>${m ? 'No: ' + m : 'Sí'}</option>`).join('')}</select></label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar</button></form>`);
+        }
+        saveData(); renderApp();
+      });
+      document.getElementById('modal-body').addEventListener('submit', e => {
+        const form = e.target;
+        if (form.id !== 'rot-add' && form.id !== 'rot-week') return;
+        e.preventDefault();
+        if (!isElder()) return;
+        const r = data.rot, v = new FormData(form);
+        if (form.id === 'rot-add') {
+          const k = form.dataset.k, n = v.get('nombre');
+          if (!n || r[k].includes(n)) return showToast('Elige un hermano que no esté en la lista.', true);
+          // entra con el conteo más bajo de la lista para no recibir turnos seguidos
+          const conteo = m => (r.base[k][m] || 0) + Object.values(r.hist).filter(h => h[k] === m).length;
+          if (r[k].length) r.base[k][n] = Math.max(0, Math.min(...r[k].map(conteo)) - Object.values(r.hist).filter(h => h[k] === n).length);
+          r[k].push(n);
+        } else {
+          const f = form.dataset.f, p = v.get('pres'), l = v.get('lect');
+          if (p && p === l) return showToast('Preside y lee deben ser distintos.', true);
+          delete r.sin[f];
+          if (v.get('sin')) { r.sin[f] = v.get('sin'); delete r.hist[f]; delete r.cambios[f]; }
+          else if (f < isoOffset(0)) r.hist[f] = { pres: p, lect: l };
+          else {
+            const c = { ...r.cambios[f] };
+            if (p !== form.dataset.p) c.pres = p || undefined;
+            if (l !== form.dataset.l) c.lect = l || undefined;
+            r.cambios[f] = c;
+          }
+        }
+        saveData(); closeModal(); renderApp(); showToast('Rotación actualizada.');
+      });
+
+      // =========================================================
+      // VISTA 6: ARREGLOS DE CONFERENCIA (Discursos Públicos)
+      // =========================================================
+      function viewDiscursos() {
+        const canCreate = canAction('discursos', 'create');
+        const canEditItem = canAction('discursos', 'edit');
+        const canDeleteItem = canAction('discursos', 'delete');
+        const showActions = canEditItem || canDeleteItem;
+
+        const rows = data.discursos.map(d => `
+          <tr>
+            <td class="py-3 px-4 font-bold text-indigo-950 dark:text-white">${d.bosquejo ? 'Bosq. ' + esc(d.bosquejo) + ' · ' : ''}${esc(d.titulo || '')}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${esc(d.fecha)}</td>
+            <td class="py-3 px-3">${esc(d.orador)}</td>
+            <td class="py-3 px-3">${esc(d.congregacion)}</td>
+            ${showActions ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+              ${canEditItem ? `<button type="button" data-action="edit-disc" data-id="${esc(d.id)}" class="text-indigo-700 dark:text-teal-400 font-semibold hover:underline">Editar</button>` : ''}
+              ${canDeleteItem ? `<button type="button" data-action="delete-item" data-col="discursos" data-id="${esc(d.id)}" class="text-rose-600 dark:text-rose-400 font-semibold">Eliminar</button>` : ''}
+            </td>` : ''}
+          </tr>`).join('');
+
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Arreglos de Conferencia</h2>
+              ${canCreate ? '<button type="button" data-action="open-disc-modal" class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold">+ Agregar discurso</button>' : ''}
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+                  <tr><th class="py-3 px-4">Título</th><th class="py-3 px-3">Fecha</th><th class="py-3 px-3">Orador</th><th class="py-3 px-3">Congregación</th>${showActions ? '<th class="py-3 px-4 text-right">Acción</th>' : ''}</tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${rows || '<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin discursos programados.</td></tr>'}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // =========================================================
+      // VISTA 7: ASISTENCIA
+      // =========================================================
+      function viewAsistencia() {
+        const canCreate = canAction('asistencia', 'create');
+        const canEditItem = canAction('asistencia', 'edit');
+        const canDeleteItem = canAction('asistencia', 'delete');
+        const showActions = canEditItem || canDeleteItem;
+        const total = data.asistencia.length;
+        const avg = total ? Math.round(data.asistencia.reduce((a, x) => a + (Number(x.cantidad) || 0), 0) / total) : 0;
+
+        const rows = data.asistencia.slice().reverse().map(a => `
+          <tr>
+            <td class="py-3 px-4">${esc(a.fecha)}</td>
+            <td class="py-3 px-3">${esc(a.tipo)}</td>
+            <td class="py-3 px-3 text-center font-bold">${esc(a.cantidad)}</td>
+            ${showActions ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+              ${canEditItem ? `<button type="button" data-action="edit-att" data-id="${esc(a.id)}" class="text-indigo-700 dark:text-teal-400 font-semibold hover:underline">Editar</button>` : ''}
+              ${canDeleteItem ? `<button type="button" data-action="delete-item" data-col="asistencia" data-id="${esc(a.id)}" class="text-rose-600 dark:text-rose-400 font-semibold">Eliminar</button>` : ''}
+            </td>` : ''}
+          </tr>`).join('');
+
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Asistencia</h2>
+              ${canCreate ? '<button type="button" data-action="open-att-modal" class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold">+ Agregar asistencia</button>' : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Registros</p>
+                <p class="text-2xl font-extrabold mt-1">${total}</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Promedio general</p>
+                <p class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 mt-1">${avg}</p>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+                  <tr><th class="py-3 px-4">Fecha</th><th class="py-3 px-3">Reunión</th><th class="py-3 px-3 text-center">Asistencia</th>${showActions ? '<th class="py-3 px-4 text-right">Acción</th>' : ''}</tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${rows || '<tr><td colspan="4" class="py-6 text-center text-slate-400">Sin registros de asistencia.</td></tr>'}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // =========================================================
+      // VISTA 8: ZONA DE ANCIANOS (con Permisos de Siervos Ministeriales)
+      // =========================================================
+      function viewAncianos() {
+        const notasHtml = data.notasAncianos.map(n => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs flex justify-between gap-3 border border-slate-100 dark:border-slate-700/60">
+            <div><p class="font-medium text-slate-800 dark:text-slate-100">${esc(n.texto)}</p><p class="text-[10px] text-slate-400 mt-1">${esc(n.fecha)}</p></div>
+            <button type="button" data-action="delete-item" data-col="notasAncianos" data-id="${esc(n.id)}" class="text-rose-600 dark:text-rose-400 font-bold shrink-0">✕</button>
+          </div>`).join('');
+
+        const ministeriales = users.filter(u => u.role === 'siervo').map(u => normalizeUserPermissions(u));
+        const permMods = [
+          { key: 'conferencia', label: 'Arreglos de Conferencia' },
+          { key: 'vida', label: 'Vida y Ministerio' },
+          { key: 'asistencia', label: 'Asistencia' }
+        ];
+
+        const permsCards = ministeriales.map(m => `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-sm text-indigo-950 dark:text-white">${esc(m.name)}</p>
+                <p class="text-[11px] text-slate-500">@${esc(m.username)} · Grupo ${esc(m.group || 1)}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[10px] font-bold">Siervo Ministerial</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${permMods.map(pm => `
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 space-y-2">
+                  <p class="text-[11px] font-bold text-indigo-900 dark:text-indigo-200">${esc(pm.label)}</p>
+                  <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" data-perm-user="${esc(m.username)}" data-perm-mod="${esc(pm.key)}" data-perm-act="create" ${m.permissions[pm.key].create ? 'checked' : ''} class="w-4 h-4 accent-teal-700" /> Crear
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" data-perm-user="${esc(m.username)}" data-perm-mod="${esc(pm.key)}" data-perm-act="edit" ${m.permissions[pm.key].edit ? 'checked' : ''} class="w-4 h-4 accent-indigo-700" /> Editar
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" data-perm-user="${esc(m.username)}" data-perm-mod="${esc(pm.key)}" data-perm-act="delete" ${m.permissions[pm.key].delete ? 'checked' : ''} class="w-4 h-4 accent-rose-600" /> Borrar
+                    </label>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`).join('');
+
+        return `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-indigo-950 text-white p-5">
+              <p class="text-[11px] uppercase font-bold text-teal-300">Acceso restringido</p>
+              <h2 class="text-xl font-extrabold mt-0.5">Zona de Ancianos</h2>
+              <p class="text-xs text-indigo-200 mt-1">Gestión interna y permisos de la Congregación Los Pinos.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <div>
+                <h3 class="font-bold text-sm text-indigo-950 dark:text-white">Permisos de Siervos Ministeriales</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Asigna individualmente permisos para Crear, Editar o Borrar. Se guardan al instante en el navegador.</p>
+              </div>
+              <div class="space-y-3">${permsCards || '<p class="text-xs text-slate-400">No hay siervos ministeriales registrados.</p>'}</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm">Notas privadas</h3>
+                <button type="button" data-action="open-nota-modal" class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold">+ Agregar nota</button>
+              </div>
+              <div class="space-y-2.5">${notasHtml || '<p class="text-xs text-slate-400">Sin notas registradas.</p>'}</div>
+            </div>
+          </div>`;
+      }
+
+      // =========================================================
+      // VISTA 9: USUARIOS
+      // =========================================================
+      function viewUsuarios() {
+        const rows = users.map(u => {
+          const isTest = u.isTestUser || isTestUsername(u.username);
+          return `
+            <tr>
+              <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                ${esc(u.name)}
+                ${isTest ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 text-[10px] font-bold">Prueba</span>' : ''}
+              </td>
+              <td class="py-3 px-3 text-slate-500">@${esc(u.username)}</td>
+              <td class="py-3 px-3">${isTest ? esc(ROLE_LABELS[u.role] || u.role) : `<select aria-label="Rol" data-role-user="${esc(u.username)}" class="rounded-lg border p-1 bg-white dark:bg-slate-800">${Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}" ${k === u.role ? 'selected' : ''}>${v}</option>`).join('')}</select>`}</td>
+              <td class="py-3 px-3 text-center">Grupo ${esc(u.group || 1)}</td>
+              <td class="py-3 px-4 text-right">
+                ${isTest ? '<span class="text-[11px] text-slate-400 font-semibold">Protegido</span>' : `<button type="button" data-action="delete-user" data-username="${esc(u.username)}" class="text-rose-600 dark:text-rose-400 font-semibold">Eliminar</button>`}
+              </td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl font-extrabold text-indigo-950 dark:text-white">Usuarios registrados</h2>
+            ${isElder() ? '<button type="button" data-add-user class="px-4 py-3 rounded-xl bg-indigo-600 text-white text-sm font-bold">+ Agregar usuario</button>' : ''}
+            <p class="text-sm text-slate-500">Los permisos de un siervo ministerial se cambian después en Zona de Ancianos.</p>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+                  <tr><th class="py-3 px-4">Nombre</th><th class="py-3 px-3">Usuario</th><th class="py-3 px-3">Rol</th><th class="py-3 px-3 text-center">Grupo</th><th class="py-3 px-4 text-right">Acción</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // =========================================================
+      // MODALES (con Selectores de SOLO NOMBRE)
+      // =========================================================
+      function buildNameOnlyOptions(selectedName = '') {
+        const sorted = users.slice().sort((a, b) => a.name.localeCompare(b.name, 'es'));
+        return sorted.map(u => `<option value="${esc(u.name)}" ${u.name === selectedName ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
+      }
+
+      function openVMModal(editItem) {
+        const isEdit = Boolean(editItem);
+        const curName = isEdit ? editItem.asignado : '';
+        const nameExists = users.some(u => u.name === curName);
+        const useManual = isEdit && curName && !nameExists;
+
+        openModal(isEdit ? 'Editar parte — Vida y Ministerio' : 'Agregar parte — Vida y Ministerio', `
+          <form id="modal-form-vm" class="space-y-3">
+            <select id="f-vm-sec" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+              <option ${isEdit && editItem.seccion === 'Tesoros de la Biblia' ? 'selected' : ''}>Tesoros de la Biblia</option>
+              <option ${isEdit && editItem.seccion === 'Seamos Mejores Maestros' ? 'selected' : ''}>Seamos Mejores Maestros</option>
+              <option ${isEdit && editItem.seccion === 'Nuestra Vida Cristiana' ? 'selected' : ''}>Nuestra Vida Cristiana</option>
+            </select>
+            <input type="text" id="f-vm-tit" required value="${isEdit ? esc(editItem.titulo) : ''}" placeholder="Título de la parte" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="number" id="f-vm-min" min="1" required value="${isEdit ? esc(editItem.minutos) : '5'}" placeholder="Min" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <div class="sm:col-span-2 space-y-1.5">
+                <select id="f-vm-asig-sel" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                  <option value="">Seleccionar de la lista...</option>
+                  ${buildNameOnlyOptions(curName)}
+                  <option value="__manual__" ${useManual ? 'selected' : ''}>Escribir nombre manualmente...</option>
+                </select>
+                <input type="text" id="f-vm-asig-man" value="${useManual ? esc(curName) : ''}" placeholder="Escribe el nombre" class="${useManual ? '' : 'hidden'} w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+            <label class="block">Fecha<input type="date" id="f-vm-fecha" value="${esc(editItem?.fecha || '')}" class="w-full px-3 py-2.5 rounded-xl border bg-white dark:bg-slate-800"></label>
+            <label class="block">Compañero (si lo hay)<input type="text" id="f-vm-comp" value="${esc(editItem?.companero || '')}" class="w-full px-3 py-2.5 rounded-xl border bg-white dark:bg-slate-800"></label>
+            <label class="block">Punto en el que trabajará<input type="text" id="f-vm-punto" value="${esc(editItem?.punto || '')}" class="w-full px-3 py-2.5 rounded-xl border bg-white dark:bg-slate-800"></label>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-bold">${isEdit ? 'Actualizar' : 'Guardar'}</button>
+            </div>
+          </form>`);
+
+        const sel = document.getElementById('f-vm-asig-sel');
+        const man = document.getElementById('f-vm-asig-man');
+        sel.addEventListener('change', () => {
+          const isM = sel.value === '__manual__';
+          man.classList.toggle('hidden', !isM);
+          man.required = isM;
+          if (isM) man.focus();
+        });
+
+        document.getElementById('modal-form-vm').addEventListener('submit', e => {
+          e.preventDefault();
+          const asignado = sel.value === '__manual__' ? man.value.trim() : sel.value;
+          if (!asignado) { showToast('Selecciona o escribe un nombre.', true); return; }
+          if (isEdit) {
+            editItem.seccion = document.getElementById('f-vm-sec').value;
+            editItem.titulo = document.getElementById('f-vm-tit').value.trim();
+            editItem.minutos = Number(document.getElementById('f-vm-min').value) || 5;
+            editItem.asignado = asignado;
+            Object.assign(editItem, { fecha: document.getElementById('f-vm-fecha').value, companero: document.getElementById('f-vm-comp').value.trim(), punto: document.getElementById('f-vm-punto').value.trim() });
+            showToast('Parte actualizada.');
+          } else {
+            data.vidaMinisterio.push({
+              id: 'vm_' + Date.now(),
+              seccion: document.getElementById('f-vm-sec').value,
+              titulo: document.getElementById('f-vm-tit').value.trim(),
+              minutos: Number(document.getElementById('f-vm-min').value) || 5,
+              asignado,
+              ...{ fecha: document.getElementById('f-vm-fecha').value, companero: document.getElementById('f-vm-comp').value.trim(), punto: document.getElementById('f-vm-punto').value.trim() }
+            });
+            showToast('Parte agregada.');
+          }
+          saveData(); closeModal(); renderApp();
+        });
+      }
+
+      function openRotModal() {
+        openModal('Agregar integrante — Presidencia y Lectura', `
+          <form id="modal-form-rot" class="space-y-3">
+            <input type="date" id="f-rot-fec" required value="${isoOffset(7)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-500">Presidente</label>
+              <select id="f-rot-pres-sel" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                <option value="">Seleccionar de la lista...</option>
+                ${buildNameOnlyOptions()}
+                <option value="__manual__">Escribir nombre manualmente...</option>
+              </select>
+              <input type="text" id="f-rot-pres-man" placeholder="Escribe el nombre" class="hidden w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mt-1.5" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-500">Lector</label>
+              <select id="f-rot-lec-sel" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                <option value="">Seleccionar de la lista...</option>
+                ${buildNameOnlyOptions()}
+                <option value="__manual__">Escribir nombre manualmente...</option>
+              </select>
+              <input type="text" id="f-rot-lec-man" placeholder="Escribe el nombre" class="hidden w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mt-1.5" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-bold">Guardar</button>
+            </div>
+          </form>`);
+
+        const wire = (sId, mId) => {
+          const s = document.getElementById(sId), m = document.getElementById(mId);
+          s.addEventListener('change', () => {
+            const isM = s.value === '__manual__';
+            m.classList.toggle('hidden', !isM);
+            m.required = isM;
+          });
+        };
+        wire('f-rot-pres-sel', 'f-rot-pres-man');
+        wire('f-rot-lec-sel', 'f-rot-lec-man');
+
+        document.getElementById('modal-form-rot').addEventListener('submit', e => {
+          e.preventDefault();
+          const ps = document.getElementById('f-rot-pres-sel');
+          const ls = document.getElementById('f-rot-lec-sel');
+          const presidente = ps.value === '__manual__' ? document.getElementById('f-rot-pres-man').value.trim() : ps.value;
+          const lectura = ls.value === '__manual__' ? document.getElementById('f-rot-lec-man').value.trim() : ls.value;
+          if (!presidente || !lectura) { showToast('Completa presidente y lector.', true); return; }
+          data.rotacion.push({ id: 'rot_' + Date.now(), fecha: document.getElementById('f-rot-fec').value, presidente, lectura });
+          saveData(); closeModal(); renderApp(); showToast('Asignación guardada.');
+        });
+      }
+
+      function openPredModal() {
+        openModal('Agregar salida de predicación', `
+          <form id="modal-form-pred" class="space-y-3">
+            <input type="text" id="f-p-lug" required placeholder="Lugar" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="grid grid-cols-2 gap-3">
+              <input type="date" id="f-p-fec" required value="${isoOffset(1)}" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <input type="time" id="f-p-hor" required value="09:00" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <input type="text" id="f-p-dir" required placeholder="Quién lo dirige" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">Guardar</button>
+            </div>
+          </form>`);
+        document.getElementById('modal-form-pred').addEventListener('submit', e => {
+          e.preventDefault();
+          data.predicacion.push({
+            id: 'pr_' + Date.now(),
+            lugar: document.getElementById('f-p-lug').value.trim(),
+            fecha: document.getElementById('f-p-fec').value,
+            hora: document.getElementById('f-p-hor').value,
+            director: document.getElementById('f-p-dir').value.trim()
+          });
+          saveData(); closeModal(); renderApp(); showToast('Salida guardada.');
+        });
+      }
+
+      function openDiscModal(editItem) {
+        const d = editItem || { fecha: proximoSabado(isoOffset(0)) };
+        const campos = [['orador', 'Nombre del discursante'], ['bosquejo', 'Bosquejo'], ['titulo', 'Título del discurso'], ['congregacion', 'De dónde nos visita'], ['cancion', 'Canción']];
+        openModal(editItem ? 'Editar conferencia' : 'Agregar conferencia', `<form id="modal-form-disc" class="space-y-3">
+          <label class="block font-bold">Fecha<input type="date" name="fecha" required value="${esc(d.fecha)}" class="${CAMPO}"></label>
+          ${campos.map(([n, l]) => `<label class="block font-bold">${l}<input name="${n}" value="${esc(d[n] || '')}" class="${CAMPO}"></label>`).join('')}
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold">Guardar</button></form>`);
+        document.getElementById('modal-form-disc').addEventListener('submit', e => {
+          e.preventDefault();
+          if (!canAction('discursos', editItem ? 'edit' : 'create')) return;
+          const v = Object.fromEntries([...new FormData(e.target)].map(([k, x]) => [k, x.trim()]));
+          if (editItem) Object.assign(editItem, v);
+          else data.discursos.push({ id: 'd_' + Date.now(), ...v });
+          saveData(); closeModal(); renderApp(); showToast('Conferencia guardada.');
+        });
+      }
+
+      function openAttModal(editItem) {
+        const isEdit = Boolean(editItem);
+        openModal(isEdit ? 'Editar asistencia' : 'Agregar asistencia', `
+          <form id="modal-form-att" class="space-y-3">
+            <input type="date" id="f-a-fec" required value="${isEdit ? esc(editItem.fecha) : isoOffset(0)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <select id="f-a-tip" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+              <option ${isEdit && editItem.tipo === 'Entre semana' ? 'selected' : ''}>Entre semana</option>
+              <option ${isEdit && editItem.tipo === 'Fin de semana' ? 'selected' : ''}>Fin de semana</option>
+            </select>
+            <input type="number" id="f-a-can" required min="0" value="${isEdit ? esc(editItem.cantidad) : ''}" placeholder="Cantidad" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">${isEdit ? 'Actualizar' : 'Guardar'}</button>
+            </div>
+          </form>`);
+        document.getElementById('modal-form-att').addEventListener('submit', e => {
+          e.preventDefault();
+          if (isEdit) {
+            editItem.fecha = document.getElementById('f-a-fec').value;
+            editItem.tipo = document.getElementById('f-a-tip').value;
+            editItem.cantidad = Math.max(0, Number(document.getElementById('f-a-can').value) || 0);
+            showToast('Asistencia actualizada.');
+          } else {
+            data.asistencia.push({
+              id: 'a_' + Date.now(),
+              fecha: document.getElementById('f-a-fec').value,
+              tipo: document.getElementById('f-a-tip').value,
+              cantidad: Math.max(0, Number(document.getElementById('f-a-can').value) || 0)
+            });
+            showToast('Asistencia registrada.');
+          }
+          saveData(); closeModal(); renderApp();
+        });
+      }
+
+      function openNotaModal() {
+        openModal('Agregar nota de ancianos', `
+          <form id="modal-form-nota" class="space-y-3">
+            <textarea id="f-n-txt" required rows="3" placeholder="Escribe la nota..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" data-action="close-modal" class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-bold">Guardar</button>
+            </div>
+          </form>`);
+        document.getElementById('modal-form-nota').addEventListener('submit', e => {
+          e.preventDefault();
+          data.notasAncianos.unshift({ id: 'n_' + Date.now(), texto: document.getElementById('f-n-txt').value.trim(), fecha: isoOffset(0) });
+          saveData(); closeModal(); renderApp(); showToast('Nota guardada.');
+        });
+      }
+
+      function exportCSV() {
+        const rows = [['Nombre', 'Grupo', 'Estado', 'Participó', 'Estudios', 'Horas', 'Auxiliar']];
+        users.filter(u => isPublisherLike(u)).forEach(u => {
+          const r = data.informes[u.username];
+          rows.push([
+            u.name,
+            'Grupo ' + (u.group || 1),
+            r ? 'Entregado' : 'Pendiente',
+            r ? (r.participo ? 'Sí' : 'No') : '',
+            r ? r.estudios : 0,
+            r ? (r.horas || 0) : 0,
+            r && r.esAuxiliar ? 'Sí' : 'No'
+          ]);
+        });
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `informes-los-pinos-${isoOffset(0)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('CSV exportado correctamente.');
+      }
+
+      // =========================================================
+      // EVENT LISTENERS (Delegación limpia)
+      // =========================================================
+      document.getElementById('auth-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('sidebar-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('logout-btn').addEventListener('click', logout);
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('tab-btn-login').addEventListener('click', () => switchAuthTab('login'));
+      document.getElementById('tab-btn-register').addEventListener('click', () => switchAuthTab('register'));
+
+      document.getElementById('reg-base-role').addEventListener('change', e => {
+        document.getElementById('reg-elder-subrole-wrap').classList.toggle('hidden', e.target.value !== 'anciano_group');
+      });
+
+      document.getElementById('quick-test-users-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-login]');
+        if (!btn) return;
+        const uname = btn.getAttribute('data-quick-login');
+        ensureTestUsers();
+        const found = users.find(x => x.username === uname);
+        if (found) enterApp(found, true);
+      });
+
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = document.getElementById('login-username').value.trim().toLowerCase();
+        const p = document.getElementById('login-pin').value;
+        const err = document.getElementById('login-error');
+        const found = users.find(x => x.username.toLowerCase() === u && x.pin === p);
+        if (!found) {
+          err.textContent = 'Usuario o PIN incorrectos.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        enterApp(found, true);
+      });
+
+      document.getElementById('register-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const username = document.getElementById('reg-username').value.trim().toLowerCase().replace(/\s+/g, '');
+        const pin = document.getElementById('reg-pin').value.trim();
+        const group = Number(document.getElementById('reg-group').value) || 1;
+        const baseRole = document.getElementById('reg-base-role').value;
+        const role = baseRole === 'anciano_group' ? document.getElementById('reg-elder-subrole').value : baseRole;
+        const err = document.getElementById('reg-error');
+
+        if (!name || !username || pin.length < 4) {
+          err.textContent = 'Completa todos los campos (PIN mínimo 4 caracteres).';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (users.some(x => x.username.toLowerCase() === username)) {
+          err.textContent = 'Ese nombre de usuario ya existe.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        const newUser = { username, pin, name, role, group };
+        if (role === 'siervo') newUser.permissions = defaultMinisterialPermissions();
+        users.push(newUser);
+        saveUsers();
+        showToast('Cuenta creada correctamente.');
+        enterApp(newUser, true);
+      });
+
+      document.getElementById('main-content').addEventListener('click', e => {
+        if (e.target.closest('[data-add-horas]')) return abrirModalHoras();
+        if (e.target.closest('[data-add-user]')) return abrirModalUsuario();
+        const b = e.target.closest('[data-go]');
+        if (!b) return;
+        activeTab = b.dataset.go;
+        renderApp();
+        window.scrollTo(0, 0);
+      });
+      document.getElementById('main-content').addEventListener('change', e => {
+        const u = users.find(x => x.username === e.target.dataset.roleUser);
+        if (!u || !isElder() || u.username === currentUser.username) return renderApp();
+        u.role = e.target.value;
+        normalizeUserPermissions(u);
+        saveUsers();
+        renderApp();
+        showToast('Rol actualizado.');
+      });
+
+      document.getElementById('sidebar-nav').addEventListener('click', e => {
+        const btn = e.target.closest('[data-nav-tab]');
+        if (!btn) return;
+        activeTab = btn.getAttribute('data-nav-tab');
+        closeDrawer();
+        renderApp();
+      });
+
+      document.getElementById('main-content').addEventListener('submit', e => {
+        if (e.target.id === 'pioneer-day-form') {
+          e.preventDefault();
+          const date = document.getElementById('pioneer-day-date').value || isoOffset(0);
+          const hours = Math.round((Number(document.getElementById('pioneer-day-hours').value) || 0) * 100) / 100;
+          const note = document.getElementById('pioneer-day-note').value.trim();
+          if (hours <= 0) {
+            showToast('Ingresa una cantidad de horas mayor a 0.', true);
+            return;
+          }
+          const monthKey = currentMonthKey(date);
+          if (!pioneerLogs[currentUser.username]) pioneerLogs[currentUser.username] = {};
+          if (!Array.isArray(pioneerLogs[currentUser.username][monthKey])) pioneerLogs[currentUser.username][monthKey] = [];
+          pioneerLogs[currentUser.username][monthKey].push({
+            id: 'day_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            date,
+            hours,
+            note
+          });
+          savePioneerLogs();
+          renderApp();
+          showToast(`Día agregado (${hours} h).`);
+          return;
+        }
+
+        if (e.target.id === 'pub-report-form') {
+          e.preventDefault();
+          const participo = document.getElementById('pub-participo').checked;
+          const estudios = Math.max(0, Number(document.getElementById('pub-estudios').value) || 0);
+          let horas = 0;
+          let esAuxiliar = false;
+          if (isPioneer(currentUser)) {
+            horas = Math.max(0, Number(document.getElementById('pub-horas').value) || 0);
+          } else {
+            const auxEl = document.getElementById('pub-es-auxiliar');
+            esAuxiliar = Boolean(auxEl && auxEl.checked);
+            if (esAuxiliar) {
+              horas = Math.max(0, Number(document.getElementById('pub-aux-horas').value) || 0);
+            }
+          }
+          data.informes[currentUser.username] = {
+            participo,
+            estudios,
+            horas,
+            esAuxiliar,
+            month: currentMonthKey(),
+            fecha: isoOffset(0)
+          };
+          saveData();
+          renderApp();
+          showToast('Informe mensual enviado a tu Capitán de Grupo.');
+        }
+      });
+
+      document.getElementById('main-content').addEventListener('change', e => {
+        if (e.target.hasAttribute('data-perm-user')) {
+          const uname = e.target.getAttribute('data-perm-user');
+          const modKey = e.target.getAttribute('data-perm-mod');
+          const act = e.target.getAttribute('data-perm-act');
+          const target = users.find(u => u.username === uname);
+          if (target && target.role === 'siervo') {
+            normalizeUserPermissions(target);
+            target.permissions[modKey][act] = e.target.checked;
+            saveUsers();
+            showToast('Permiso actualizado para ' + target.name + '.');
+          }
+        } else if (e.target.id === 'report-group-filter') {
+          reportGroupFilter = e.target.value;
+          renderApp();
+        } else if (e.target.id === 'pub-es-auxiliar') {
+          document.getElementById('pub-aux-horas-wrap')?.classList.toggle('hidden', !e.target.checked);
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        if (action === 'close-modal') closeModal();
+        else if (action === 'open-vm-modal') openVMModal(null);
+        else if (action === 'edit-vm') {
+          const item = data.vidaMinisterio.find(x => x.id === btn.getAttribute('data-id'));
+          if (item) openVMModal(item);
+        }
+        else if (action === 'open-rot-modal') openRotModal();
+        else if (action === 'open-pred-modal') openPredModal();
+        else if (action === 'open-disc-modal') openDiscModal(null);
+        else if (action === 'edit-disc') {
+          const item = data.discursos.find(x => x.id === btn.getAttribute('data-id'));
+          if (item) openDiscModal(item);
+        }
+        else if (action === 'open-att-modal') openAttModal(null);
+        else if (action === 'edit-att') {
+          const item = data.asistencia.find(x => x.id === btn.getAttribute('data-id'));
+          if (item) openAttModal(item);
+        }
+        else if (action === 'open-nota-modal') openNotaModal();
+        else if (action === 'export-csv') exportCSV();
+        else if (action === 'sync-pioneer-hours') {
+          const sum = sumPioneerDayEntries(currentUser.username, currentMonthKey());
+          const input = document.getElementById('pub-horas');
+          if (input) {
+            input.value = sum;
+            showToast(`Horas sincronizadas: ${sum} h.`);
+          }
+        }
+        else if (action === 'delete-pioneer-day') {
+          const id = btn.getAttribute('data-id');
+          const monthKey = btn.getAttribute('data-month') || currentMonthKey();
+          const bucket = pioneerLogs[currentUser.username]?.[monthKey];
+          if (Array.isArray(bucket)) {
+            pioneerLogs[currentUser.username][monthKey] = bucket.filter(item => item.id !== id);
+            savePioneerLogs();
+            renderApp();
+            showToast('Registro diario eliminado.');
+          }
+        }
+        else if (action === 'delete-item') {
+          const col = btn.getAttribute('data-col');
+          const id = btn.getAttribute('data-id');
+          if (Array.isArray(data[col])) {
+            data[col] = data[col].filter(x => x.id !== id);
+            saveData(); renderApp(); showToast('Registro eliminado.');
+          }
+        }
+        else if (action === 'delete-user') {
+          const uname = btn.getAttribute('data-username');
+          if (uname === currentUser.username) {
+            showToast('No puedes eliminar tu propia cuenta.', true);
+            return;
+          }
+          if (isTestUsername(uname)) {
+            showToast('Los usuarios de prueba están protegidos.', true);
+            return;
+          }
+          const baja = users.find(u => u.username === uname);
+          if (baja && data.rot) { ['pres', 'lect'].forEach(c => data.rot[c] = data.rot[c].filter(n => n !== baja.name)); Object.values(data.rot.cambios).forEach(x => { if (x.pres === baja.name) delete x.pres; if (x.lect === baja.name) delete x.lect; }); saveData(); }
+          users = users.filter(u => u.username !== uname);
+          saveUsers(); renderApp(); showToast('Usuario eliminado.');
+        }
+      });
+
+      // =========================================================
+      // INICIALIZACIÓN
+      // =========================================================
+      applyTheme();
+      ensureTestUsers();
+      renderQuickTestButtons();
+
+      const savedUsername = safeGet(ACTIVE_USER_KEY);
+      if (savedUsername) {
+        const found = users.find(u => u.username === savedUsername);
+        if (found) enterApp(found, false);
+        else safeRemove(ACTIVE_USER_KEY);
+      }
+    })();
+  </script>
+</body>
+</html>
